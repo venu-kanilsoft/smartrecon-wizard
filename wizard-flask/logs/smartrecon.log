@@ -1,0 +1,371 @@
+2021-10-07 13:19:34,201 INFO CSVLoader loadFile 20 CSVLoader loading files:['/opt/ngerecon/mft/sources/615ef38c0de0b6b8b509123c/StandingInstructions (8).csv']
+2021-10-07 13:19:40,170 INFO CSVLoader loadFile 20 CSVLoader loading files:['/opt/ngerecon/mft/sources/615ef3b60de0b6b8b509123d/TransactionLimit (6).csv']
+2021-10-07 13:29:56,997 INFO CSVLoader loadFile 20 CSVLoader loading files:/opt/ngerecon/mft/sources/615ef3b60de0b6b8b509123d/TransactionLimit (6).csv
+2021-10-07 13:30:17,217 INFO FindFiles findFiles 28 -------------------------------------------------
+2021-10-07 13:30:17,217 INFO FindFiles findFiles 29 Files found with pattern Stan*.*.csv : 1
+2021-10-07 13:30:17,230 INFO CSVLoader loadFile 20 CSVLoader loading files:['/opt/ngerecon/mft/sources/615ef38c0de0b6b8b509123c/StandingInstructions (8).csv']
+2021-10-07 13:30:17,254 INFO CSVLoader loadFile 95 Total Records In CSV File : 3
+2021-10-07 13:30:17,264 INFO FindFiles findFiles 28 -------------------------------------------------
+2021-10-07 13:30:17,264 INFO FindFiles findFiles 29 Files found with pattern Trans*.*.csv : 1
+2021-10-07 13:30:17,273 INFO CSVLoader loadFile 20 CSVLoader loading files:['/opt/ngerecon/mft/sources/615ef3b60de0b6b8b509123d/TransactionLimit (6).csv']
+2021-10-07 13:30:17,288 INFO CSVLoader loadFile 95 Total Records In CSV File : 2
+2021-10-07 13:30:17,295 INFO FilterExecutor run 26 Evaluation expression df['EmiAmount']=df['EmiAmount'].astype(np.float64)
+2021-10-07 13:38:51,956 INFO CSVLoader loadFile 20 CSVLoader loading files:/opt/ngerecon/mft/sources/615ef3b60de0b6b8b509123d/TransactionLimit (6).csv
+2021-10-07 13:38:59,787 INFO CSVLoader loadFile 20 CSVLoader loading files:/opt/ngerecon/mft/sources/615ef38c0de0b6b8b509123c/StandingInstructions (8).csv
+2021-10-07 13:39:20,279 INFO FindFiles findFiles 28 -------------------------------------------------
+2021-10-07 13:39:20,279 INFO FindFiles findFiles 29 Files found with pattern Stan*.*.csv : 1
+2021-10-07 13:39:20,288 INFO CSVLoader loadFile 20 CSVLoader loading files:['/opt/ngerecon/mft/sources/615ef38c0de0b6b8b509123c/StandingInstructions (8).csv']
+2021-10-07 13:39:20,305 INFO CSVLoader loadFile 95 Total Records In CSV File : 2
+2021-10-07 13:39:20,314 INFO FindFiles findFiles 28 -------------------------------------------------
+2021-10-07 13:39:20,314 INFO FindFiles findFiles 29 Files found with pattern Trans*.*.csv : 1
+2021-10-07 13:39:20,322 INFO CSVLoader loadFile 20 CSVLoader loading files:['/opt/ngerecon/mft/sources/615ef3b60de0b6b8b509123d/TransactionLimit (6).csv']
+2021-10-07 13:39:20,337 INFO CSVLoader loadFile 95 Total Records In CSV File : 2
+2021-10-07 13:39:20,344 INFO FilterExecutor run 26 Evaluation expression df['EmiAmount']=df['EmiAmount'].astype(np.float64)
+2021-10-07 13:39:20,345 INFO FilterExecutor run 26 Evaluation expression df['Online Limit']=df['Online Limit'].astype(np.float64)
+2021-10-07 13:39:28,698 INFO CSVLoader loadFile 20 CSVLoader loading files:/opt/ngerecon/mft/sources/615ef3b60de0b6b8b509123d/TransactionLimit (6).csv
+2021-10-07 13:39:43,412 INFO FindFiles findFiles 28 -------------------------------------------------
+2021-10-07 13:39:43,413 INFO FindFiles findFiles 29 Files found with pattern Stan*.*.csv : 1
+2021-10-07 13:39:43,421 INFO CSVLoader loadFile 20 CSVLoader loading files:['/opt/ngerecon/mft/sources/615ef38c0de0b6b8b509123c/StandingInstructions (8).csv']
+2021-10-07 13:39:43,440 INFO CSVLoader loadFile 95 Total Records In CSV File : 2
+2021-10-07 13:39:43,449 INFO FindFiles findFiles 28 -------------------------------------------------
+2021-10-07 13:39:43,449 INFO FindFiles findFiles 29 Files found with pattern Trans*.*.csv : 1
+2021-10-07 13:39:43,457 INFO CSVLoader loadFile 20 CSVLoader loading files:['/opt/ngerecon/mft/sources/615ef3b60de0b6b8b509123d/TransactionLimit (6).csv']
+2021-10-07 13:39:43,472 INFO CSVLoader loadFile 95 Total Records In CSV File : 1
+2021-10-07 13:39:43,478 INFO FilterExecutor run 26 Evaluation expression df['EmiAmount']=df['EmiAmount'].astype(np.float64)
+2021-10-07 13:39:43,479 INFO FilterExecutor run 26 Evaluation expression df['Online Limit']=df['Online Limit'].astype(np.float64)
+2021-10-07 13:39:43,485 INFO FlowElements run 759 N-Way Match Initiated
+2021-10-07 13:39:43,486 INFO FilterExecutor run 26 Evaluation expression df = df[df['AccountNo'].notnull() & (df['AccountNo']!='')]
+2021-10-07 13:39:43,487 INFO FilterExecutor run 26 Evaluation expression df = df[df['EmiAmount'].notnull()]
+2021-10-07 13:39:43,489 INFO FilterExecutor run 26 Evaluation expression df = df[df['AccountNo'].notnull() & (df['AccountNo']!='')]
+2021-10-07 13:39:43,490 INFO FilterExecutor run 26 Evaluation expression df = df[df['Online Limit'].notnull()]
+2021-10-07 13:39:43,756 INFO FlowElements run 1223 Storing data in path /opt/ngerecon/mft/OUTPUT/615ef3e20de0b6b8b509123e/wizard/
+2021-10-08 10:34:01,850 INFO FindFiles findFiles 28 -------------------------------------------------
+2021-10-08 10:34:01,850 INFO FindFiles findFiles 29 Files found with pattern Stan*.*.csv : 1
+2021-10-08 10:34:01,862 INFO CSVLoader loadFile 20 CSVLoader loading files:['/opt/ngerecon/mft/sources/615ef38c0de0b6b8b509123c/StandingInstructions (8).csv']
+2021-10-08 10:34:01,884 INFO CSVLoader loadFile 95 Total Records In CSV File : 2
+2021-10-08 10:34:01,893 INFO FindFiles findFiles 28 -------------------------------------------------
+2021-10-08 10:34:01,893 INFO FindFiles findFiles 29 Files found with pattern Trans*.*.csv : 1
+2021-10-08 10:34:01,902 INFO CSVLoader loadFile 20 CSVLoader loading files:['/opt/ngerecon/mft/sources/615ef3b60de0b6b8b509123d/TransactionLimit (6).csv']
+2021-10-08 10:34:01,916 INFO CSVLoader loadFile 95 Total Records In CSV File : 1
+2021-10-08 10:34:01,922 INFO FilterExecutor run 26 Evaluation expression df['EmiAmount']=df['EmiAmount'].astype(np.float64)
+2021-10-08 10:34:01,923 INFO FilterExecutor run 26 Evaluation expression df['Online Limit']=df['Online Limit'].astype(np.float64)
+2021-10-08 10:34:01,928 INFO FlowElements run 759 N-Way Match Initiated
+2021-10-08 10:34:01,929 INFO FilterExecutor run 26 Evaluation expression df = df[df['AccountNo'].notnull() & (df['AccountNo']!='')]
+2021-10-08 10:34:01,930 INFO FilterExecutor run 26 Evaluation expression df = df[df['EmiAmount'].notnull()]
+2021-10-08 10:34:01,932 INFO FilterExecutor run 26 Evaluation expression df = df[df['AccountNo'].notnull() & (df['AccountNo']!='')]
+2021-10-08 10:34:01,933 INFO FilterExecutor run 26 Evaluation expression df = df[df['Online Limit'].notnull()]
+2021-10-08 10:34:02,120 INFO FlowElements run 1223 Storing data in path /opt/ngerecon/mft/OUTPUT/615ef3e20de0b6b8b509123e/wizard/
+2021-10-08 10:34:02,173 INFO FlowElements run 1410 =====> Recon Execution Completed <=====
+2021-10-08 10:35:13,088 INFO FindFiles findFiles 28 -------------------------------------------------
+2021-10-08 10:35:13,088 INFO FindFiles findFiles 29 Files found with pattern Stan*.*.csv : 1
+2021-10-08 10:35:13,096 INFO CSVLoader loadFile 20 CSVLoader loading files:['/opt/ngerecon/mft/sources/615ef38c0de0b6b8b509123c/StandingInstructions (8).csv']
+2021-10-08 10:35:13,113 INFO CSVLoader loadFile 95 Total Records In CSV File : 2
+2021-10-08 10:35:13,122 INFO FindFiles findFiles 28 -------------------------------------------------
+2021-10-08 10:35:13,122 INFO FindFiles findFiles 29 Files found with pattern Trans*.*.csv : 1
+2021-10-08 10:35:13,130 INFO CSVLoader loadFile 20 CSVLoader loading files:['/opt/ngerecon/mft/sources/615ef3b60de0b6b8b509123d/TransactionLimit (6).csv']
+2021-10-08 10:35:13,144 INFO CSVLoader loadFile 95 Total Records In CSV File : 1
+2021-10-08 10:35:13,150 INFO FilterExecutor run 26 Evaluation expression df['EmiAmount']=df['EmiAmount'].astype(np.float64)
+2021-10-08 10:35:13,151 INFO FilterExecutor run 26 Evaluation expression df['Online Limit']=df['Online Limit'].astype(np.float64)
+2021-10-08 10:35:13,156 INFO FlowElements run 759 N-Way Match Initiated
+2021-10-08 10:35:13,157 INFO FilterExecutor run 26 Evaluation expression df = df[df['AccountNo'].notnull() & (df['AccountNo']!='')]
+2021-10-08 10:35:13,158 INFO FilterExecutor run 26 Evaluation expression df = df[df['EmiAmount'].notnull()]
+2021-10-08 10:35:13,160 INFO FilterExecutor run 26 Evaluation expression df = df[df['AccountNo'].notnull() & (df['AccountNo']!='')]
+2021-10-08 10:35:13,161 INFO FilterExecutor run 26 Evaluation expression df = df[df['Online Limit'].notnull()]
+2021-10-08 10:35:13,388 INFO FlowElements run 1223 Storing data in path /opt/ngerecon/mft/OUTPUT/615ef3e20de0b6b8b509123e/wizard/
+2021-10-08 10:35:13,425 INFO FlowElements run 1410 =====> Recon Execution Completed <=====
+2021-10-08 11:14:46,097 INFO CSVLoader loadFile 20 CSVLoader loading files:/opt/ngerecon/mft/sources/615ef38c0de0b6b8b509123c/StandingInstructions (8).csv
+2021-10-08 11:15:28,109 INFO CSVLoader loadFile 20 CSVLoader loading files:/opt/ngerecon/mft/sources/615ef3b60de0b6b8b509123d/TransactionLimit (6).csv
+2021-10-08 11:20:09,942 INFO CSVLoader loadFile 20 CSVLoader loading files:/opt/ngerecon/mft/sources/615ef38c0de0b6b8b509123c/StandingInstructions (8).csv
+2021-10-08 11:21:53,130 INFO CSVLoader loadFile 20 CSVLoader loading files:/opt/ngerecon/mft/sources/615ef38c0de0b6b8b509123c/StandingInstructions (8).csv
+2021-10-08 11:25:35,597 INFO CSVLoader loadFile 20 CSVLoader loading files:/opt/ngerecon/mft/sources/615ef38c0de0b6b8b509123c/StandingInstructions (8).csv
+2021-10-08 11:27:58,989 INFO CSVLoader loadFile 20 CSVLoader loading files:/opt/ngerecon/mft/sources/615ef38c0de0b6b8b509123c/StandingInstructions (8).csv
+2021-10-08 11:28:28,584 INFO CSVLoader loadFile 20 CSVLoader loading files:/opt/ngerecon/mft/sources/615ef38c0de0b6b8b509123c/StandingInstructions (8).csv
+2021-10-08 11:28:29,637 INFO CSVLoader loadFile 20 CSVLoader loading files:/opt/ngerecon/mft/sources/615ef38c0de0b6b8b509123c/StandingInstructions (8).csv
+2021-10-08 11:28:36,100 INFO CSVLoader loadFile 20 CSVLoader loading files:/opt/ngerecon/mft/sources/615ef38c0de0b6b8b509123c/StandingInstructions (8).csv
+2021-10-08 11:28:36,989 INFO CSVLoader loadFile 20 CSVLoader loading files:/opt/ngerecon/mft/sources/615ef3b60de0b6b8b509123d/TransactionLimit (6).csv
+2021-10-08 11:28:37,679 INFO CSVLoader loadFile 20 CSVLoader loading files:/opt/ngerecon/mft/sources/615ef3b60de0b6b8b509123d/TransactionLimit (6).csv
+2021-10-08 11:28:38,271 INFO CSVLoader loadFile 20 CSVLoader loading files:/opt/ngerecon/mft/sources/615ef3b60de0b6b8b509123d/TransactionLimit (6).csv
+2021-10-08 11:28:43,094 INFO CSVLoader loadFile 20 CSVLoader loading files:/opt/ngerecon/mft/sources/615ef3b60de0b6b8b509123d/TransactionLimit (6).csv
+2021-10-08 11:33:19,532 INFO FindFiles findFiles 28 -------------------------------------------------
+2021-10-08 11:33:19,532 INFO FindFiles findFiles 29 Files found with pattern Stan*.*.csv : 1
+2021-10-08 11:33:19,540 INFO CSVLoader loadFile 20 CSVLoader loading files:['/opt/ngerecon/mft/sources/615ef38c0de0b6b8b509123c/StandingInstructions (8).csv']
+2021-10-08 11:33:19,556 INFO CSVLoader loadFile 95 Total Records In CSV File : 2
+2021-10-08 11:33:19,564 INFO FindFiles findFiles 28 -------------------------------------------------
+2021-10-08 11:33:19,565 INFO FindFiles findFiles 29 Files found with pattern Trans*.*.csv : 1
+2021-10-08 11:33:19,572 INFO CSVLoader loadFile 20 CSVLoader loading files:['/opt/ngerecon/mft/sources/615ef3b60de0b6b8b509123d/TransactionLimit (6).csv']
+2021-10-08 11:33:19,586 INFO CSVLoader loadFile 95 Total Records In CSV File : 1
+2021-10-08 11:33:19,592 INFO FilterExecutor run 26 Evaluation expression df['EmiAmount']=df['EmiAmount'].astype(np.float64)
+2021-10-08 11:33:19,593 INFO FilterExecutor run 26 Evaluation expression df['Online Limit']=df['Online Limit'].astype(np.float64)
+2021-10-08 11:33:19,598 INFO FlowElements run 759 N-Way Match Initiated
+2021-10-08 11:33:19,599 INFO FilterExecutor run 26 Evaluation expression df = df[df['AccountNo'].notnull() & (df['AccountNo']!='')]
+2021-10-08 11:33:19,600 INFO FilterExecutor run 26 Evaluation expression df = df[df['EmiAmount'].notnull()]
+2021-10-08 11:33:19,602 INFO FilterExecutor run 26 Evaluation expression df = df[df['AccountNo'].notnull() & (df['AccountNo']!='')]
+2021-10-08 11:33:19,603 INFO FilterExecutor run 26 Evaluation expression df = df[df['Online Limit'].notnull()]
+2021-10-08 11:33:19,787 INFO FlowElements run 1223 Storing data in path /opt/ngerecon/mft/OUTPUT/615ef3e20de0b6b8b509123e/wizard/
+2021-10-08 11:33:19,821 INFO FlowElements run 1410 =====> Recon Execution Completed <=====
+2026-02-12 16:48:19,028 INFO CSVLoader loadFile 20 CSVLoader loading files:/opt/ngerecon/mft/sources/698e01b4ffbfc2b20c781b3a/AzureVirtualMachines.csv
+2026-02-12 16:48:48,466 INFO CSVLoader loadFile 20 CSVLoader loading files:/opt/ngerecon/mft/sources/698e01b4ffbfc2b20c781b3a/AzureVirtualMachines.csv
+2026-02-12 16:50:43,980 INFO CSVLoader loadFile 20 CSVLoader loading files:/opt/ngerecon/mft/sources/698e01b4ffbfc2b20c781b3a/AzureVirtualMachines.csv
+2026-02-12 16:51:36,166 INFO CSVLoader loadFile 20 CSVLoader loading files:/opt/ngerecon/mft/sources/698e01b4ffbfc2b20c781b3a/AzureVirtualMachines.csv
+2026-02-12 16:51:47,905 INFO CSVLoader loadFile 20 CSVLoader loading files:/opt/ngerecon/mft/sources/698e01b4ffbfc2b20c781b3a/AzureVirtualMachines.csv
+2026-02-13 04:56:06,650 INFO CSVLoader loadFile 20 CSVLoader loading files:/opt/ngerecon/mft/sources/698eaeadffbfc2b414e81573/Nostro_GL_USD.csv
+2026-02-13 04:56:15,067 INFO CSVLoader loadFile 20 CSVLoader loading files:/opt/ngerecon/mft/sources/698eaec6ffbfc2b414e81574/Nostro_SWIFT_USD.csv
+2026-02-16 06:50:54,732 INFO CSVLoader loadFile 20 CSVLoader loading files:/opt/ngerecon/mft/sources/698e01b4ffbfc2b20c781b3a/AzureVirtualMachines.csv
+2026-02-16 07:16:36,586 INFO CSVLoader loadFile 20 CSVLoader loading files:/opt/ngerecon/mft/sources/6992c423ffbfc242828e9e97/41050293_dry_out_raw_information_from_cris.csv
+2026-02-16 07:18:54,436 INFO CSVLoader loadFile 20 CSVLoader loading files:/opt/ngerecon/mft/sources/6992c423ffbfc242828e9e97/41050293_dry_out_raw_information_from_cris.csv
+2026-02-17 08:52:04,667 INFO CSVLoader loadFile 20 CSVLoader loading files:/opt/ngerecon/mft/sources/69942b22ffbfc242828e9ea1/data-1769881896117.csv
+2026-02-17 08:53:22,905 INFO CSVLoader loadFile 20 CSVLoader loading files:/opt/ngerecon/mft/sources/69942b22ffbfc242828e9ea1/data-1769881896117.csv
+2026-02-17 08:54:13,653 INFO CSVLoader loadFile 20 CSVLoader loading files:/opt/ngerecon/mft/sources/69942b22ffbfc242828e9ea1/AzureVirtualMachines.csv
+2026-02-17 08:55:04,161 INFO CSVLoader loadFile 20 CSVLoader loading files:/opt/ngerecon/mft/sources/69942cd7ffbfc26ad16ce9de/AzureVirtualMachines.csv
+2026-02-17 08:56:23,397 INFO CSVLoader loadFile 20 CSVLoader loading files:/opt/ngerecon/mft/sources/69942cd7ffbfc26ad16ce9de/AzureVirtualMachines.csv
+2026-02-17 08:57:44,822 INFO CSVLoader loadFile 20 CSVLoader loading files:/opt/ngerecon/mft/sources/69942cd7ffbfc26ad16ce9de/AzureVirtualMachines.csv
+2026-02-17 08:57:54,813 INFO CSVLoader loadFile 20 CSVLoader loading files:/opt/ngerecon/mft/sources/69942cd7ffbfc26ad16ce9de/AzureVirtualMachines.csv
+2026-02-17 09:05:59,474 INFO CSVLoader loadFile 20 CSVLoader loading files:/opt/ngerecon/mft/sources/69942cd7ffbfc26ad16ce9de/AzureVirtualMachines.csv
+2026-02-17 09:06:47,812 INFO CSVLoader loadFile 20 CSVLoader loading files:/opt/ngerecon/mft/sources/69942cd7ffbfc26ad16ce9de/AzureVirtualMachines.csv
+2026-02-17 09:06:55,978 INFO CSVLoader loadFile 20 CSVLoader loading files:/opt/ngerecon/mft/sources/69942cd7ffbfc26ad16ce9de/AzureVirtualMachines.csv
+2026-02-17 09:10:23,258 INFO CSVLoader loadFile 20 CSVLoader loading files:/opt/ngerecon/mft/sources/69942cd7ffbfc26ad16ce9de/AzureVirtualMachines.csv
+2026-02-17 09:10:47,117 INFO CSVLoader loadFile 20 CSVLoader loading files:/opt/ngerecon/mft/sources/69942cd7ffbfc26ad16ce9de/AzureVirtualMachines.csv
+2026-02-17 09:11:03,598 INFO CSVLoader loadFile 20 CSVLoader loading files:/opt/ngerecon/mft/sources/69942b22ffbfc242828e9ea1/AzureVirtualMachines.csv
+2026-02-17 09:12:20,171 INFO CSVLoader loadFile 20 CSVLoader loading files:/opt/ngerecon/mft/sources/699430e5ffbfc26c05970d18/AzureVirtualMachines.csv
+2026-02-17 09:12:31,318 INFO CSVLoader loadFile 20 CSVLoader loading files:/opt/ngerecon/mft/sources/699430e5ffbfc26c05970d18/AzureVirtualMachines.csv
+2026-02-17 09:12:51,043 INFO CSVLoader loadFile 20 CSVLoader loading files:/opt/ngerecon/mft/sources/69942cd7ffbfc26ad16ce9de/AzureVirtualMachines.csv
+2026-02-17 09:13:04,893 INFO CSVLoader loadFile 20 CSVLoader loading files:/opt/ngerecon/mft/sources/699430e5ffbfc26c05970d18/AzureVirtualMachines.csv
+2026-02-17 11:22:49,045 INFO CSVLoader loadFile 20 CSVLoader loading files:/opt/ngerecon/mft/sources/69942cd7ffbfc26ad16ce9de/AzureVirtualMachines.csv
+2026-02-17 11:23:20,213 INFO CSVLoader loadFile 20 CSVLoader loading files:/opt/ngerecon/mft/sources/699430e5ffbfc26c05970d18/AzureVirtualMachines.csv
+2026-02-17 11:54:32,808 INFO CSVLoader loadFile 20 CSVLoader loading files:/opt/ngerecon/mft/sources/69942cd7ffbfc26ad16ce9de/AzureVirtualMachines.csv
+2026-02-17 11:54:50,693 INFO CSVLoader loadFile 20 CSVLoader loading files:/opt/ngerecon/mft/sources/699430e5ffbfc26c05970d18/AzureVirtualMachines.csv
+2026-02-17 11:58:37,361 INFO CSVLoader loadFile 20 CSVLoader loading files:/opt/ngerecon/mft/sources/699430e5ffbfc26c05970d18/AzureVirtualMachines.csv
+2026-02-17 12:00:06,540 INFO CSVLoader loadFile 20 CSVLoader loading files:/opt/ngerecon/mft/sources/69942cd7ffbfc26ad16ce9de/AzureVirtualMachines.csv
+2026-02-17 12:00:15,988 INFO CSVLoader loadFile 20 CSVLoader loading files:/opt/ngerecon/mft/sources/699430e5ffbfc26c05970d18/AzureVirtualMachines.csv
+2026-02-17 12:00:22,709 INFO CSVLoader loadFile 20 CSVLoader loading files:/opt/ngerecon/mft/sources/69942cd7ffbfc26ad16ce9de/AzureVirtualMachines.csv
+2026-02-17 12:03:59,086 INFO CSVLoader loadFile 20 CSVLoader loading files:/opt/ngerecon/mft/sources/69942cd7ffbfc26ad16ce9de/AzureVirtualMachines.csv
+2026-02-17 12:11:29,737 INFO CSVLoader loadFile 20 CSVLoader loading files:/opt/ngerecon/mft/sources/69942cd7ffbfc26ad16ce9de/AzureVirtualMachines.csv
+2026-02-17 12:12:00,840 INFO CSVLoader loadFile 20 CSVLoader loading files:/opt/ngerecon/mft/sources/699430e5ffbfc26c05970d18/AzureVirtualMachines.csv
+2026-02-17 12:20:08,781 INFO FindFiles findFiles 28 -------------------------------------------------
+2026-02-17 12:20:08,781 INFO FindFiles findFiles 29 Files found with pattern Nostr*.*.csv : 1
+2026-02-17 12:20:08,786 INFO CSVLoader loadFile 20 CSVLoader loading files:['/opt/ngerecon/mft/sources/698eaeadffbfc2b414e81573/Nostro_GL_USD.csv']
+2026-02-17 12:20:08,808 INFO CSVLoader loadFile 97 Total Records In CSV File : 1789
+2026-02-17 12:20:08,830 INFO FindFiles findFiles 28 -------------------------------------------------
+2026-02-17 12:20:08,830 INFO FindFiles findFiles 29 Files found with pattern Nostr*.*.csv : 1
+2026-02-17 12:20:08,835 INFO CSVLoader loadFile 20 CSVLoader loading files:['/opt/ngerecon/mft/sources/698eaec6ffbfc2b414e81574/Nostro_SWIFT_USD.csv']
+2026-02-17 12:20:08,868 INFO CSVLoader loadFile 97 Total Records In CSV File : 1534
+2026-02-17 12:20:08,884 INFO FlowElements run 759 N-Way Match Initiated
+2026-02-17 12:20:08,885 INFO FilterExecutor run 26 Evaluation expression df = df[df['Cash Amt'].notnull() & (df['Cash Amt']!='')]
+2026-02-17 12:20:08,886 INFO FilterExecutor run 26 Evaluation expression df = df[df['Trans Num'].notnull() & (df['Trans Num']!='')]
+2026-02-17 12:20:08,889 INFO FilterExecutor run 26 Evaluation expression df = df[df['Amount'].notnull() & (df['Amount']!='')]
+2026-02-17 12:20:08,890 INFO FilterExecutor run 26 Evaluation expression df = df[df['Transation Reference'].notnull() & (df['Transation Reference']!='')]
+2026-02-17 12:24:42,123 INFO FindFiles findFiles 28 -------------------------------------------------
+2026-02-17 12:24:42,123 INFO FindFiles findFiles 29 Files found with pattern Nostr*.*.csv : 1
+2026-02-17 12:24:42,127 INFO CSVLoader loadFile 20 CSVLoader loading files:['/opt/ngerecon/mft/sources/698eaeadffbfc2b414e81573/Nostro_GL_USD.csv']
+2026-02-17 12:24:42,148 INFO CSVLoader loadFile 97 Total Records In CSV File : 1789
+2026-02-17 12:24:42,169 INFO FindFiles findFiles 28 -------------------------------------------------
+2026-02-17 12:24:42,169 INFO FindFiles findFiles 29 Files found with pattern Nostr*.*.csv : 1
+2026-02-17 12:24:42,173 INFO CSVLoader loadFile 20 CSVLoader loading files:['/opt/ngerecon/mft/sources/698eaec6ffbfc2b414e81574/Nostro_SWIFT_USD.csv']
+2026-02-17 12:24:42,204 INFO CSVLoader loadFile 97 Total Records In CSV File : 1534
+2026-02-17 12:24:42,220 INFO FlowElements run 759 N-Way Match Initiated
+2026-02-17 12:24:42,221 INFO FilterExecutor run 26 Evaluation expression df = df[df['Cash Amt'].notnull() & (df['Cash Amt']!='')]
+2026-02-17 12:24:42,222 INFO FilterExecutor run 26 Evaluation expression df = df[df['Trans Num'].notnull() & (df['Trans Num']!='')]
+2026-02-17 12:24:42,224 INFO FilterExecutor run 26 Evaluation expression df = df[df['Amount'].notnull() & (df['Amount']!='')]
+2026-02-17 12:24:42,225 INFO FilterExecutor run 26 Evaluation expression df = df[df['Transation Reference'].notnull() & (df['Transation Reference']!='')]
+2026-02-17 12:24:42,486 INFO FlowElements run 1226 Storing data in path /opt/ngerecon/mft/OUTPUT/698eaedfffbfc2b414e81575/wizard/
+2026-02-17 12:25:21,318 INFO FindFiles findFiles 28 -------------------------------------------------
+2026-02-17 12:25:21,318 INFO FindFiles findFiles 29 Files found with pattern Nostr*.*.csv : 1
+2026-02-17 12:25:21,323 INFO CSVLoader loadFile 20 CSVLoader loading files:['/opt/ngerecon/mft/sources/698eaeadffbfc2b414e81573/Nostro_GL_USD.csv']
+2026-02-17 12:25:21,344 INFO CSVLoader loadFile 97 Total Records In CSV File : 1789
+2026-02-17 12:25:21,365 INFO FindFiles findFiles 28 -------------------------------------------------
+2026-02-17 12:25:21,365 INFO FindFiles findFiles 29 Files found with pattern Nostr*.*.csv : 1
+2026-02-17 12:25:21,369 INFO CSVLoader loadFile 20 CSVLoader loading files:['/opt/ngerecon/mft/sources/698eaec6ffbfc2b414e81574/Nostro_SWIFT_USD.csv']
+2026-02-17 12:25:21,402 INFO CSVLoader loadFile 97 Total Records In CSV File : 1534
+2026-02-17 12:25:21,417 INFO FlowElements run 759 N-Way Match Initiated
+2026-02-17 12:25:21,418 INFO FilterExecutor run 26 Evaluation expression df = df[df['Cash Amt'].notnull() & (df['Cash Amt']!='')]
+2026-02-17 12:25:21,419 INFO FilterExecutor run 26 Evaluation expression df = df[df['Trans Num'].notnull() & (df['Trans Num']!='')]
+2026-02-17 12:25:21,422 INFO FilterExecutor run 26 Evaluation expression df = df[df['Amount'].notnull() & (df['Amount']!='')]
+2026-02-17 12:25:21,423 INFO FilterExecutor run 26 Evaluation expression df = df[df['Transation Reference'].notnull() & (df['Transation Reference']!='')]
+2026-02-17 12:25:21,687 INFO FlowElements run 1226 Storing data in path /opt/ngerecon/mft/OUTPUT/698eaedfffbfc2b414e81575/wizard/
+2026-02-17 12:25:22,918 INFO FlowElements run 1413 =====> Recon Execution Completed <=====
+2026-02-17 12:26:36,453 INFO FindFiles findFiles 28 -------------------------------------------------
+2026-02-17 12:26:36,454 INFO FindFiles findFiles 29 Files found with pattern Nostr*.*.csv : 1
+2026-02-17 12:26:36,459 INFO CSVLoader loadFile 20 CSVLoader loading files:['/opt/ngerecon/mft/sources/698eaeadffbfc2b414e81573/Nostro_GL_USD.csv']
+2026-02-17 12:26:36,479 INFO CSVLoader loadFile 97 Total Records In CSV File : 1789
+2026-02-17 12:26:36,500 INFO FindFiles findFiles 28 -------------------------------------------------
+2026-02-17 12:26:36,500 INFO FindFiles findFiles 29 Files found with pattern Nostr*.*.csv : 1
+2026-02-17 12:26:36,505 INFO CSVLoader loadFile 20 CSVLoader loading files:['/opt/ngerecon/mft/sources/698eaec6ffbfc2b414e81574/Nostro_SWIFT_USD.csv']
+2026-02-17 12:26:36,537 INFO CSVLoader loadFile 97 Total Records In CSV File : 1534
+2026-02-17 12:26:36,554 INFO FlowElements run 759 N-Way Match Initiated
+2026-02-17 12:26:36,555 INFO FilterExecutor run 26 Evaluation expression df = df[df['Cash Amt'].notnull() & (df['Cash Amt']!='')]
+2026-02-17 12:26:36,556 INFO FilterExecutor run 26 Evaluation expression df = df[df['Trans Num'].notnull() & (df['Trans Num']!='')]
+2026-02-17 12:26:36,558 INFO FilterExecutor run 26 Evaluation expression df = df[df['Amount'].notnull() & (df['Amount']!='')]
+2026-02-17 12:26:36,559 INFO FilterExecutor run 26 Evaluation expression df = df[df['Transation Reference'].notnull() & (df['Transation Reference']!='')]
+2026-02-17 12:26:36,776 INFO FlowElements run 1226 Storing data in path /opt/ngerecon/mft/OUTPUT/698eaedfffbfc2b414e81575/wizard/
+2026-02-17 12:27:16,656 INFO FindFiles findFiles 28 -------------------------------------------------
+2026-02-17 12:27:16,656 INFO FindFiles findFiles 29 Files found with pattern Nostr*.*.csv : 1
+2026-02-17 12:27:16,661 INFO CSVLoader loadFile 20 CSVLoader loading files:['/opt/ngerecon/mft/sources/698eaeadffbfc2b414e81573/Nostro_GL_USD.csv']
+2026-02-17 12:27:16,682 INFO CSVLoader loadFile 97 Total Records In CSV File : 1789
+2026-02-17 12:27:16,702 INFO FindFiles findFiles 28 -------------------------------------------------
+2026-02-17 12:27:16,702 INFO FindFiles findFiles 29 Files found with pattern Nostr*.*.csv : 1
+2026-02-17 12:27:16,706 INFO CSVLoader loadFile 20 CSVLoader loading files:['/opt/ngerecon/mft/sources/698eaec6ffbfc2b414e81574/Nostro_SWIFT_USD.csv']
+2026-02-17 12:27:16,738 INFO CSVLoader loadFile 97 Total Records In CSV File : 1534
+2026-02-17 12:27:16,754 INFO FlowElements run 759 N-Way Match Initiated
+2026-02-17 12:27:16,754 INFO FilterExecutor run 26 Evaluation expression df = df[df['Cash Amt'].notnull() & (df['Cash Amt']!='')]
+2026-02-17 12:27:16,755 INFO FilterExecutor run 26 Evaluation expression df = df[df['Trans Num'].notnull() & (df['Trans Num']!='')]
+2026-02-17 12:27:16,757 INFO FilterExecutor run 26 Evaluation expression df = df[df['Amount'].notnull() & (df['Amount']!='')]
+2026-02-17 12:27:16,758 INFO FilterExecutor run 26 Evaluation expression df = df[df['Transation Reference'].notnull() & (df['Transation Reference']!='')]
+2026-02-17 12:27:17,024 INFO FlowElements run 1226 Storing data in path /opt/ngerecon/mft/OUTPUT/698eaedfffbfc2b414e81575/wizard/
+2026-02-17 12:27:18,236 INFO FlowElements run 1413 =====> Recon Execution Completed <=====
+2026-02-17 12:27:30,267 INFO FindFiles findFiles 28 -------------------------------------------------
+2026-02-17 12:27:30,267 INFO FindFiles findFiles 29 Files found with pattern Nostr*.*.csv : 1
+2026-02-17 12:27:30,271 INFO CSVLoader loadFile 20 CSVLoader loading files:['/opt/ngerecon/mft/sources/698eaeadffbfc2b414e81573/Nostro_GL_USD.csv']
+2026-02-17 12:27:30,291 INFO CSVLoader loadFile 97 Total Records In CSV File : 1789
+2026-02-17 12:27:30,311 INFO FindFiles findFiles 28 -------------------------------------------------
+2026-02-17 12:27:30,312 INFO FindFiles findFiles 29 Files found with pattern Nostr*.*.csv : 1
+2026-02-17 12:27:30,316 INFO CSVLoader loadFile 20 CSVLoader loading files:['/opt/ngerecon/mft/sources/698eaec6ffbfc2b414e81574/Nostro_SWIFT_USD.csv']
+2026-02-17 12:27:30,348 INFO CSVLoader loadFile 97 Total Records In CSV File : 1534
+2026-02-17 12:27:30,364 INFO FlowElements run 759 N-Way Match Initiated
+2026-02-17 12:27:30,365 INFO FilterExecutor run 26 Evaluation expression df = df[df['Cash Amt'].notnull() & (df['Cash Amt']!='')]
+2026-02-17 12:27:30,366 INFO FilterExecutor run 26 Evaluation expression df = df[df['Trans Num'].notnull() & (df['Trans Num']!='')]
+2026-02-17 12:27:30,368 INFO FilterExecutor run 26 Evaluation expression df = df[df['Amount'].notnull() & (df['Amount']!='')]
+2026-02-17 12:27:30,369 INFO FilterExecutor run 26 Evaluation expression df = df[df['Transation Reference'].notnull() & (df['Transation Reference']!='')]
+2026-02-17 12:27:30,589 INFO FlowElements run 1226 Storing data in path /opt/ngerecon/mft/OUTPUT/698eaedfffbfc2b414e81575/wizard/
+2026-02-17 12:27:31,786 INFO FlowElements run 1413 =====> Recon Execution Completed <=====
+2026-02-17 12:31:19,031 INFO FindFiles findFiles 28 -------------------------------------------------
+2026-02-17 12:31:19,031 INFO FindFiles findFiles 29 Files found with pattern Nostr*.*.csv : 1
+2026-02-17 12:31:19,037 INFO CSVLoader loadFile 20 CSVLoader loading files:['/opt/ngerecon/mft/sources/698eaeadffbfc2b414e81573/Nostro_GL_USD.csv']
+2026-02-17 12:31:19,059 INFO CSVLoader loadFile 97 Total Records In CSV File : 1789
+2026-02-17 12:31:19,080 INFO FindFiles findFiles 28 -------------------------------------------------
+2026-02-17 12:31:19,080 INFO FindFiles findFiles 29 Files found with pattern Nostr*.*.csv : 1
+2026-02-17 12:31:19,084 INFO CSVLoader loadFile 20 CSVLoader loading files:['/opt/ngerecon/mft/sources/698eaec6ffbfc2b414e81574/Nostro_SWIFT_USD.csv']
+2026-02-17 12:31:19,115 INFO CSVLoader loadFile 97 Total Records In CSV File : 1534
+2026-02-17 12:31:19,131 INFO FlowElements run 759 N-Way Match Initiated
+2026-02-17 12:31:19,132 INFO FilterExecutor run 26 Evaluation expression df = df[df['Cash Amt'].notnull() & (df['Cash Amt']!='')]
+2026-02-17 12:31:19,133 INFO FilterExecutor run 26 Evaluation expression df = df[df['Trans Num'].notnull() & (df['Trans Num']!='')]
+2026-02-17 12:31:19,136 INFO FilterExecutor run 26 Evaluation expression df = df[df['Amount'].notnull() & (df['Amount']!='')]
+2026-02-17 12:31:19,137 INFO FilterExecutor run 26 Evaluation expression df = df[df['Transation Reference'].notnull() & (df['Transation Reference']!='')]
+2026-02-17 12:31:19,399 INFO FlowElements run 1226 Storing data in path /opt/ngerecon/mft/OUTPUT/698eaedfffbfc2b414e81575/wizard/
+2026-02-17 12:31:20,627 INFO FlowElements run 1413 =====> Recon Execution Completed <=====
+2026-02-17 12:31:42,554 INFO FindFiles findFiles 28 -------------------------------------------------
+2026-02-17 12:31:42,555 INFO FindFiles findFiles 29 Files found with pattern Nostr*.*.csv : 1
+2026-02-17 12:31:42,559 INFO CSVLoader loadFile 20 CSVLoader loading files:['/opt/ngerecon/mft/sources/698eaeadffbfc2b414e81573/Nostro_GL_USD.csv']
+2026-02-17 12:31:42,579 INFO CSVLoader loadFile 97 Total Records In CSV File : 1789
+2026-02-17 12:31:42,599 INFO FindFiles findFiles 28 -------------------------------------------------
+2026-02-17 12:31:42,599 INFO FindFiles findFiles 29 Files found with pattern Nostr*.*.csv : 1
+2026-02-17 12:31:42,603 INFO CSVLoader loadFile 20 CSVLoader loading files:['/opt/ngerecon/mft/sources/698eaec6ffbfc2b414e81574/Nostro_SWIFT_USD.csv']
+2026-02-17 12:31:42,634 INFO CSVLoader loadFile 97 Total Records In CSV File : 1534
+2026-02-17 12:31:42,650 INFO FlowElements run 759 N-Way Match Initiated
+2026-02-17 12:31:42,651 INFO FilterExecutor run 26 Evaluation expression df = df[df['Cash Amt'].notnull() & (df['Cash Amt']!='')]
+2026-02-17 12:31:42,652 INFO FilterExecutor run 26 Evaluation expression df = df[df['Trans Num'].notnull() & (df['Trans Num']!='')]
+2026-02-17 12:31:42,654 INFO FilterExecutor run 26 Evaluation expression df = df[df['Amount'].notnull() & (df['Amount']!='')]
+2026-02-17 12:31:42,655 INFO FilterExecutor run 26 Evaluation expression df = df[df['Transation Reference'].notnull() & (df['Transation Reference']!='')]
+2026-02-17 12:31:42,870 INFO FlowElements run 1226 Storing data in path /opt/ngerecon/mft/OUTPUT/698eaedfffbfc2b414e81575/wizard/
+2026-02-17 12:31:44,088 INFO FlowElements run 1413 =====> Recon Execution Completed <=====
+2026-02-17 12:34:18,651 INFO FindFiles findFiles 28 -------------------------------------------------
+2026-02-17 12:34:18,651 INFO FindFiles findFiles 29 Files found with pattern Nostr*.*.csv : 1
+2026-02-17 12:34:18,656 INFO CSVLoader loadFile 20 CSVLoader loading files:['/opt/ngerecon/mft/sources/698eaeadffbfc2b414e81573/Nostro_GL_USD.csv']
+2026-02-17 12:34:18,677 INFO CSVLoader loadFile 97 Total Records In CSV File : 1789
+2026-02-17 12:34:18,697 INFO FindFiles findFiles 28 -------------------------------------------------
+2026-02-17 12:34:18,697 INFO FindFiles findFiles 29 Files found with pattern Nostr*.*.csv : 1
+2026-02-17 12:34:18,701 INFO CSVLoader loadFile 20 CSVLoader loading files:['/opt/ngerecon/mft/sources/698eaec6ffbfc2b414e81574/Nostro_SWIFT_USD.csv']
+2026-02-17 12:34:18,733 INFO CSVLoader loadFile 97 Total Records In CSV File : 1534
+2026-02-17 12:34:18,749 INFO FlowElements run 759 N-Way Match Initiated
+2026-02-17 12:34:18,750 INFO FilterExecutor run 26 Evaluation expression df = df[df['Cash Amt'].notnull() & (df['Cash Amt']!='')]
+2026-02-17 12:34:18,751 INFO FilterExecutor run 26 Evaluation expression df = df[df['Trans Num'].notnull() & (df['Trans Num']!='')]
+2026-02-17 12:34:18,753 INFO FilterExecutor run 26 Evaluation expression df = df[df['Amount'].notnull() & (df['Amount']!='')]
+2026-02-17 12:34:18,754 INFO FilterExecutor run 26 Evaluation expression df = df[df['Transation Reference'].notnull() & (df['Transation Reference']!='')]
+2026-02-17 12:34:19,011 INFO FlowElements run 1226 Storing data in path /opt/ngerecon/mft/OUTPUT/698eaedfffbfc2b414e81575/wizard/
+2026-02-17 12:34:20,209 INFO FlowElements run 1413 =====> Recon Execution Completed <=====
+2026-02-17 12:48:39,802 INFO FindFiles findFiles 28 -------------------------------------------------
+2026-02-17 12:48:39,802 INFO FindFiles findFiles 29 Files found with pattern Nostr*.*.csv : 1
+2026-02-17 12:48:39,807 INFO CSVLoader loadFile 20 CSVLoader loading files:['/opt/ngerecon/mft/sources/698eaeadffbfc2b414e81573/Nostro_GL_USD.csv']
+2026-02-17 12:48:39,869 INFO CSVLoader loadFile 97 Total Records In CSV File : 1789
+2026-02-17 12:48:39,891 INFO FindFiles findFiles 28 -------------------------------------------------
+2026-02-17 12:48:39,891 INFO FindFiles findFiles 29 Files found with pattern Nostr*.*.csv : 1
+2026-02-17 12:48:39,895 INFO CSVLoader loadFile 20 CSVLoader loading files:['/opt/ngerecon/mft/sources/698eaec6ffbfc2b414e81574/Nostro_SWIFT_USD.csv']
+2026-02-17 12:48:39,927 INFO CSVLoader loadFile 97 Total Records In CSV File : 1534
+2026-02-17 12:48:39,944 INFO FlowElements run 759 N-Way Match Initiated
+2026-02-17 12:48:39,945 INFO FilterExecutor run 26 Evaluation expression df = df[df['Cash Amt'].notnull() & (df['Cash Amt']!='')]
+2026-02-17 12:48:39,946 INFO FilterExecutor run 26 Evaluation expression df = df[df['Trans Num'].notnull() & (df['Trans Num']!='')]
+2026-02-17 12:48:39,948 INFO FilterExecutor run 26 Evaluation expression df = df[df['Amount'].notnull() & (df['Amount']!='')]
+2026-02-17 12:48:39,949 INFO FilterExecutor run 26 Evaluation expression df = df[df['Transation Reference'].notnull() & (df['Transation Reference']!='')]
+2026-02-17 12:48:40,169 INFO FlowElements run 1226 Storing data in path /opt/ngerecon/mft/OUTPUT/698eaedfffbfc2b414e81575/wizard/
+2026-02-17 12:48:41,376 INFO FlowElements run 1413 =====> Recon Execution Completed <=====
+2026-02-17 13:01:36,943 INFO FindFiles findFiles 28 -------------------------------------------------
+2026-02-17 13:01:36,943 INFO FindFiles findFiles 29 Files found with pattern Nostr*.*.csv : 1
+2026-02-17 13:01:36,949 INFO CSVLoader loadFile 20 CSVLoader loading files:['/opt/ngerecon/mft/sources/698eaeadffbfc2b414e81573/Nostro_GL_USD.csv']
+2026-02-17 13:01:36,971 INFO CSVLoader loadFile 97 Total Records In CSV File : 1789
+2026-02-17 13:01:36,992 INFO FindFiles findFiles 28 -------------------------------------------------
+2026-02-17 13:01:36,992 INFO FindFiles findFiles 29 Files found with pattern Nostr*.*.csv : 1
+2026-02-17 13:01:36,996 INFO CSVLoader loadFile 20 CSVLoader loading files:['/opt/ngerecon/mft/sources/698eaec6ffbfc2b414e81574/Nostro_SWIFT_USD.csv']
+2026-02-17 13:01:37,028 INFO CSVLoader loadFile 97 Total Records In CSV File : 1534
+2026-02-17 13:01:37,044 INFO FlowElements run 759 N-Way Match Initiated
+2026-02-17 13:01:37,045 INFO FilterExecutor run 26 Evaluation expression df = df[df['Cash Amt'].notnull() & (df['Cash Amt']!='')]
+2026-02-17 13:01:37,046 INFO FilterExecutor run 26 Evaluation expression df = df[df['Trans Num'].notnull() & (df['Trans Num']!='')]
+2026-02-17 13:01:37,049 INFO FilterExecutor run 26 Evaluation expression df = df[df['Amount'].notnull() & (df['Amount']!='')]
+2026-02-17 13:01:37,050 INFO FilterExecutor run 26 Evaluation expression df = df[df['Transation Reference'].notnull() & (df['Transation Reference']!='')]
+2026-02-17 13:01:37,311 INFO FlowElements run 1226 Storing data in path /opt/ngerecon/mft/OUTPUT/698eaedfffbfc2b414e81575/wizard/
+2026-02-17 13:50:50,129 INFO FindFiles findFiles 28 -------------------------------------------------
+2026-02-17 13:50:50,129 INFO FindFiles findFiles 29 Files found with pattern Nostr*.*.csv : 1
+2026-02-17 13:50:50,133 INFO CSVLoader loadFile 20 CSVLoader loading files:['/opt/ngerecon/mft/sources/698eaeadffbfc2b414e81573/Nostro_GL_USD.csv']
+2026-02-17 13:50:50,155 INFO CSVLoader loadFile 97 Total Records In CSV File : 1789
+2026-02-17 13:50:50,176 INFO FindFiles findFiles 28 -------------------------------------------------
+2026-02-17 13:50:50,176 INFO FindFiles findFiles 29 Files found with pattern Nostr*.*.csv : 1
+2026-02-17 13:50:50,181 INFO CSVLoader loadFile 20 CSVLoader loading files:['/opt/ngerecon/mft/sources/698eaec6ffbfc2b414e81574/Nostro_SWIFT_USD.csv']
+2026-02-17 13:50:50,214 INFO CSVLoader loadFile 97 Total Records In CSV File : 1534
+2026-02-17 13:50:50,231 INFO FilterExecutor run 26 Evaluation expression df = df.with_columns(pl.col('Cash Amt').cast(pl.Float64).alias('Cash Amt'))
+2026-02-18 06:57:07,869 INFO CSVLoader loadFile 20 CSVLoader loading files:/opt/ngerecon/mft/sources/5fa27a28098f6b0886790c6e/Chargeback_Details_2807202.csv
+2026-02-18 06:59:56,756 INFO CSVLoader loadFile 20 CSVLoader loading files:/opt/ngerecon/mft/sources/698eaeadffbfc2b414e81573/Nostro_GL_USD.csv
+2026-02-18 07:54:15,651 INFO FindFiles findFiles 28 -------------------------------------------------
+2026-02-18 07:54:15,651 INFO FindFiles findFiles 29 Files found with pattern Nostr*.*.csv : 1
+2026-02-18 07:54:15,655 INFO CSVLoader loadFile 20 CSVLoader loading files:['/opt/ngerecon/mft/sources/698eaeadffbfc2b414e81573/Nostro_GL_USD.csv']
+2026-02-18 07:54:15,674 INFO CSVLoader loadFile 97 Total Records In CSV File : 1789
+2026-02-18 07:54:15,695 INFO FindFiles findFiles 28 -------------------------------------------------
+2026-02-18 07:54:15,695 INFO FindFiles findFiles 29 Files found with pattern CASHF*.*.xlsx : 1
+2026-02-18 07:54:15,701 INFO ExcelLoader loadFile 64 Loading excel file /opt/ngerecon/mft/sources/6995481dffbfc2869fe96e55/CASHFREE_BANK_FEB16.xlsx
+2026-02-18 07:54:15,701 INFO ExcelLoader loadFile 223 /opt/ngerecon/mft/sources/6995481dffbfc2869fe96e55/CASHFREE_BANK_FEB16.xlsx
+2026-02-18 07:54:15,701 INFO ExcelLoader loadFile 224 Traceback (most recent call last):
+  File "/data/ngerecon/wizard/wizard-flask/./prerecon/ExcelLoader.py", line 71, in loadFile
+    xls = xlrd.open_workbook(fileName, on_demand=True)
+  File "/data/ngerecon/wizard_env/lib/python3.9/site-packages/xlrd/__init__.py", line 170, in open_workbook
+    raise XLRDError(FILE_FORMAT_DESCRIPTIONS[file_format]+'; not supported')
+xlrd.biffh.XLRDError: Excel xlsx file; not supported
+
+2026-02-18 07:54:15,701 INFO ExcelLoader loadFile 225 Unable to load the file /opt/ngerecon/mft/sources/6995481dffbfc2869fe96e55/CASHFREE_BANK_FEB16.xlsx.
+Please check that file is readable and is as per the configured structure.
+If problem persists contact Administrator.
+2026-02-18 07:54:41,957 INFO FindFiles findFiles 28 -------------------------------------------------
+2026-02-18 07:54:41,957 INFO FindFiles findFiles 29 Files found with pattern Nostr*.*.csv : 1
+2026-02-18 07:54:41,961 INFO CSVLoader loadFile 20 CSVLoader loading files:['/opt/ngerecon/mft/sources/698eaeadffbfc2b414e81573/Nostro_GL_USD.csv']
+2026-02-18 07:54:41,979 INFO CSVLoader loadFile 97 Total Records In CSV File : 1789
+2026-02-18 07:54:42,001 INFO FindFiles findFiles 28 -------------------------------------------------
+2026-02-18 07:54:42,001 INFO FindFiles findFiles 29 Files found with pattern CASHF*.*.xlsx : 1
+2026-02-18 07:54:42,007 INFO ExcelLoader loadFile 64 Loading excel file /opt/ngerecon/mft/sources/6995481dffbfc2869fe96e55/CASHFREE_BANK_FEB16.xlsx
+2026-02-18 07:54:42,007 INFO ExcelLoader loadFile 223 /opt/ngerecon/mft/sources/6995481dffbfc2869fe96e55/CASHFREE_BANK_FEB16.xlsx
+2026-02-18 07:54:42,008 INFO ExcelLoader loadFile 224 Traceback (most recent call last):
+  File "/data/ngerecon/wizard/wizard-flask/./prerecon/ExcelLoader.py", line 71, in loadFile
+    xls = xlrd.open_workbook(fileName, on_demand=True)
+  File "/data/ngerecon/wizard_env/lib/python3.9/site-packages/xlrd/__init__.py", line 170, in open_workbook
+    raise XLRDError(FILE_FORMAT_DESCRIPTIONS[file_format]+'; not supported')
+xlrd.biffh.XLRDError: Excel xlsx file; not supported
+
+2026-02-18 07:54:42,008 INFO ExcelLoader loadFile 225 Unable to load the file /opt/ngerecon/mft/sources/6995481dffbfc2869fe96e55/CASHFREE_BANK_FEB16.xlsx.
+Please check that file is readable and is as per the configured structure.
+If problem persists contact Administrator.
+2026-02-20 13:14:26,356 INFO CSVLoader loadFile 20 CSVLoader loading files:/opt/ngerecon/mft/sources/69985addffbfc29fb9b9362a/INCREFF_SALE.csv
+2026-02-20 13:14:36,840 INFO CSVLoader loadFile 20 CSVLoader loading files:/opt/ngerecon/mft/sources/69985b5bffbfc29fb9b9362b/RETURN_SR.csv
+2026-02-20 13:18:22,844 INFO FindFiles findFiles 28 -------------------------------------------------
+2026-02-20 13:18:22,844 INFO FindFiles findFiles 29 Files found with pattern ERP_I*.*.xlsx : 1
+2026-02-20 13:18:22,851 INFO ExcelLoader loadFile 64 Loading excel file /opt/ngerecon/mft/sources/69985aa5ffbfc29fb9b93629/ERP_INCREFF.xlsx
+2026-02-20 13:18:22,852 INFO ExcelLoader loadFile 223 /opt/ngerecon/mft/sources/69985aa5ffbfc29fb9b93629/ERP_INCREFF.xlsx
+2026-02-20 13:18:22,852 INFO ExcelLoader loadFile 224 Traceback (most recent call last):
+  File "/data/ngerecon/wizard/wizard-flask/./prerecon/ExcelLoader.py", line 71, in loadFile
+    xls = xlrd.open_workbook(fileName, on_demand=True)
+  File "/data/ngerecon/wizard_env/lib/python3.9/site-packages/xlrd/__init__.py", line 170, in open_workbook
+    raise XLRDError(FILE_FORMAT_DESCRIPTIONS[file_format]+'; not supported')
+xlrd.biffh.XLRDError: Excel xlsx file; not supported
+
+2026-02-20 13:18:22,852 INFO ExcelLoader loadFile 225 Unable to load the file /opt/ngerecon/mft/sources/69985aa5ffbfc29fb9b93629/ERP_INCREFF.xlsx.
+Please check that file is readable and is as per the configured structure.
+If problem persists contact Administrator.
+2026-03-11 14:27:40,171 INFO CSVLoader loadFile 20 CSVLoader loading files:/opt/ngerecon/mft/sources/69b16d852b08cab5b3eddd8a/myntra_order_report.csv
+2026-03-11 14:36:16,475 INFO CSVLoader loadFile 20 CSVLoader loading files:/opt/ngerecon/mft/sources/69b16fa72b08cab5b3eddd95/INCREFF_MYNTRA.csv
+2026-03-12 06:06:40,117 INFO CSVLoader loadFile 20 CSVLoader loading files:/opt/ngerecon/mft/sources/69b16fa72b08cab5b3eddd95/INCREFF_MYNTRA.csv
+2026-03-12 08:27:06,235 INFO CSVLoader loadFile 20 CSVLoader loading files:/opt/ngerecon/mft/sources/69b26a0c2b08ca6914515165/DELHIVERY_AIR apr.csv
+2026-03-12 08:27:16,762 INFO CSVLoader loadFile 20 CSVLoader loading files:/opt/ngerecon/mft/sources/69b26a322b08ca6914515166/DELHIVERY_SURFACE apr.csv

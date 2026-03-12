@@ -1,0 +1,206 @@
+{
+  "flaskBaseUrl": "/api",
+  "secretKey": "0fd702f7-5830-40f2-8165-40c85b743837",
+  "applicationModules": [
+    "application"
+  ],
+  "sessionSalt": "699f4e45-e317-4150-b1ee-ae543f662df2",
+  "cookieName": "ngereconbom.com",
+  "cookieDomain": "ngereconbom.com",
+  "sessionTimeoutSecs": 86400,
+  "logBaseDir": "/tmp/log/ngerecon_suryo/",
+  "dataBackupDir": "/var/data/ngerecon_suryo/",
+  "flaskLogFile": "apiaccess",
+  "flaskMaxBytes": 50000000,
+  "flaskBackupCount": 100,
+  "agreementTypeId": 144,
+  "allowedDomains": [
+    "https://code.myconnectwise.net"
+  ],
+  "contentDir": "/usr/share/nginx/www/ngerecon_suryo/ui/app/files/",
+  "usersMongoUrl": "mongodb://localhost/smartrecon",
+  "usersDatabaseName": "ngerecon_suryo",
+  "databaseName": "ngerecon_suryo",
+  "mongoHost": "localhost",
+  "mongoUrl": "mongodb://localhost/ssodb",
+  "isReplicaSet": false,
+  "replicaSetName": "",
+  "ToMailForLogs": "",
+  "basepath": "",
+  "uploadDir": {
+    "file": "/usr/share/nginx/www/ngerecon_suryo/ui/files/uploads",
+    "image": "/usr/share/nginx/www/ngerecon_suryo/ui/files/reconImg",
+    "filter": "/usr/share/nginx/www/ngerecon_suryo/ui/files/filters",
+    "source": "/usr/share/nginx/www/ngerecon_suryo/ui/files/source",
+    "download": "/usr/share/nginx/www/ngerecon_suryo/ui/files/Outputs"
+  },
+  "mftPath": "/opt/reconDB/mft/",
+  "loginCount": 5,
+  "key": "HjKlEdulcnI#h$ah",
+  "iv": "RjiclAt#$fc!wldS",
+  "sourceRefMapper": {
+    "From": "from",
+    "To": "to",
+    "Description": "fileColumn",
+    "DataType": "dataType",
+    "DatePattern": "datePattern"
+  },
+  
+"reconMapper": {
+
+
+               "NEFTInward": {"reconId": "EPYMTS_CASH_APAC_61169",
+                              "reconName": "NEFT IW CBS Vs SFMS Recon",
+                              "apostrophe":["UTR Number","Dr/Cr Ind", "Related Ref.", "Sender IFSC", "Sender A/c No", "Sender A/c Name", "Benf. IFSC", "Benf. A/c No.", "Benf. Name", "NEFT/RTGS settlement account", "NEFT/RTGS Ind", "Payment Details", "Code Word", "Trans Type", "S.No", "Seq No", "Batch Id", "Sender A/c Type", "Benf. A/c Type", "Txn. Status", "Originator of Remittance", "Sender To Receiver Information", "FRESH/RETURN-Code Word", "Return Code", "Return Reason"]
+                 ,"sortOn":["UTR Number","SOURCE_NAME"],
+                 "expressions":["alldf['Benf. A/c No.']=alldf['Benf. A/c No.'].astype(str).apply(lambda x: '00000' + x if not x.startswith('00000') else x)"]
+               },
+
+               "NEFTOutward": {"reconId": "EPYMTS_CASH_APAC_61170",
+                               "reconName": "NEFT OW CBS Vs SFMS Recon",
+                               "apostrophe":["UTR Number", "Dr/Cr Ind", "Sender IFSC", "Sender A/c No", "Sender A/c Name", "Benf. IFSC", "Benf. A/c No.", "Benf. Name", "NEFT/RTGS settlement account", "Transfer Type", "Payment Details", "Code Word", "Trans Type","Orig Inwrd UTR OR Outwd for Inwrd Reject","S.No", "Seq No", "Batch Id", "Sender A/c Type", "Benf A/c Type", "Txn. Status", "Originator of Remittance", "Sender To Receiver Information"]
+                               ,"sortOn":["UTR Number","SOURCE_NAME"],
+                           "expressions":["alldf['Benf. A/c No.']=alldf['Benf. A/c No.'].astype(str).apply(lambda x: '00000' + x if not x.startswith('00000') else x)"]
+
+               },
+
+               "RTGSInward":{
+
+                   "reconId" : "EPYMTS_CASH_APAC_61173",
+	                            "reconName" : "RTGS IW CBS Vs SFMS Recon",
+                                "apostrophe":["UTR Number","Dr/Cr Ind","Return UTR", "Sender IFSC code", "Sender A/c No.", "Sender Account Name", "Benf. IFSC", "Benf. A/c No.", "Benf. Name", "RTGS settlement account", "CBS Tran Type", "Remmitance Information", "Code Word", "NEFT/RTGS Ind","SFMS_RTGS Match", "Settlement Date", "Ret Reason", "Xml UTR No.", "Rel Tran Id", "Tran End Id", "Rel Tran End Id", "Cr FIN Inst Name", "Dr FIN Inst Name", "Seq No", "Message Type", "Tran Status", "Message Id", "Rel Message Id", "Owner Adress.", "Service level proprietary", "Account Type", "Institution Information", "Settlement Time", "S.No"]
+                                ,"sortOn":["UTR Number","SOURCE_NAME"],
+                                "expressions":["alldf['Value Date']=pandas.to_datetime(alldf['Value Date'],format='%d-%m-%Y %H:%M:%S')",
+                                               "alldf['Value Date']=alldf['Value Date'].apply(lambda x: x.strftime('%d/%m/%Y'))"
+                                ]
+               },
+
+               "RTGSOutward":{
+                   "reconId" : "EPYMTS_CASH_APAC_61174",
+	                            "reconName" : "RTGS OW CBS vs SFMS Recon",
+                                "apostrophe":["UTR Number", "Dr/Cr Ind","Return UTR", "Ret Reason", "Sender IFSC code", "Sender A/c No.", "Sender Account Name", "Benf. IFSC", "Benf. A/c No.", "Benf. Name", "Xml UTR No.", "Rel Tran Id", "Tran End Id", "Rel Tran End Id", "Failure Code", "Failure Reason", "Cr FIN Inst Name", "Dr FIN Inst Name", "Seq No", "Message Type", "Tran Status", "Message Id", "Rel Message Id", "Owner Adress.", "Service level proprietary", "Account Type", "Institution Information", "Remmitance Information", "Settlement Time", "S.No", "RTGS settlement account", "CBS Tran Type", "Code Word", "Transfer Type"]
+                                ,"sortOn":["UTR Number","SOURCE_NAME"], "expressions":["alldf['Value Date']=pandas.to_datetime(alldf['Value Date'],format='%d-%m-%Y %H:%M:%S')",
+                                               "alldf['Value Date']=alldf['Value Date'].apply(lambda x: x.strftime('%d/%m/%Y'))"]
+
+               },
+
+                "UPIInward":{
+                             "apostrophe":["UTR Number", "Account Number", "ATMID", "ZTSEQ", "ETC", "Dr / Cr Ind", "TRC","Transaction Time", "CRD", "TCMT", "CBAL", "UID", "CDT", "CC", "CCDES", "ATMD", "ATMT", "NETID", "PCODE", "MSGTYP", "AUTCODE", "ZMCC", "FEED_FILE_NAME", "SOURCE_NAME", "System_Idx", "CARRY_FORWARD", "Ageing", "NPCI CarryForward", "NPCI Match", "SWITCH CarryForward", "LINK_ID", "SWITCH Match", "Participant Id", "Transaction Type", "Response Code", "Transaction Time", "From Account Type", "To Account Type", "Pan Number", "Member Number", "Approval Number", "System Trace Audit Number", "Merchant Category Code", "Card Acceptor Settl Date", "Card Acceptor Id", "Card Acceptor Terminal Id", "Card Acceptor Term. Location", "Aquirer Id", "Transaction Currency Code", "Actual Transaction Amount", "Trans Activity Fee", "Issuer 1 Settlement Amount", "Issuer Settlement Amount", "Issuer Stl Fee", "Issuer Stl Proc Fee", "Cardholder Bill Currency", "Cardholder Bill Amount", "Cardholder Active Fee", "Cardholder Proc Fee", "Cardholder Svc Fee", "Trans Conv Rate", "Stlmnt Conv Rate", "Remarks", "Original Channel", "Ifsc Code", "CBS CarryForward", "CBS Match", "INSTITUTION_ID", "MOBILE_NO", "TXN_ID", "TXN_NOTE", "ORG_TXN_ID", "TXN_ORG_TIME", "DR/CR", "TXN_ORG_TYPE", "REF_ID", "PAYER_ADDR", "PAYEE_ADDR", "ORG_AMOUNT", "CUR", "AMOUNT_SPLIT_DETAILS", "TXN_STATUS", "RESP_DESC", "ERROR_CODE", "ORG_TXN_STATUS", "PAYER_MOBILE_NO", "PAYER_NAME", "PAYER_TYPE", "PAYER_MCC", "PAYER_IDEN_TYPE", "PAYER_ACC_TYPE", "PAYER_ACC_DETAILS", "PAYER_IFSC", "PAYER_ORG_NAME", "PAYER_ACC_NUM", "PAYER_APPROVAL_NUM", "PAYER_RESP_CODE", "DEVICE_DETAILS", "PAYEE_MOBILE_NO", "PAYEE_NAME", "PAYEE_TYPE", "PAYEE_MCC", "PAYEE_IDEN_TYPE", "PAYEE_IFSC", "PAYEE_ACC_TYPE", "PAYEE_ACC_DETAILS", "PAYEE_ORG_NAME", "PAYEE_CUR", "PAYEE_APPROVAL_NUM", "PAYEE_RESP_CODE", "START_DATETIME", "MSG_ID", "TXN_CODE", "PAYEE_MMID", "PAYER_MMID", "CBS_REF_NO", "CBS_REF_NO1", "CBS_REF_NO2", "CBS_REF_NO3", "CBS_REF_NO4", "CBS_CODE", "PAYEE_IIN", "PAYEE_AADHAR", "PAYER_IIN", "PAYER_AADHAR", "MATCHING_STATUS"]
+                              ,"sortOn":["UTR Number","SOURCE_NAME"],"columnOrder":["SOURCE_NAME","Participant Id", "Transaction Type", "UTR Number", "Amount", "Response Code", "Transaction Date", "Transaction Time","START_DATETIME", "Account Number", "From Account Type", "To Account Type", "Pan Number", "Member Number", "Approval Number", "System Trace Audit Number", "Merchant Category Code", "Card Acceptor Settl Date", "Card Acceptor Id", "Card Acceptor Terminal Id", "Card Acceptor Term. Location", "Aquirer Id", "Network Id","Account 1 Branch Id", "Account 2 Number", "Account 2 Branch Id", "Transaction Currency Code", "Actual Transaction Amount", "Trans Activity Fee", "Issuer 1 Settlement Amount", "Issuer Settlement Amount", "Issuer Stl Fee", "Issuer Stl Proc Fee", "Cardholder Bill Currency", "Cardholder Bill Amount", "Cardholder Active Fee", "Cardholder Proc Fee", "Cardholder Svc Fee", "Trans Conv Rate", "Stlmnt Conv Rate", "Remarks", "Original Channel", "Ifsc Code","FEED_FILE_NAME", "SOURCE_NAME", "STATEMENT_DATE", "System_Idx", "CARRY_FORWARD", "Ageing","CBS CarryForward","SWITCH CarryForward", "LINK_ID","ATMID", "ZTSEQ", "ETC", "Dr / Cr Ind", "TRC", "CRD", "TCMT", "CBAL", "UID", "CDT", "CC", "CCDES", "ATMD", "ATMT", "NETID", "PCODE", "MSGTYP", "AUTCODE", "ZMCC", "NPCI CarryForward", "NPCI Match" , "SWITCH Match", "Participant Id", "Transaction Type", "Response Code", "Transaction Time",  "Account 1 Number", "CBS Match", "INSTITUTION_ID", "MOBILE_NO", "TXN_ID", "TXN_NOTE", "ORG_TXN_ID", "TXN_ORG_TIME", "DR/CR", "TXN_ORG_TYPE", "REF_ID", "PAYER_ADDR", "PAYEE_ADDR", "ORG_AMOUNT", "CUR", "AMOUNT_SPLIT_DETAILS", "TXN_STATUS", "RESP_DESC", "ERROR_CODE", "ORG_TXN_STATUS", "PAYER_MOBILE_NO", "PAYER_NAME", "PAYER_TYPE", "PAYER_MCC", "PAYER_IDEN_TYPE", "PAYER_ACC_TYPE", "PAYER_ACC_DETAILS", "PAYER_IFSC", "PAYER_ORG_NAME", "PAYER_ACC_NUM", "PAYER_APPROVAL_NUM", "PAYER_RESP_CODE", "DEVICE_DETAILS", "PAYEE_MOBILE_NO", "PAYEE_NAME", "PAYEE_TYPE", "PAYEE_MCC", "PAYEE_IDEN_TYPE", "PAYEE_IFSC", "PAYEE_ACC_TYPE", "PAYEE_ACC_DETAILS", "PAYEE_ORG_NAME", "PAYEE_CUR", "PAYEE_APPROVAL_NUM", "PAYEE_RESP_CODE", "START_DATETIME", "MSG_ID", "TXN_CODE", "PAYEE_MMID", "PAYER_MMID", "CBS_REF_NO", "CBS_REF_NO1", "CBS_REF_NO2", "CBS_REF_NO3", "CBS_REF_NO4", "CBS_CODE", "PAYEE_IIN", "PAYEE_AADHAR", "PAYER_IIN", "PAYER_AADHAR", "MATCHING_STATUS"]
+
+                },
+
+                 "UPIOutward":{
+             "apostrophe":["UTR Number", "Account  Number", "ATMID", "ZTSEQ", "ETC", "Dr / Cr Ind", "TRC", "CRD", "TCMT", "CBAL", "UID", "CDT", "CC", "CCDES", "ATMD", "ATMT", "NETID", "PCODE", "MSGTYP", "AUTCODE", "ZMCC", "FEED_FILE_NAME", "SOURCE_NAME", "System_Idx", "CARRY_FORWARD", "Ageing", "NPCI CarryForward", "NPCI Match", "SWITCH CarryForward", "LINK_ID", "SWITCH Match", "Participant ID", "Transaction Type", "Response Code", "Transaction Time", "From Account Type", "To Account Type", "PAN Number", "Member Number", "Approval Number", "System Trace Audit Number", "Merchant Category Code", "Card Acceptor Settl Date", "Card Acceptor ID", "Card Acceptor Terminal ID", "Card Acceptor Term Location", "Aquirer ID", "Transaction Currency Code", "Actual Transaction Amount", "Trans Activity Fee", "REMARKS", "ORIGINAL CHANNEL", "IFSC CODE", "CBS CarryForward", "CBS Match", "INSTITUTION_ID", "MOBILE_NO", "TXN_ID", "TXN_NOTE", "ORG_TXN_ID", "TXN_ORG_TIME", "DR/CR", "TXN_ORG_TYPE", "REF_ID", "PAYER_ADDR", "PAYEE_ADDR", "ORG_AMOUNT", "CUR", "AMOUNT_SPLIT_DETAILS", "TXN_STATUS", "RESP_DESC", "ERROR_CODE", "ORG_TXN_STATUS", "PAYER_MOBILE_NO", "PAYER_NAME", "PAYER_TYPE", "PAYER_MCC", "PAYER_IDEN_TYPE", "PAYER_ACC_TYPE", "PAYER_ACC_DETAILS", "PAYER_IFSC", "PAYER_ORG_NAME", "PAYER_ACC_NUM", "PAYER_APPROVAL_NUM", "PAYER_RESP_CODE", "DEVICE_DETAILS", "PAYEE_MOBILE_NO", "PAYEE_NAME", "PAYEE_TYPE", "PAYEE_MCC", "PAYEE_IDEN_TYPE", "PAYEE_IFSC", "PAYEE_ACC_TYPE", "PAYEE_ACC_DETAILS", "PAYEE_ORG_NAME", "PAYEE_CUR", "PAYEE_APPROVAL_NUM", "PAYEE_RESP_CODE", "START_DATETIME", "MSG_ID", "TXN_CODE", "PAYEE_MMID", "PAYER_MMID", "CBS_REF_NO", "CBS_REF_NO1", "CBS_REF_NO2", "CBS_REF_NO3", "CBS_REF_NO4", "CBS_CODE", "PAYEE_IIN", "PAYEE_AADHAR", "PAYER_IIN", "PAYER_AADHAR", "MATCHING_STATUS"]
+              ,"sortOn":["UTR Number","SOURCE_NAME"],"columnOrder":["SOURCE_NAME","Participant ID", "Transaction Type", "UTR Number", "Amount", "Response Code", "Transaction Date", "Transaction Time","START_DATETIME", "Account  Number", "From Account Type", "To Account Type", "PAN Number", "Member Number", "Approval Number", "System Trace Audit Number", "Merchant Category Code", "Card Acceptor Settl Date", "Card Acceptor ID", "Card Acceptor Terminal ID", "Card Acceptor Term Location", "Aquirer ID", "Transaction Currency Code", "Actual Transaction Amount", "Trans Activity Fee", "REMARKS", "ORIGINAL CHANNEL", "IFSC CODE","FEED_FILE_NAME", "SOURCE_NAME", "STATEMENT_DATE", "System_Idx", "CARRY_FORWARD", "Ageing","CBS CarryForward","SWITCH CarryForward", "LINK_ID","ATMID", "ZTSEQ", "ETC", "Dr / Cr Ind", "TRC", "CRD", "TCMT", "CBAL", "UID", "CDT", "CC", "CCDES", "ATMD", "ATMT", "NETID", "PCODE", "MSGTYP", "AUTCODE", "ZMCC", "NPCI CarryForward", "NPCI Match" , "SWITCH Match", "Transaction Type", "Response Code", "Transaction Time", "CBS Match", "INSTITUTION_ID", "MOBILE_NO", "TXN_ID", "TXN_NOTE", "ORG_TXN_ID", "TXN_ORG_TIME", "DR/CR", "TXN_ORG_TYPE", "REF_ID", "PAYER_ADDR", "PAYEE_ADDR", "ORG_AMOUNT", "CUR", "AMOUNT_SPLIT_DETAILS", "TXN_STATUS", "RESP_DESC", "ERROR_CODE", "ORG_TXN_STATUS", "PAYER_MOBILE_NO", "PAYER_NAME", "PAYER_TYPE", "PAYER_MCC", "PAYER_IDEN_TYPE", "PAYER_ACC_TYPE", "PAYER_ACC_DETAILS", "PAYER_IFSC", "PAYER_ORG_NAME", "PAYER_ACC_NUM", "PAYER_APPROVAL_NUM", "PAYER_RESP_CODE", "DEVICE_DETAILS", "PAYEE_MOBILE_NO", "PAYEE_NAME", "PAYEE_TYPE", "PAYEE_MCC", "PAYEE_IDEN_TYPE", "PAYEE_IFSC", "PAYEE_ACC_TYPE", "PAYEE_ACC_DETAILS", "PAYEE_ORG_NAME", "PAYEE_CUR", "PAYEE_APPROVAL_NUM", "PAYEE_RESP_CODE", "START_DATETIME", "MSG_ID", "TXN_CODE", "PAYEE_MMID", "PAYER_MMID", "CBS_REF_NO", "CBS_REF_NO1", "CBS_REF_NO2", "CBS_REF_NO3", "CBS_REF_NO4", "CBS_CODE", "PAYEE_IIN", "PAYEE_AADHAR", "PAYER_IIN", "PAYER_AADHAR", "MATCHING_STATUS"]
+           },
+           "ClearingIW":{
+            "apostrophe":["Transaction Date","Cost Center","Batch number","Grid Branch","Product Type","ACCOUNT_NUMBER","Customer Name","CHEQUE_NUMBER","Presenting Bank","Status","Job","Block"," Seq Num","RBI Seq Num","CHEQUE_NUMBER","RT Num","Account Num","TC","Pres. RT", "Pres. Bank", "Pres. Branch Name", "Item Status", "Return Reason", "Chk Date", "Payee_name", "P2f_Ind", "Drawee_Details", "CBS Match", "CBS CarryForward", "MATCHING_STATUS"],
+            "sortOn":["ACCOUNT_NUMBER","SOURCE_NAME"],
+            "columnOrder":["SOURCE_NAME","Transaction Date","Cost Center","Product Type","Grid Branch","ACCOUNT_NUMBER","Customer Name","CHEQUE_NUMBER","AMOUNT","Presenting Bank","Payee Name","Status","Batch number","FEED_FILE_NAME","SOURCE_NAME","STATEMENT_DATE","System_Idx","CARRY_FORWARD","Ageing","Vsoft CarryForward","LINK_ID","Vsoft Match"]
+          },
+
+          "ClearingOW":{
+            "apostrophe":["Cost Center","Batch number","Grid Branch","Product Type","ACCOUNT_NUMBER","Customer Name","CHEQUE_NUMBER","Status","Job id","Block ","Seq Num","RBI Sequence number","Routing   Num","Acct Num","Tran Code","Payee Name"],
+            "sortOn":["ACCOUNT_NUMBER","SOURCE_NAME"],
+            "columnOrder":["SOURCE_NAME","Cost Center","Product Type","Grid Branch","ACCOUNT_NUMBER","Customer Name","CHEQUE_NUMBER","AMOUNT","Payee Name","Status","Batch number","FEED_FILE_NAME","SOURCE_NAME","STATEMENT_DATE","System_Idx","CARRY_FORWARD","Ageing","Vsoft CarryForward","LINK_ID","Vsoft Match"]
+          },
+  "IMPS_OUTWARD":{
+    "apostrophe":["PAN","ACCTNUM","PCODE","MSGTYPE","RESPCODE","AUTHNUM","REFNUM","TERMID","TERMLOC","LOCAL_TIME","TXNSRC","TXNDEST","Acceptorname","Merchant_Type","ACQ_CURRENCY_CODE","CH_AMOUNT","AMOUNT_EQUIV",
+                             "ACCTNUM","TERMID","Transaction Sequence","Transaction Code","REFNUM","Merchant_Type","LOCAL_TIME","Transaction Comment","Current Balance","User ID","Cost Centre","Cost Centre Description","Time HHMMSS",
+                          "Participant ID","ACQ_CURRENCY_CODE","From Account Type","To Account Type","REFNUM","RESPCODE","Member Number","Approval Number","System Trace Audit Number","LOCAL_TIME","Merchant Category Code","Card Acceptor Settl Date","Card Acceptor ID","TERMID","Card Acceptor Term. Location","Aquirer ID",
+                               "Acquirer Settlement Date","Transaction Currency Code","Acquirer Stl Curr Code","Acquirer Settlement Amount","Acquirer Stl Fee","Acquirer Stl Proc Fee","Acquirer Stl Conv Rate","REMARKS","ORIGINAL CHANNEL","IFSC CODE"],
+    "sortOn":["REFNUM","SOURCE_NAME"],
+    "columnOrder":["SOURCE_NAME","REFNUM","AMOUNT","RESPCODE","ACCTNUM","LOCAL_DATE","LOCAL_TIME","Acceptorname","PAN","PCODE","MSGTYPE","AUTHNUM",
+                              "NEW_AMOUNT","TERMID","TERMLOC","TXNSRC","TXNDEST","Merchant_Type","ACQ_CURRENCY_CODE","CH_AMOUNT","AMOUNT_EQUIV","Transaction Sequence","Transaction Code",
+                          "Transaction Comment","Current Balance","User ID","Calendar Date","Cost Centre","Cost Centre Description","ATM Transaction Date","Time HHMMSS","Participant ID","From Account Type",
+                                "To Account Type","RESPCODE","Member Number","Approval Number","System Trace Audit Number","Merchant Category Code","Card Acceptor Settl Date","Card Acceptor ID",
+                              "Card Acceptor Term. Location","Aquirer ID","Acquirer Settlement Date","Transaction Currency Code","Transaction Amount","Trans Activity Fee","Acquirer Stl Curr Code","Acquirer Settlement Amount","Acquirer Stl Fee","Acquirer Stl Proc Fee",
+                                  "Acquirer Stl Conv Rate","REMARKS","ORIGINAL CHANNEL","IFSC CODE","LINK_ID",
+                                    "STATEMENT_DATE"]
+  },
+   "IMPS_INWARD": {"reconId": "EPYMTS_CASH_APAC_61167",
+                               "reconName": "IMPS IW Settlement Reconciliation",
+                               "apostrophe":["PAN","ACCTNUM","PCODE","MSGTYPE","RESPCODE","AUTHNUM","REFNUM","TERMID","TERMLOC","LOCAL_TIME","TXNSRC","TXNDEST","Acceptorname","Merchant_Type","ACQ_CURRENCY_CODE","CH_AMOUNT","AMOUNT_EQUIV",
+                             "ACCTNUM","TERMID","Transaction Sequence","Transaction Code","REFNUM","Merchant_Type","LOCAL_TIME","Transaction Comment","Current Balance","User ID","Cost Centre","Cost Centre Description","Time HHMMSS",
+                          "Participant ID","ACQ_CURRENCY_CODE","From Account Type","To Account Type","REFNUM","RESPCODE","Member Number","Approval Number","System Trace Audit Number","LOCAL_TIME","Merchant Category Code","Card Acceptor Settl Date","Card Acceptor ID","TERMID","Card Acceptor Term. Location","Aquirer ID",
+                               "Transaction Currency Code","REMARKS","ORIGINAL CHANNEL","IFSC CODE"],
+    "sortOn":["REFNUM","SOURCE_NAME"],
+    "columnOrder":["SOURCE_NAME","REFNUM","AMOUNT","RESPCODE","ACCTNUM","LOCAL_DATE","LOCAL_TIME","Acceptorname","PAN","PCODE","MSGTYPE","AUTHNUM",
+                              "NEW_AMOUNT","TERMID","TERMLOC","TXNSRC","TXNDEST","Merchant_Type","ACQ_CURRENCY_CODE","CH_AMOUNT","AMOUNT_EQUIV","Transaction Sequence","Transaction Code",
+                          "Transaction Comment","Current Balance","User ID","Calendar Date","Cost Centre","Cost Centre Description","ATM Transaction Date","Time HHMMSS","Participant ID","From Account Type",
+                                "To Account Type","RESPCODE","Member Number","Approval Number","System Trace Audit Number","Merchant Category Code","Card Acceptor Settl Date","Card Acceptor ID",
+                              "Card Acceptor Term. Location","Aquirer ID","Transaction Currency Code","Transaction Amount","Trans Activity Fee",
+                                  "REMARKS","ORIGINAL CHANNEL","IFSC CODE","LINK_ID",
+                                    "STATEMENT_DATE"]
+
+               }
+
+},
+  "smartreconOld":"/usr/share/nginx/smartrecon/",
+  "envPath": "/opt/recon_env/env/bin/python2.7",
+  "customScriptsPath":"/usr/share/nginx/smartrecon_V2_pratik/customscripts/",
+
+  "flaskPath": "/usr/share/nginx/www/ngerecon_suryo/flask/",
+  "flowRunner": "/usr/share/nginx/smartrecon_V2_pratik/FlowRunner.py",
+  "roles": {
+    "Authorization": "Reconcilation",
+    "Reconcilation": "Authorization"
+  },
+  "ignoreFiles": [
+    "recon_summary.csv",
+    "ConsolidatedReport.xlsx"
+  ],
+  "fileproperties": {
+    "CSV": {
+      "types": [
+        "txt",
+        "lst",
+        "csv"
+      ],
+      "delimiter": [
+        ",",
+        "|",
+        ";"
+      ]
+    },
+    "Excel": {
+      "types": [
+        "xlsx",
+        "xls"
+      ]
+    },
+    "XML": {
+      "types": [
+        "xml"
+      ]
+    },
+    "FixedFormat": {
+      "types": [
+        "txt",
+        "lst"
+      ],
+      "delimiter": [
+        " "
+      ]
+    }
+  },
+  "checkforDelimiter": {
+    "listOfNonDelimitedTypes": [
+      "xls",
+      "xlsx",
+      "xml"
+    ]
+  },
+  "extensionCheck": [
+    "txt",
+    "lst",
+    "csv",
+    "xls",
+    "xlsx",
+    "xml"
+  ],
+  "smtpPassword":"",
+  "smtpServer":"",
+  "smtpMail":""
+}

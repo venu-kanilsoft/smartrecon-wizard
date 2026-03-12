@@ -1,0 +1,366 @@
+2021-10-07 13:19:34,186 INFO application getDelimiter 1300 Delimiter in file is ,
+2021-10-07 13:19:40,155 INFO application getDelimiter 1300 Delimiter in file is ,
+2021-10-07 13:24:51,983 INFO application saveMatchRule 2263 Saving Match Rule and Processing Rules Started
+2021-10-07 13:30:16,960 INFO application saveMatchRule 2110 Saving Match Rule and Processing Rules Started
+2021-10-07 13:39:20,059 INFO application saveMatchRule 2110 Saving Match Rule and Processing Rules Started
+2021-10-07 13:39:43,195 INFO application saveMatchRule 2110 Saving Match Rule and Processing Rules Started
+2021-10-08 10:34:01,621 INFO application saveMatchRule 2110 Saving Match Rule and Processing Rules Started
+2021-10-08 10:35:12,858 INFO application saveMatchRule 2110 Saving Match Rule and Processing Rules Started
+2021-10-08 11:33:19,293 INFO application saveMatchRule 2110 Saving Match Rule and Processing Rules Started
+2026-02-12 16:48:19,022 INFO application getDelimiter 1153 Delimiter in file is ,
+2026-02-12 16:48:48,460 INFO application getDelimiter 1153 Delimiter in file is ,
+2026-02-12 16:50:43,974 INFO application getDelimiter 1153 Delimiter in file is ,
+2026-02-12 16:51:36,160 INFO application getDelimiter 1153 Delimiter in file is ,
+2026-02-12 16:51:47,899 INFO application getDelimiter 1153 Delimiter in file is ,
+2026-02-12 16:52:40,402 INFO application saveMatchRule 2116 Saving Match Rule and Processing Rules Started
+2026-02-13 04:56:06,644 INFO application getDelimiter 1153 Delimiter in file is ,
+2026-02-13 04:56:15,061 INFO application getDelimiter 1153 Delimiter in file is ,
+2026-02-13 04:58:43,481 INFO application saveMatchRule 2116 Saving Match Rule and Processing Rules Started
+2026-02-13 10:39:02,918 INFO application saveMatchRule 2116 Saving Match Rule and Processing Rules Started
+2026-02-15 10:13:58,551 INFO application saveMatchRule 2116 Saving Match Rule and Processing Rules Started
+2026-02-15 10:42:48,300 INFO application saveMatchRule 2116 Saving Match Rule and Processing Rules Started
+2026-02-16 06:50:54,726 INFO application getDelimiter 1153 Delimiter in file is ,
+2026-02-16 07:16:36,580 INFO application getDelimiter 1169 Delimiter in file is ,
+2026-02-16 07:18:54,430 INFO application getDelimiter 1169 Delimiter in file is ,
+2026-02-16 08:20:58,517 INFO application saveMatchRule 2132 Saving Match Rule and Processing Rules Started
+2026-02-16 08:21:48,298 INFO application saveMatchRule 2132 Saving Match Rule and Processing Rules Started
+2026-02-17 09:10:23,251 INFO application getDelimiter 1176 Delimiter in file is ,
+2026-02-17 09:10:47,110 INFO application getDelimiter 1176 Delimiter in file is ,
+2026-02-17 09:11:03,592 INFO application getDelimiter 1180 Below Error Occured while Geting Delimiter
+2026-02-17 09:11:03,592 INFO application getDelimiter 1181 [Errno 2] No such file or directory: '/opt/ngerecon/mft/sources/69942b22ffbfc242828e9ea1/AzureVirtualMachines.csv'
+2026-02-17 09:12:51,037 INFO application getDelimiter 1176 Delimiter in file is ,
+2026-02-17 09:13:04,886 INFO application getDelimiter 1176 Delimiter in file is ,
+2026-02-17 11:22:49,039 INFO application getDelimiter 1176 Delimiter in file is ,
+2026-02-17 11:23:20,207 INFO application getDelimiter 1176 Delimiter in file is ,
+2026-02-17 11:54:32,802 INFO application getDelimiter 1186 Delimiter in file is ,
+2026-02-17 11:54:50,687 INFO application getDelimiter 1186 Delimiter in file is ,
+2026-02-17 12:00:06,534 INFO application getDelimiter 1192 Delimiter in file is ,
+2026-02-17 12:00:15,982 INFO application getDelimiter 1192 Delimiter in file is ,
+2026-02-17 12:11:29,730 INFO application getDelimiter 1209 Delimiter in file is ,
+2026-02-17 12:12:00,834 INFO application getDelimiter 1209 Delimiter in file is ,
+2026-02-17 12:13:54,970 INFO application saveMatchRule 2172 Saving Match Rule and Processing Rules Started
+2026-02-17 12:15:14,787 INFO application saveMatchRule 2172 Saving Match Rule and Processing Rules Started
+2026-02-17 12:15:24,228 INFO application saveMatchRule 2172 Saving Match Rule and Processing Rules Started
+2026-02-17 12:17:10,076 INFO application saveMatchRule 2172 Saving Match Rule and Processing Rules Started
+2026-02-17 12:18:36,328 INFO application saveMatchRule 2172 Saving Match Rule and Processing Rules Started
+2026-02-17 12:20:08,730 INFO application saveMatchRule 2172 Saving Match Rule and Processing Rules Started
+2026-02-17 12:24:42,073 INFO application saveMatchRule 2172 Saving Match Rule and Processing Rules Started
+2026-02-17 12:25:21,264 INFO application saveMatchRule 2172 Saving Match Rule and Processing Rules Started
+2026-02-17 12:26:36,406 INFO application saveMatchRule 2172 Saving Match Rule and Processing Rules Started
+2026-02-17 12:27:16,607 INFO application saveMatchRule 2174 Saving Match Rule and Processing Rules Started
+2026-02-17 12:27:30,221 INFO application saveMatchRule 2174 Saving Match Rule and Processing Rules Started
+2026-02-17 12:31:18,984 INFO application saveMatchRule 2174 Saving Match Rule and Processing Rules Started
+2026-02-17 12:31:42,064 INFO application saveMatchRule 2174 Saving Match Rule and Processing Rules Started
+2026-02-17 12:34:18,601 INFO application saveMatchRule 2174 Saving Match Rule and Processing Rules Started
+2026-02-17 12:48:39,752 INFO application saveMatchRule 2160 Saving Match Rule and Processing Rules Started
+2026-02-17 13:01:36,891 INFO application saveMatchRule 2160 Saving Match Rule and Processing Rules Started
+2026-02-17 13:50:50,035 INFO application saveMatchRule 2160 Saving Match Rule and Processing Rules Started
+2026-02-18 06:57:07,863 INFO application getDelimiter 1185 Below Error Occured while Geting Delimiter
+2026-02-18 06:57:07,863 INFO application getDelimiter 1186 [Errno 2] No such file or directory: '/opt/ngerecon/mft/sources/5fa27a28098f6b0886790c6e/Chargeback_Details_2807202.csv'
+2026-02-18 06:59:56,750 INFO application getDelimiter 1181 Delimiter in file is ,
+2026-02-18 07:54:15,611 INFO application saveMatchRule 2144 Saving Match Rule and Processing Rules Started
+2026-02-18 07:54:41,913 INFO application saveMatchRule 2144 Saving Match Rule and Processing Rules Started
+2026-02-20 13:14:26,350 INFO application getDelimiter 1181 Delimiter in file is ,
+2026-02-20 13:14:36,834 INFO application getDelimiter 1181 Delimiter in file is ,
+2026-02-20 13:18:22,801 INFO application saveMatchRule 2144 Saving Match Rule and Processing Rules Started
+2026-03-11 14:27:40,159 INFO application getDelimiter 1181 Delimiter in file is ,
+2026-03-11 14:29:53,033 INFO application saveMatchRule 2144 Saving Match Rule and Processing Rules Started
+2026-03-11 14:36:16,465 INFO application getDelimiter 1181 Delimiter in file is ,
+2026-03-11 14:38:26,054 INFO application saveMatchRule 2144 Saving Match Rule and Processing Rules Started
+2026-03-12 06:06:40,107 INFO application getDelimiter 1181 Delimiter in file is ,
+2026-03-12 06:22:31,301 INFO application saveMatchRule 2144 Saving Match Rule and Processing Rules Started
+2026-03-12 07:41:46,818 INFO application getDelimiter 1185 Below Error Occured while Geting Delimiter
+2026-03-12 07:41:46,818 INFO application getDelimiter 1186 'utf-8' codec can't decode byte 0x84 in position 15: invalid start byte
+2026-03-12 07:43:47,416 INFO application getDelimiter 1185 Below Error Occured while Geting Delimiter
+2026-03-12 07:43:47,416 INFO application getDelimiter 1186 'utf-8' codec can't decode byte 0x84 in position 15: invalid start byte
+2026-03-12 07:44:55,118 INFO application getDelimiter 1185 Below Error Occured while Geting Delimiter
+2026-03-12 07:44:55,119 INFO application getDelimiter 1186 'utf-8' codec can't decode byte 0x84 in position 15: invalid start byte
+2026-03-12 07:45:39,227 INFO application getDelimiter 1185 Below Error Occured while Geting Delimiter
+2026-03-12 07:45:39,227 INFO application getDelimiter 1186 'utf-8' codec can't decode byte 0x84 in position 15: invalid start byte
+2026-03-12 07:47:55,069 INFO application getDelimiter 1185 Below Error Occured while Geting Delimiter
+2026-03-12 07:47:55,070 INFO application getDelimiter 1186 'utf-8' codec can't decode byte 0x84 in position 15: invalid start byte
+2026-03-12 07:54:19,169 INFO application getDelimiter 1185 Below Error Occured while Geting Delimiter
+2026-03-12 07:54:19,169 INFO application getDelimiter 1186 [Errno 2] No such file or directory: '/opt/ngerecon/mft/sources/69b25fee2b08ca6914515149/Bluedart_Invoice.xlsb'
+2026-03-12 07:57:30,248 INFO application deleteData 458 Traceback (most recent call last):
+  File "/data/ngerecon/wizard/wizard-flask/./application.py", line 449, in deleteData
+    status, result = self.delete({'reconId': query['reconId']})
+KeyError: 'reconId'
+
+2026-03-12 07:57:31,499 INFO application deleteData 458 Traceback (most recent call last):
+  File "/data/ngerecon/wizard/wizard-flask/./application.py", line 449, in deleteData
+    status, result = self.delete({'reconId': query['reconId']})
+KeyError: 'reconId'
+
+2026-03-12 07:57:32,498 INFO application deleteData 458 Traceback (most recent call last):
+  File "/data/ngerecon/wizard/wizard-flask/./application.py", line 449, in deleteData
+    status, result = self.delete({'reconId': query['reconId']})
+KeyError: 'reconId'
+
+2026-03-12 07:57:34,477 INFO application deleteData 458 Traceback (most recent call last):
+  File "/data/ngerecon/wizard/wizard-flask/./application.py", line 449, in deleteData
+    status, result = self.delete({'reconId': query['reconId']})
+KeyError: 'reconId'
+
+2026-03-12 07:57:50,602 INFO application deleteData 458 Traceback (most recent call last):
+  File "/data/ngerecon/wizard/wizard-flask/./application.py", line 449, in deleteData
+    status, result = self.delete({'reconId': query['reconId']})
+KeyError: 'reconId'
+
+2026-03-12 07:57:52,811 INFO application deleteData 458 Traceback (most recent call last):
+  File "/data/ngerecon/wizard/wizard-flask/./application.py", line 449, in deleteData
+    status, result = self.delete({'reconId': query['reconId']})
+KeyError: 'reconId'
+
+2026-03-12 07:57:53,784 INFO application deleteData 458 Traceback (most recent call last):
+  File "/data/ngerecon/wizard/wizard-flask/./application.py", line 449, in deleteData
+    status, result = self.delete({'reconId': query['reconId']})
+KeyError: 'reconId'
+
+2026-03-12 07:57:54,550 INFO application deleteData 458 Traceback (most recent call last):
+  File "/data/ngerecon/wizard/wizard-flask/./application.py", line 449, in deleteData
+    status, result = self.delete({'reconId': query['reconId']})
+KeyError: 'reconId'
+
+2026-03-12 07:58:00,077 INFO application deleteData 458 Traceback (most recent call last):
+  File "/data/ngerecon/wizard/wizard-flask/./application.py", line 449, in deleteData
+    status, result = self.delete({'reconId': query['reconId']})
+KeyError: 'reconId'
+
+2026-03-12 07:58:01,067 INFO application deleteData 458 Traceback (most recent call last):
+  File "/data/ngerecon/wizard/wizard-flask/./application.py", line 449, in deleteData
+    status, result = self.delete({'reconId': query['reconId']})
+KeyError: 'reconId'
+
+2026-03-12 07:58:09,376 INFO application deleteData 458 Traceback (most recent call last):
+  File "/data/ngerecon/wizard/wizard-flask/./application.py", line 449, in deleteData
+    status, result = self.delete({'reconId': query['reconId']})
+KeyError: 'reconId'
+
+2026-03-12 07:58:10,041 INFO application deleteData 458 Traceback (most recent call last):
+  File "/data/ngerecon/wizard/wizard-flask/./application.py", line 449, in deleteData
+    status, result = self.delete({'reconId': query['reconId']})
+KeyError: 'reconId'
+
+2026-03-12 07:58:10,279 INFO application deleteData 458 Traceback (most recent call last):
+  File "/data/ngerecon/wizard/wizard-flask/./application.py", line 449, in deleteData
+    status, result = self.delete({'reconId': query['reconId']})
+KeyError: 'reconId'
+
+2026-03-12 07:58:10,477 INFO application deleteData 458 Traceback (most recent call last):
+  File "/data/ngerecon/wizard/wizard-flask/./application.py", line 449, in deleteData
+    status, result = self.delete({'reconId': query['reconId']})
+KeyError: 'reconId'
+
+2026-03-12 07:58:11,400 INFO application deleteData 458 Traceback (most recent call last):
+  File "/data/ngerecon/wizard/wizard-flask/./application.py", line 449, in deleteData
+    status, result = self.delete({'reconId': query['reconId']})
+KeyError: 'reconId'
+
+2026-03-12 07:58:43,513 INFO application deleteData 458 Traceback (most recent call last):
+  File "/data/ngerecon/wizard/wizard-flask/./application.py", line 449, in deleteData
+    status, result = self.delete({'reconId': query['reconId']})
+KeyError: 'reconId'
+
+2026-03-12 07:58:44,299 INFO application deleteData 458 Traceback (most recent call last):
+  File "/data/ngerecon/wizard/wizard-flask/./application.py", line 449, in deleteData
+    status, result = self.delete({'reconId': query['reconId']})
+KeyError: 'reconId'
+
+2026-03-12 07:58:44,441 INFO application deleteData 458 Traceback (most recent call last):
+  File "/data/ngerecon/wizard/wizard-flask/./application.py", line 449, in deleteData
+    status, result = self.delete({'reconId': query['reconId']})
+KeyError: 'reconId'
+
+2026-03-12 07:58:44,709 INFO application deleteData 458 Traceback (most recent call last):
+  File "/data/ngerecon/wizard/wizard-flask/./application.py", line 449, in deleteData
+    status, result = self.delete({'reconId': query['reconId']})
+KeyError: 'reconId'
+
+2026-03-12 07:58:44,908 INFO application deleteData 458 Traceback (most recent call last):
+  File "/data/ngerecon/wizard/wizard-flask/./application.py", line 449, in deleteData
+    status, result = self.delete({'reconId': query['reconId']})
+KeyError: 'reconId'
+
+2026-03-12 07:58:45,194 INFO application deleteData 458 Traceback (most recent call last):
+  File "/data/ngerecon/wizard/wizard-flask/./application.py", line 449, in deleteData
+    status, result = self.delete({'reconId': query['reconId']})
+KeyError: 'reconId'
+
+2026-03-12 07:58:45,377 INFO application deleteData 458 Traceback (most recent call last):
+  File "/data/ngerecon/wizard/wizard-flask/./application.py", line 449, in deleteData
+    status, result = self.delete({'reconId': query['reconId']})
+KeyError: 'reconId'
+
+2026-03-12 07:58:45,551 INFO application deleteData 458 Traceback (most recent call last):
+  File "/data/ngerecon/wizard/wizard-flask/./application.py", line 449, in deleteData
+    status, result = self.delete({'reconId': query['reconId']})
+KeyError: 'reconId'
+
+2026-03-12 07:58:45,711 INFO application deleteData 458 Traceback (most recent call last):
+  File "/data/ngerecon/wizard/wizard-flask/./application.py", line 449, in deleteData
+    status, result = self.delete({'reconId': query['reconId']})
+KeyError: 'reconId'
+
+2026-03-12 07:58:45,910 INFO application deleteData 458 Traceback (most recent call last):
+  File "/data/ngerecon/wizard/wizard-flask/./application.py", line 449, in deleteData
+    status, result = self.delete({'reconId': query['reconId']})
+KeyError: 'reconId'
+
+2026-03-12 07:58:51,653 INFO application deleteData 458 Traceback (most recent call last):
+  File "/data/ngerecon/wizard/wizard-flask/./application.py", line 449, in deleteData
+    status, result = self.delete({'reconId': query['reconId']})
+KeyError: 'reconId'
+
+2026-03-12 07:58:52,158 INFO application deleteData 458 Traceback (most recent call last):
+  File "/data/ngerecon/wizard/wizard-flask/./application.py", line 449, in deleteData
+    status, result = self.delete({'reconId': query['reconId']})
+KeyError: 'reconId'
+
+2026-03-12 07:58:52,334 INFO application deleteData 458 Traceback (most recent call last):
+  File "/data/ngerecon/wizard/wizard-flask/./application.py", line 449, in deleteData
+    status, result = self.delete({'reconId': query['reconId']})
+KeyError: 'reconId'
+
+2026-03-12 07:58:52,510 INFO application deleteData 458 Traceback (most recent call last):
+  File "/data/ngerecon/wizard/wizard-flask/./application.py", line 449, in deleteData
+    status, result = self.delete({'reconId': query['reconId']})
+KeyError: 'reconId'
+
+2026-03-12 07:58:52,729 INFO application deleteData 458 Traceback (most recent call last):
+  File "/data/ngerecon/wizard/wizard-flask/./application.py", line 449, in deleteData
+    status, result = self.delete({'reconId': query['reconId']})
+KeyError: 'reconId'
+
+2026-03-12 07:58:52,967 INFO application deleteData 458 Traceback (most recent call last):
+  File "/data/ngerecon/wizard/wizard-flask/./application.py", line 449, in deleteData
+    status, result = self.delete({'reconId': query['reconId']})
+KeyError: 'reconId'
+
+2026-03-12 07:58:53,214 INFO application deleteData 458 Traceback (most recent call last):
+  File "/data/ngerecon/wizard/wizard-flask/./application.py", line 449, in deleteData
+    status, result = self.delete({'reconId': query['reconId']})
+KeyError: 'reconId'
+
+2026-03-12 07:58:54,977 INFO application deleteData 458 Traceback (most recent call last):
+  File "/data/ngerecon/wizard/wizard-flask/./application.py", line 449, in deleteData
+    status, result = self.delete({'reconId': query['reconId']})
+KeyError: 'reconId'
+
+2026-03-12 07:58:55,962 INFO application deleteData 458 Traceback (most recent call last):
+  File "/data/ngerecon/wizard/wizard-flask/./application.py", line 449, in deleteData
+    status, result = self.delete({'reconId': query['reconId']})
+KeyError: 'reconId'
+
+2026-03-12 07:58:56,334 INFO application deleteData 458 Traceback (most recent call last):
+  File "/data/ngerecon/wizard/wizard-flask/./application.py", line 449, in deleteData
+    status, result = self.delete({'reconId': query['reconId']})
+KeyError: 'reconId'
+
+2026-03-12 07:58:56,543 INFO application deleteData 458 Traceback (most recent call last):
+  File "/data/ngerecon/wizard/wizard-flask/./application.py", line 449, in deleteData
+    status, result = self.delete({'reconId': query['reconId']})
+KeyError: 'reconId'
+
+2026-03-12 07:58:56,727 INFO application deleteData 458 Traceback (most recent call last):
+  File "/data/ngerecon/wizard/wizard-flask/./application.py", line 449, in deleteData
+    status, result = self.delete({'reconId': query['reconId']})
+KeyError: 'reconId'
+
+2026-03-12 07:58:56,951 INFO application deleteData 458 Traceback (most recent call last):
+  File "/data/ngerecon/wizard/wizard-flask/./application.py", line 449, in deleteData
+    status, result = self.delete({'reconId': query['reconId']})
+KeyError: 'reconId'
+
+2026-03-12 07:58:57,879 INFO application deleteData 458 Traceback (most recent call last):
+  File "/data/ngerecon/wizard/wizard-flask/./application.py", line 449, in deleteData
+    status, result = self.delete({'reconId': query['reconId']})
+KeyError: 'reconId'
+
+2026-03-12 07:58:58,650 INFO application deleteData 458 Traceback (most recent call last):
+  File "/data/ngerecon/wizard/wizard-flask/./application.py", line 449, in deleteData
+    status, result = self.delete({'reconId': query['reconId']})
+KeyError: 'reconId'
+
+2026-03-12 07:59:00,992 INFO application deleteData 458 Traceback (most recent call last):
+  File "/data/ngerecon/wizard/wizard-flask/./application.py", line 449, in deleteData
+    status, result = self.delete({'reconId': query['reconId']})
+KeyError: 'reconId'
+
+2026-03-12 07:59:01,659 INFO application deleteData 458 Traceback (most recent call last):
+  File "/data/ngerecon/wizard/wizard-flask/./application.py", line 449, in deleteData
+    status, result = self.delete({'reconId': query['reconId']})
+KeyError: 'reconId'
+
+2026-03-12 07:59:02,007 INFO application deleteData 458 Traceback (most recent call last):
+  File "/data/ngerecon/wizard/wizard-flask/./application.py", line 449, in deleteData
+    status, result = self.delete({'reconId': query['reconId']})
+KeyError: 'reconId'
+
+2026-03-12 08:00:59,790 INFO application deleteData 458 Traceback (most recent call last):
+  File "/data/ngerecon/wizard/wizard-flask/./application.py", line 449, in deleteData
+    status, result = self.delete({'reconId': query['reconId']})
+KeyError: 'reconId'
+
+2026-03-12 08:01:00,642 INFO application deleteData 458 Traceback (most recent call last):
+  File "/data/ngerecon/wizard/wizard-flask/./application.py", line 449, in deleteData
+    status, result = self.delete({'reconId': query['reconId']})
+KeyError: 'reconId'
+
+2026-03-12 08:01:00,795 INFO application deleteData 458 Traceback (most recent call last):
+  File "/data/ngerecon/wizard/wizard-flask/./application.py", line 449, in deleteData
+    status, result = self.delete({'reconId': query['reconId']})
+KeyError: 'reconId'
+
+2026-03-12 08:01:01,077 INFO application deleteData 458 Traceback (most recent call last):
+  File "/data/ngerecon/wizard/wizard-flask/./application.py", line 449, in deleteData
+    status, result = self.delete({'reconId': query['reconId']})
+KeyError: 'reconId'
+
+2026-03-12 08:01:01,815 INFO application deleteData 458 Traceback (most recent call last):
+  File "/data/ngerecon/wizard/wizard-flask/./application.py", line 449, in deleteData
+    status, result = self.delete({'reconId': query['reconId']})
+KeyError: 'reconId'
+
+2026-03-12 08:01:02,043 INFO application deleteData 458 Traceback (most recent call last):
+  File "/data/ngerecon/wizard/wizard-flask/./application.py", line 449, in deleteData
+    status, result = self.delete({'reconId': query['reconId']})
+KeyError: 'reconId'
+
+2026-03-12 08:01:02,241 INFO application deleteData 458 Traceback (most recent call last):
+  File "/data/ngerecon/wizard/wizard-flask/./application.py", line 449, in deleteData
+    status, result = self.delete({'reconId': query['reconId']})
+KeyError: 'reconId'
+
+2026-03-12 08:01:03,251 INFO application deleteData 458 Traceback (most recent call last):
+  File "/data/ngerecon/wizard/wizard-flask/./application.py", line 449, in deleteData
+    status, result = self.delete({'reconId': query['reconId']})
+KeyError: 'reconId'
+
+2026-03-12 08:01:10,634 INFO application deleteData 458 Traceback (most recent call last):
+  File "/data/ngerecon/wizard/wizard-flask/./application.py", line 449, in deleteData
+    status, result = self.delete({'reconId': query['reconId']})
+KeyError: 'reconId'
+
+2026-03-12 08:01:10,828 INFO application deleteData 458 Traceback (most recent call last):
+  File "/data/ngerecon/wizard/wizard-flask/./application.py", line 449, in deleteData
+    status, result = self.delete({'reconId': query['reconId']})
+KeyError: 'reconId'
+
+2026-03-12 08:01:11,043 INFO application deleteData 458 Traceback (most recent call last):
+  File "/data/ngerecon/wizard/wizard-flask/./application.py", line 449, in deleteData
+    status, result = self.delete({'reconId': query['reconId']})
+KeyError: 'reconId'
+
+2026-03-12 08:01:11,436 INFO application deleteData 458 Traceback (most recent call last):
+  File "/data/ngerecon/wizard/wizard-flask/./application.py", line 449, in deleteData
+    status, result = self.delete({'reconId': query['reconId']})
+KeyError: 'reconId'
+
+2026-03-12 08:02:06,806 INFO application getDelimiter 1185 Below Error Occured while Geting Delimiter
+2026-03-12 08:02:06,807 INFO application getDelimiter 1186 'utf-8' codec can't decode byte 0x87 in position 10: invalid start byte
+2026-03-12 08:02:27,323 INFO application getDelimiter 1185 Below Error Occured while Geting Delimiter
+2026-03-12 08:02:27,323 INFO application getDelimiter 1186 'utf-8' codec can't decode byte 0x87 in position 10: invalid start byte
+2026-03-12 08:13:02,311 INFO application saveMatchRule 2144 Saving Match Rule and Processing Rules Started
+2026-03-12 08:27:06,223 INFO application getDelimiter 1181 Delimiter in file is ,
+2026-03-12 08:27:16,750 INFO application getDelimiter 1181 Delimiter in file is ,
+2026-03-12 08:53:44,854 INFO application saveMatchRule 2144 Saving Match Rule and Processing Rules Started

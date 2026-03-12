@@ -1,0 +1,59 @@
+{
+  "roles": {
+    "admin": {
+      "views": [
+        "usermanagement",
+        "reconassignment",
+        "marketplace",
+        "configuration",
+        "auditlogs",
+        "recon_process"
+      ],
+      "previleges": [
+        "Read",
+        "Write"
+      ],
+      "default": "usermanagement"
+    },
+    "Reconciler": {
+      "views": [
+        "dashboard",
+        "recons",
+        "reconJob",
+        "forceMatch",
+        "helicalReports",
+        "reports",
+        "recon_process"
+      ],
+      "preveliges ": [
+        "read"
+      ],
+      "default": "dashboard"
+    },
+    "Configurer": {
+      "views": [
+        "settings",
+        "marketplace",
+        "recon_process",
+        "configuration"
+      ],
+      "default": "configuration"
+    }
+  },
+  "cipher": {
+    "AES_KEY": "HjKlEdulcnI#h$ah",
+    "IV": "RjiclAt#$fc!wldS"
+  },
+  "approvalOptions": [
+    "Approved",
+    "NotApproved"
+  ],
+  "operationRoles": {
+    "Admin": "admin",
+    "Operation Manager": "operationUser"
+  },
+  "actionRules": {
+    "Reconcilation": "reconcilation",
+    "Authorization": "authorzation"
+  }
+}

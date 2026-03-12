@@ -1,0 +1,571 @@
+<div class="card" ng-hide="addEdit">
+    <div class="card-body">
+        <h4 class="card-title f-w-6">Manage Sources
+        <button type="button" class="float-right btn btn-info"
+                ng-click="addSourceData()"><i class="fa fa-plus"></i></button>
+        </h4>
+        <div class="card">
+            <div class="card-body">
+                <datagrid options="sourceOptions"></datagrid>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="card" ng-show="addEdit">
+        <div class="card-body">
+            <h4 class="card-title f-w-6">Add Sources
+                <button type="button" class="float-right btn btn-secondary"  ng-click="addSourceData()">
+                    <i class="fa fa-close"></i>
+                </button>
+            </h4>
+            <div class="form-group row">
+                <label for="sourceName" class="text-right m-b-10 m-t-10 m-r-10">Source Name:</label>
+                <input class="form-control col-lg-3 "  id="sourceName"
+                        type="text" placeholder="Enter Source Name"
+                        ng-model="source.name">
+                <label for="sourceName" class="text-right m-l-10 m-b-10 m-t-10 m-r-10">Source Type:</label>
+                <select class="col-lg-3 form-control custom-select"
+                        ng-options="v.value as v.name for v in sourceTypes"
+                        ng-model="source.type"
+                        ng-change="initSourceTypeFields()">
+                    <option value="">Select</option>
+                </select>
+                <button class="btn btn-info btn-sm m-r-5 m-l-10" title="Upload" ng-show="source.type === 'inputsources'"
+                                                        ng-disabled="sourceName == ''|| !source.name"
+                                                        ng-click="uploadSourceFile(source.name);secondStructure = false"><i
+                                                        class="fa fa-upload"></i> Upload Source File</button>
+            </div>
+            <hr>
+            <div class="source" ng-show="source.type === 'inputsources'">
+                <div class="row" style="margin-top: 20px;">
+                    <div class="col-md-12" style="display: flex ">
+                        <div class="col-md-2">
+                            <label>Loadtype:</label>
+                            <select class="form-control" name="A" id="A"  ng-model="dropdowA">
+                                <option value="CSV">CSV</option>
+                                <option value="Excel">Excel</option>
+                                <option value="SWIFT">SWIFT</option>
+                                <option value="XML">XML</option>
+                                <option value="FixedFormat">FixedFormat</option>
+                                <option value="SFMSMultiSheet">SFMSMultiSheet</option>
+                                <option value="Email">Email</option>
+                                <option value="EJ">EJ</option>
+                                <option value="HTML">HTML</option>
+                                <option value="TLF01_02">TLF01_02</option>
+                                <option value="TLF03_04">TLF03_04</option>
+                                <option value="TLF05_06">TLF05_06</option>
+                                <option value="TLF07_08">TLF07_08</option>
+                                <option value="TLF11_12">TLF11_12</option>
+                                <option value="TLF13_14">TLF13_14</option>
+                            </select>
+                        </div>
+                        <div class="col-md-2">
+                            <label>Delimiter:</label>
+                            <select name="B" class="form-control" id="B" ng-model="dropdowB" ng-disabled="dropdowA !== 'CSV'">
+                                <option value="|">|</option>
+                                <option value=",">,</option>
+                                <option value="\t">&#92&#116;</option>
+                                <option value="%@\$">&#37&#64&#92&#36</option>
+                            </select>
+                        </div>
+                        <div class="col-md-2" ng-if="dropdowA === 'Excel'">
+                            <label>Sheet Number</label>
+                            <input type="text" class="form-control" name="sheet no" placeholder="Sheet Number" ng-model="source.sheetno">
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-12">
+                    <div ng-if="dropdowA === 'SFMSMultiSheet'" style="display: flex">
+                        <div class="col-md-3" style="margin-top: 20px; padding: 0px;">
+                            <label class="col-md-4" style="padding: 0px;">Header Key:</label>
+                            <input class="col-md-7 form-control" placeholder="Header Key" id="headerkey" ng-disabled="dropdowA !== 'SFMSMultiSheet'" ng-model="source.headerkey">
+                        </div>
+                        <div class="col-md-3" style="margin-top: 20px; padding: 0px;">
+                            <label class="col-md-4" style="padding: 0px;">Footer Key:</label>
+                            <input class="form-control col-md-7" placeholder="Footer Key" ng-disabled="dropdowA !== 'SFMSMultiSheet'" id="footerkey" ng-model="source.footerkey">
+                        </div>
+                        <!-- <mat-label>Parse Index:</mat-label>
+                        <input type="number" matInput placeholder="" value="" ng-disabled="dropdowA !== 'HTML'" ng-model="presentparseindex">
+                        <button ng-click="parseAdd(presentparseindex)">+</button> -->
+                        <div class="col-md-3" style="margin-top: 20px; padding: 0px;">
+                            <label class="col-md-4" style="padding: 0px;">File Type</label>
+                            <select class="form-control col-md-7" id="filetype" ng-model="source.filetype">
+                                <option value="INWARD">Inward</option>
+                                <option value="OUTWARD">Outward</option>
+                            </select>
+                        </div>
+                        <div class="col-md-1" style="margin-top: 20px; padding: 0px;">
+                            <label>Merge </label>
+                            <input type="checkbox" style="position: static; opacity: 100;" ng-true-value="'true'" ng-false-value="'false'" ng-model="source.merge">
+                        </div>
+                        <div class="col-md-2">
+                            <label>Type of Transaction</label>
+                            <select class="form-control" ng-disabled="source.merge === 'true'" name="typeoftransaction" ng-model="source.typeoftransaction" id="typeoftransaction">
+                                <option value="CREDIT">Credit</option>
+                                <option value="REJECT">Reject</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="col-md-12">
+                        <div ng-if="dropdowA === 'Email'">
+                            <div class="col-md-5" style="margin-top: 20px; padding: 0px;">
+                                <label class="col-md-4" style="padding: 0px;">Username </label>
+                                <input class="col-md-7 form-control" required placeholder="Enter Username" id="username" ng-model="source.username">
+                            </div>
+                            <div class="col-md-5" style="margin-top: 20px; padding: 0px;">
+                                <label class="col-md-4" style="padding: 0px;">Password</label>
+                                <input class="form-control col-md-7" type="password" required placeholder="Enter password" id="password" ng-model="source.password">
+                            </div>
+                            <div class="col-md-5" style="margin-top: 20px; padding: 0px;">
+                                <label class="col-md-4" style="padding: 0px;">Search Key</label>
+                                <input class="form-control col-md-7" required placeholder="Enter Search Key"  id="searchkey" ng-model="source.searchkey">
+                            </div>
+                            <div class="col-md-5" style="margin-top: 20px; padding: 0px;">
+                                <label class="col-md-4" style="padding: 0px;">Search Value</label>
+                                <input class="form-control col-md-7" required placeholder="Enter Search Value" id="searchvalue" ng-model="source.searchvalue">
+                            </div>
+                            <div class="col-md-5" style="margin-top: 20px; padding: 0px;">
+                                <label class="col-md-4" style="padding: 0px;">Path</label>
+                                <input class="form-control col-md-7" required placeholder="Enter path" id="path" ng-model="source.path">
+                            </div>
+                            <div class="col-md-5" style="margin-top: 20px; padding: 0px;">
+                                <label class="col-md-4" style="padding: 0px;">File Password</label>
+                                <input class="form-control col-md-7" required placeholder="Enter File Password" id="filepassword" ng-model="source.filepassword">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4" style="margin-top: 20px; padding: 0px;">
+                    <mat-label class="col-md-3" style="padding: 0px;">Parse Index:</mat-label>
+                    <input class="form-control col-md-2" type="number" ng-disabled="dropdowA !== 'HTML'" ng-model="presentparseindex">
+                    <span class="col-lg-1">
+                    <button class="btn btn-primary" ng-disabled="presentparseindex == null" ng-click="parseAdd(presentparseindex)"><i class="fa fa-plus"></i></button>
+                    <p style="position: absolute;" ng-if="parseData.length !== 0">Parse Indices: {{parseData}}</p></span> 
+                </div>
+                <div class="skip" style="margin-bottom: 20px; margin-top: 50px;">
+                    <div>
+                        <label for="skipRow" class="text-right">Skip Row:</label>
+                        <input class="form-control col-lg-1"  id="row"
+                                type="text" ng-model="row" placeholder="skip Row">
+                    
+                        <label for="skipFooter" class="text-right" style="margin-left: 30px;">Skip Footer:</label>
+                        <input class="form-control col-lg-1"  id="footer" type="text" ng-model="footer" placeholder="skip Footer">
+                
+                                <label class="checkbox-label" style="margin-left: 30px;">Structure File:</label>
+                                <input type="checkbox" style="position: static; opacity: 100;" ng-model="checked" ng-change="valueChanged(dropdowA,dropdowB)">
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!--<div class="row" ng-show="addSource && properties!=true && !showCustomFilterBox && !listSource && (uploadSourceFileVar || editingSource)">
+            <div class="col-lg-10 col-xlg-10 col-md-8">
+              <div id="myGrid1" style="width: 100%; height: 500px;" ag-grid="gridOptions"
+                   class="ag-theme-fresh m-r-10 m-l-10 m-t-20">
+              </div>
+            </div>
+            <div class="col-lg-2 col-xlg-2 col-md-4"
+                 ng-show="!properties && (uploadSourceFileVar || editingSource)">
+                <div class="stickyside">
+                  <div class="list-group" id="top-menu">
+                    <a class="list-group-item" href="javascript:" title="Apply"
+                       ng-click="viewProperties(sourceName)">Properties</a>
+                    <a href="javascript:" class="list-group-item" ng-click="addFilter()"><i
+                        class="fa fa-filter m-r-5"></i>Filter</a>
+                    <a href="javascript:" class="list-group-item" ng-click="addDeriveColumn()"><i
+                        class="fa fa-filter m-r-5"></i>Derive Column</a>
+                    <a href="javascript:" class="list-group-item"
+                       ng-click="showCustomFilterBox=!showCustomFilterBox"><i
+                        class="fa fa-filter m-r-5"></i>Custom Filter</a>
+                    <a href="javascript:" class="list-group-item" ng-click="skipRowFunction()"><i
+                        class="fa fa-filter m-r-5"></i>Skip</a>
+                    <a class="list-group-item" href="javascript:" ng-click="addCustomDeriveColumn()"
+                    >Set Custom Columns</a>
+                    <a class="list-group-item" href="javascript:" title="Set Start Row"
+                       ng-click="setStartLastRow('startdata')">Set Start Row</a>
+                    <a class="list-group-item" href="javascript:" title="Set Last Row"
+                       ng-click="setStartLastRow('enddata')">Set Last Row</a>
+                    <a class="list-group-item" href="javascript:" ng-click="setAsHeader()"
+                    >Set As Headers</a>
+                    <a class="list-group-item" href="javascript:" title="Extract Data"
+                       ng-click="extractData()">Extract Data</a>
+                    <a class="list-group-item" href="javascript:" title="Extract Data from File"
+                       ng-click="extractFileData()">Extract Data from File</a>
+                    <a class="list-group-item" href="javascript:"
+                       title="Enhance data with master data"
+                       ng-click="enhanceData()">Enhance Data</a>
+                    <a class="list-group-item" href="javascript:"
+                       title="Enrich Columns"
+                       ng-click="enrichColumnsData()">Enrich Columns Data</a>
+                  </div>
+                </div>
+            </div>
+          </div>
+        <h5 ng-show="sourceTypeHash[source.type]" ng-hide="source.type === 'inputsources'"
+            class="m-t-40">Additional Parameters</h5>-->
+        <div class="form-group row " ng-repeat="field in sourceTypeHash[source.type] track by $index">
+            <label class="col-lg-2 m-t-10 text-right" for="{{field.key + $index}}">{{field.name}}:</label>
+            <input class="form-control  col-lg-3"  id="{{field.key + $index}}"
+                   ng-if="field.type === 'text'"
+                       type="text" placeholder="{{field.placeholder}}" ng-model="source[field.key]">
+            <input class="form-control  col-lg-3"  id="{{field.key + $index}}"
+                   ng-if="field.type === 'file'"
+                       type="file" placeholder="{{field.placeholder}}" ng-model="source[field.key]">
+            <select class="col-lg-3 form-control  custom-select" ng-if="field.type === 'select'"
+                    ng-options="v.value as v.name for v in field.datas"
+                    ng-model="source[field.key]"> <option value="">Select</option>
+            </select>
+            <textarea name="field['key']" id="{{field.key + $index}}" cols="30" rows="5" class="col-lg-3 form-control"
+                      placeholder="{{field.placeholder}}" ng-model="source[field.key]"
+                      ng-if="field.type === 'textarea'"></textarea>
+            <input class="form-control  col-lg-3"  id="{{field.key + $index}}"
+                   ng-if="field.type === 'number'"
+                       type="number" placeholder="{{field.placeholder}}" ng-model="source[field.key]">
+            <input class="form-control  col-lg-3"  id="{{field.key + $index}}" ng-if="field.type === 'password'"
+                       type="password" placeholder="{{field.placeholder}}" ng-model="source[field.key]">
+        </div>
+        <div style="display: flex;">
+            <button type="button" class="m-t-10 m-r-10 btn btn-info col-md-1" ng-disabled="!source.name || !source.type"
+                ng-click="saveSourceData()">Save</button>
+            <button type="button" class="m-t-10 btn btn-default col-md-1"  ng-click="addSourceData()">Close</button>
+        </div>
+        
+        <div class="col-lg-2" style="margin-left: 350px;
+        margin-top: -60px;" ng-if="source.type === 'database'">
+            <button type="button" class="m-t-10 btn btn-info " ng-click="connect()"
+            >Connect</button>
+        </div>
+
+
+        <div class="row" ng-show="addSource && !properties && !showCustomFilterBox && !listSource && (uploadSourceFileVar || editingSource)">
+            <div class="col-lg-10 col-xlg-10 col-md-8">
+                <div id="myGrid1" style="width: 100%; height: 500px;" ag-grid="gridOptions"
+                     class="ag-theme-fresh m-r-10 m-l-10 m-t-20">
+                </div>
+            </div>
+            <div class="col-lg-2 col-xlg-2 col-md-4" ng-show="!properties && (uploadSourceFileVar || editingSource)">
+                <div class="stickyside">
+                    <div class="list-group" id="top-menu">
+                        <a class="list-group-item" href="javascript:" title="Apply"
+                        ng-click="viewProperties(source.name)">Properties</a>
+                        <!-- <a href="javascript:" class="list-group-item" ng-click="addFilter()"><i
+                                class="fa fa-filter m-r-5"></i>Filter</a>
+                        <a href="javascript:" class="list-group-item" ng-click="addDeriveColumn()"><i
+                                class="fa fa-filter m-r-5"></i>Derive Column</a>
+                        <a href="javascript:" class="list-group-item"
+                        ng-click="showCustomFilterBox=!showCustomFilterBox"><i
+                                class="fa fa-filter m-r-5"></i>Custom Filter</a>
+                        <a href="javascript:" class="list-group-item" ng-click="skipRowFunction()"><i
+                                class="fa fa-filter m-r-5"></i>Skip</a>
+                        <a class="list-group-item" href="javascript:" ng-click="addCustomDeriveColumn()"
+                        >Set Custom Columns</a>
+                        <a class="list-group-item" href="javascript:" title="Set Start Row"
+                        ng-click="setStartLastRow('startdata')">Set Start Row</a>
+                        <a class="list-group-item" href="javascript:" title="Set Last Row"
+                        ng-click="setStartLastRow('enddata')">Set Last Row</a>
+                        <a class="list-group-item" href="javascript:" ng-click="setAsHeader()"
+                        >Set As Headers</a>
+                        <a class="list-group-item" href="javascript:" title="Extract Data"
+                        ng-click="extractData()">Extract Data</a>
+                        <a class="list-group-item" href="javascript:" title="Extract Data from File"
+                        ng-click="extractFileData()">Extract Data from File</a>
+                        <a class="list-group-item" href="javascript:"
+                        title="Enhance data with master data"
+                        ng-click="enhanceData()">Enhance Data</a>
+                        <a class="list-group-item" href="javascript:"
+                        title="Enrich Columns"
+                        ng-click="enrichColumnsData()">Enrich Columns Data</a> -->
+                    </div>
+                </div>
+            </div>
+            
+        </div>
+        <div class="card" ng-show="properties">
+            <div class="card-body">
+                <div class="card-header bg-info">
+                    <h4 class="m-b-0 text-white">Source Properties</h4>
+                </div>
+                <form id="Properties p-t-20">
+                    <div class="form-body">
+                        <h3 class="card-title">Source Info</h3>
+                        <hr>
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label class="control-label">Source</label>
+                                    <input type="text" id="sourceName"
+                                            class="form-control form-control-sm"
+                                            ng-model="feedDef.source"
+                                            placeholder="">
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label class="control-label">FilePattern</label>
+                                    <input type="text" id="filePattern"
+                                            ng-model="feedDef.filePattern"
+                                            class="form-control form-control-sm" placeholder="">
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label class="control-label">Delimiter</label>
+                                    <select class="form-control form-control-sm custom-select" ng-model="feedDef.delimiter"> <!-- ng-options="val for val in delimiter" -->
+                                            <option value="|">|</option>
+                                            <option value=",">,</option>
+                                            <option value="%@\$">&#37&#64&#92&#36</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label class="control-label">Load Type</label>
+                                    <select class="form-control form-control-sm custom-select"
+                                            ng-model="feedDef.loadType"
+                                            ng-options="val for val in loadTypes">
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label class="control-label">Skip Rows</label>
+                                    <input type="text" id="skiprows"
+                                            ng-model="feedDef.skiprows"
+                                            class="form-control form-control-sm" placeholder="Skip Rows">
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label class="control-label">Skip Footer</label>
+                                    <input type="text" id="skipFooter"
+                                            ng-model="feedDef.skipfooter"
+                                            class="form-control form-control-sm" placeholder="Skip Footer">
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label class="control-label">Folder Name</label>
+                                    <input type="text" id="folderName"
+                                            ng-model="feedDef.folderName"
+                                            class="form-control form-control-sm" placeholder="Folder Name">
+                                </div>
+                            </div>
+                        </div>
+                        </div>
+                    </form>
+                        <h3 class="box-title m-t-40">Feed Details</h3>
+                        <hr>
+                        <form class="form-horizontal form-material">
+                            <div class="table-responsive">
+                                <table class="table table-bordered table-striped">
+                                    <thead class="thead">
+                                    <tr>
+                                        <th style="width: 22%">
+                                            {{resources.displayName}}
+                                        </th>
+                                        <th style="width: 22%">
+                                            {{resources.fileColumn}}
+                                        </th>
+                                        <th style="width: 22%">
+                                            {{resources.columnType}}
+                                        </th>
+                                        <th style="width: 22%">{{resources.datePattern}}
+                                        </th>
+                                        <th style="width: 8%">{{resources.from}}</th>
+                                        <th style="width: 8%">{{resources.to}}</th>
+                                        <th style="width: 8%">{{resources.required}}
+                                            <button class="btn btn-info btn-sm" ng-click="checkAll()">Check All</button>
+                                        </th>
+                                        <th style="width: 10%">{{resources.actions}}
+                                        </th>
+                                    </tr>
+                                    </thead>
+                                    <tbody>
+                                    <tr ng-repeat="(key,val) in feedDef.feedDetails | filter:filterRows track by $index">
+                                        <td>
+                                            <span ng-hide="editColumns">{{val.UIDisplayName
+                                                }}</span>
+                                            <input type="text" ng-show="editColumns"
+                                                    class="form-control form-control-sm"
+                                                    ng-model="val.UIDisplayName">
+                                        </td>
+                                        <td>
+                                            <span ng-hide="editColumns">{{val.fileColumn}}</span>
+                                            <input type="text" ng-show="editColumns"
+                                                    class="form-control form-control-sm"
+                                                    ng-model="val.fileColumn">
+                                        </td>
+                                        <td>
+                                            <span ng-hide="editColumns">{{val.dataType}}</span>
+                                            <select ng-show="editColumns"
+                                                    class="form-control form-control-sm"
+                                                    ng-model="val.dataType"
+                                                    ng-options="v for v in dataTypes">
+                                            </select>
+                                        </td>
+                                        <!---->
+                                        <td>
+                                            <span ng-hide="editColumns">{{val.datePattern}}</span>
+                                            <input ng-show="editColumns" type="text"
+                                                    class="form-control form-control-sm"
+                                                    ng-model="val.datePattern">
+                                        </td>
+                                        <!---->
+                                        <td>
+                                            <span ng-hide="editColumns">{{val.from}}</span>
+                                            <input type="number" ng-show="editColumns"
+                                                    class="form-control form-control-sm"
+                                                    ng-model="val.from">
+                                        </td>
+                                        <!---->
+                                        <td>
+                                            <span ng-hide="editColumns">{{val.to}}</span>
+                                            <input type="number" ng-show="editColumns"
+                                                    class="form-control form-control-sm"
+                                                    ng-model="val.to">
+                                        </td>
+                                        <td>
+                                            <input type="checkbox" id="{{$index}}"
+                                                    class="form-control form-control-sm"
+                                                    ng-change="updateScope(feedDetails)"
+                                                    ng-model="val.required">
+                                            <label for="{{$index}}"></label>
+                                        </td>
+                                        <td>
+                                            <a href="#" data-toggle="tooltip"
+                                                id="eColumns"
+                                                title="{{resources.edit}}">
+                                                <i class="fa fa-pencil info m-r-10"
+                                                    ng-hide="editColumns"
+                                                    ng-click="editColumns=!editColumns"></i>
+                                            </a>
+                                            <!---->
+                                            <a href="#" data-toggle="tooltip"
+                                                id="eColumns1"
+                                                title="resources.save">
+                                                <i class="fa fa-save info m-r-10"
+                                                    ng-show="editColumns"
+                                                    ng-click="saveColumn($index,val);editColumns=!editColumns"></i>
+                                            </a>
+                                            <!---->
+                                            <a href="#" data-toggle="tooltip"
+                                                title="remove">
+                                                <i class="fa fa-trash info m-r-10"
+                                                    ng-click="deleteColumns($index)"></i>
+                                            </a>
+                                        </td>
+                                    </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </form>
+                        <form class="form-horizontal form-material">
+                            <h3 class="box-title m-t-10">Filters: <button class="btn btn-sm btn-info m-l-10"
+                                                        ng-click="addFeedDefFilters()"><i
+                                                    class="fa fa-plus"></i></button></h3>
+                            <hr>
+                            <div class="table-responsive">
+                                <ul class="list-style-none" psi-sortable="" ng-model="feedDef.filters">
+                                <li ng-repeat="item in feedDef.filters track by $index">
+                                    <div class="row mb-1">
+                                        <i class="fa fa-bars fa-lg mt-2 col-lg-1 cursor-grab">{{$index+1}}</i>
+                                        <input type="text" class="col-lg-8 mr-2 input-sm"
+                                                ng-model="feedDef.filters[$index]">
+                                        <button class="btn btn-danger btn-sm float-right" type="button"
+                                                ng-click="feedDef.filters.splice($index, 1); updateDerivedCols(feedDef.filters)"><i
+                                                class="fa fa-times"></i></button>
+                                    </div>
+                                </li>
+                            </ul>
+                            </div>
+                        </form>
+                        <h3 class="box-title m-t-10" ng-hide="users.length > 0">Match Criteria:<button class="btn btn-sm btn-info m-l-10" ng-click="repeat()"><i class="fa fa-plus"></i></button></h3>
+                        <div class="match" ng-repeat="matchC in users">
+                            <form class="form-horizontal form-material">
+                                <h3 class="box-title m-t-10">Match Criteria:<button class="btn btn-sm btn-info m-l-10" ng-click="repeat()"><i class="fa fa-plus"></i></button>
+                                <button ng-click="deleteMatchCriteria(matchC)"class="btn btn-danger btn-sm m-l-10 float-right"><i class="fa fa-times"></i></button>
+                                </h3>
+                                <div class="">
+                                    <label for="source_1" class="badge badge-info m-r-5"> Source: </label>
+                                    <select class="col-md-3 form-control form-control-sm" id="source_1"
+                                            ng-options="source as sourceDataHash[source] for source in matchCSources"
+                                            ng-model="matchC.source"> <option value="">Select</option> </select>
+                                    <label for="match_1" class="badge badge-info m-r-5"> Match: </label>
+                                    <select class="col-md-3 form-control form-control-sm custom-select" id="match_1"
+                                            ng-model="matchC.match">
+                                        <option value="">Select Match</option> <option value="matched">Matched</option>
+                                        <option value="unmatched">Un Matched</option>
+                                    </select>
+                                    <label for="condition_1" class="badge badge-info m-r-5"> Condition: </label>
+                                    <select class="col-md-3 form-control form-control-sm custom-select" id="condition_1"
+                                            ng-model="matchC.condition" ng-disabled="matchCSources.length === 1">
+                                        <option value="">Select Condition</option> <option value="and">AND</option>
+                                        <option value="or">OR</option>
+                                    </select>
+                                    <button class="btn btn-sm btn-info m-l-10"  ng-disabled="matchCSources.length === 0"
+                                            ng-show="matchCSources.length > 0"
+                                    ng-click="addFeedMatchCriteria(matchC)"><i class="fa fa-plus"></i></button>
+                                </div>
+                                    <hr>
+                                <div class="table-responsive">
+                                    <table class="table table-hoder">
+                                        <thead><tr><th>Source</th><th>Match</th><th>Condition</th><th>Action</th></tr></thead>
+                                        <tbody><tr ng-repeat="item in matchC.matchCriteria track by $index">
+                                            <td><span class="badge badge-info p-2">{{sourceDataHash[item.source]}}</span></td>
+                                            <td><span class=" p-2 badge "
+                                                        ng-class="{'badge-success': item.match === 'matched', 'badge-danger': item.match === 'unmatched'}">{{item.match |
+                                                uppercase}}</span></td>
+                                            <td><span class=" p-2 badge"
+                                            ng-class="{'badge-purple': item.condition === 'and', 'badge-warning': item.condition === 'or'}">{{item.condition | uppercase}}</span></td>
+                                            <td> <button class="btn btn-danger btn-sm" type="button"
+                                                    ng-click="feedDef.matchCriteria.splice($index, 1); updateMC(item.source);">
+                                                    <i class="fa fa-times"></i></button>
+                                            </td>
+                                        </tr></tbody>
+                                    </table>
+                                </div>
+                            </form>
+                    <form class="form-horizontal form-material">
+                        <h3 class="box-title m-t-10">
+                            Filters: 
+                            <button class="btn btn-sm btn-info m-l-10" ng-click="add(matchC)">
+                                <i class="fa fa-plus"></i>
+                            </button>
+                        </h3>
+                        <hr>
+                        <div class="table-responsive">
+                            <ul class="list-style-none" psi-sortable="">
+                            <li ng-repeat="val in matchC.filter track by $index">
+                                <div class="row mb-1">
+                                    <i class="fa fa-bars fa-lg mt-2 col-lg-1 cursor-grab">{{$index+1}}</i>
+                                    <input type="text" class="col-lg-8 mr-2 input-sm"  ng-model="matchC.filter[$index]">
+                                    <button class="btn btn-danger btn-sm float-right" type="button"
+                                            ng-click="matchC.filter.splice($index, 1); updateDerivedCols(matchC.filter)"><i
+                                            class="fa fa-times"></i>
+                                        </button>
+                                </div>
+                            </li>
+                        </ul>
+                        </div>
+                    </form>
+                </div>
+            </div>
+            <div class="form-actions m-t-20 text-right">
+                <button type="submit" class="btn btn-success"
+                        ng-click="saveProperties(feedDef)"><i
+                        class="fa fa-check"></i>
+                    Save
+                </button>
+                <button type="button" class="btn btn-inverse"
+                        ng-click="properties=false;">
+                    Cancel
+                </button>
+            </div>
+        </div>
+    </div>
+</div>

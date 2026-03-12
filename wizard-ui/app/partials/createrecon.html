@@ -1,0 +1,2042 @@
+<div class="row"   id='validation'>
+	<div class="col-12">
+		<div class="card wizard-content">
+			<div class="card-body">
+				<h4 class="card-title text-left f-w-6">Configure New Recon <i class="fa fa-close float-right m-r-30"
+				                                                          title="Cancel Recon"
+				                                                          ng-click="initProcess()"></i></h4>
+				<form class="validation-wizard wizard-circle wizard clearfix" id="steps-uid-2">
+					<!---->
+					<!--steps list items at the top-->
+					<div class="steps clearfix">
+						<ul role="tablist">
+							<li role="tab" class="first"
+							    ng-class="(present == 'defineSource')?'current':''||(active['defineSource'] == true)?'done':''">
+								<a id="steps-uid-2-t-0" href="#" aria-controls="steps-uid-2-p-0">
+									<span class="current-info audible">current step: </span><span
+										class="step">1</span>Define Source
+								</a>
+							</li>
+							<!---->
+							<!--<li role="tab" class="disabled"-->
+							<!--ng-class="(present == 'defineFilters')?'current':''||(active['defineFilters']== true)?'done':''">-->
+							<!--<a id="steps-uid-2-t-1" href="#" aria-controls="steps-uid-2-p-1">-->
+							<!--<span class="step">2</span>Define Source-->
+							<!--</a>-->
+							<!--</li>-->
+							<!---->
+							<li role="tab" class="disabled"
+							    ng-class="(present == 'selectMatchColumns')?'current':''||(active['selectMatchColumns']==true)?'done':''">
+								<a id="steps-uid-2-t-4" href="#" aria-controls="steps-uid-2-p-2">
+									<span class="step">2</span>Select Match Columns
+								</a>
+							</li>
+							<li role="tab" class="disabled"
+							    ng-class="(present == 'defineSumColumns')?'current':''||(active['defineSumColumns']==true)?'done':''">
+								<a id="steps-uid-2-t-3" href="#" aria-controls="steps-uid-2-p-2">
+									<span class="step">3</span>Define Sum Columns
+								</a>
+							</li>
+							<!---->
+							<li role="tab" class="disabled"
+							    ng-class="(present == 'resultsOfProcess')?'current':''||(active['resultsOfProcess']==true)?'done':''">
+								<a id="steps-uid-2-t-5" href="#" aria-controls="steps-uid-2-p-2">
+									<span class="step">4</span>Result of Process
+								</a>
+							</li>
+							<!---->
+							<!--<li role="tab" class="disabled"-->
+							<!--ng-class="(present == 'saveProcess')?'current':''||(active['saveProcess']==true)?'done':''">-->
+							<!--<a id="steps-uid-2-t-6" href="#" aria-controls="steps-uid-2-p-2">-->
+							<!--<span class="step">5</span>Save Process-->
+							<!--</a>-->
+							<!--</li>-->
+						</ul>
+					</div>
+					<!---->
+					<!--contents of each steps as defined in this sections-->
+					<div class="content clearfix">
+						<!---->
+						<!-- Step 1 -->
+						<h6 id="steps-uid-2-h-0" tabindex="-1" class="title current">Step 1</h6>
+						<section id="steps-uid-2-p-0" role="tabpanel"
+						         aria-labelledby="steps-uid-2-h-0"
+						         class="" ng-show="present=='defineSource'">
+							<div class="card">
+								<div class="card-body p-0">
+									<!---->
+									<div class="form-group row m-t-10">
+										<h5 class="col-sm-1 col-md-1 col-lg-1"
+										    for="reconProcess">{{resources.reconProcess}}:</h5>
+										<div class="col-sm-4 col-md-4 col-lg-4" id="reconProcess">
+											<input class="form-control form-control-sm" ng-if="!reconEdit" type="text"
+											       ng-model="recon.reconProcess">
+											<select class="form-control form-control-sm" ng-if="reconEdit" type="text"
+											        ng-model="recon.reconProcess"
+											        ng-options="val as val for val in distinctReconProcess">
+											</select>
+										</div>
+										<div class="col-sm-1 col-md-1 col-lg-1">
+											<div class="btn-switch" ng-class="{'btn-switch--on':dropDown}"
+											     ng-model="dropDown" ng-click="dropDown = !dropDown">
+												<div class="btn-switch-circle"
+												     ng-class="{'btn-switch-circle--on':dropDown}"
+												     ng-model="toggle.switch">
+												</div>
+											</div>
+										</div>
+										<!---->
+										<!--<div class="form-group row">-->
+										<h5 class="col-sm-2  col-md-2 col-lg-1">{{resources.reconName}}:</h5>
+										<div class="col-sm-4 col-md-4 col-lg-4">
+											<input class="form-control form-control-sm" ng-change="checkReconName(recon.reconName)"
+											       type="text"
+											       ng-model="recon.reconName" >
+
+											<small style="color:red;" ng-show="nameErrorMsg">
+												{{resources.reconNamePolicy}}
+											</small>
+										</div>
+										<!---->
+										<div class="form-group row m-l10 m-r-10 col-lg-1 col-md-1 col-sm-1">
+											<button class="btn btn-info btn-sm m-r-20" title="Apply"
+											        ng-click="addNewSource()" ng-show="!editingSource"
+											        ng-disabled="recon.reconProcess==''||recon.reconName==''||recon.reconProcess==undefined||recon.reconName==undefined">
+												<i class="fa fa-plus m-r-5"></i>New Source
+											</button>
+										</div>
+									</div>
+									<div class="row">
+										<div class="form-group mb-2 col-lg-4"
+										     ng-repeat="item in dynamicForm track by item.key">
+											<label for="{{item.key}}" class="sr-only">{{item.label}}</label>
+											<input ng-if="item.type === 'text'" type="text" name="{{item.key}}"
+											       id="{{item.key}}"
+											       class="form-control form-control-sm" placeholder="{{item.placeholder}}"
+											       ng-model="recon[item.key]">
+										</div>
+									</div>
+
+									<!---->
+									<div class="row" ng-show="listSource">
+										<div class="col-sm-8 col-md-8 col-lg-8">
+											<div class="table-responsive">
+												<table class="table table-bordered table-striped">
+													<!---->
+													<thead class="thead">
+													<tr>
+														<th class="text-center">{{resources.sources}}</th>
+														<th style="width: 150px;">{{resources.action}}</th>
+													</tr>
+													</thead>
+													<!---->
+													<tbody ng-repeat="val in sources track by $index">
+													<tr>
+														<td>{{val}}</td>
+														<td class="text-nowrap">
+															<!--<a href="#" data-toggle="tooltip" title="Edit">-->
+															<!--<i class="fa fa-pencil text-inverse m-r-10"-->
+															<!--ng-click="viewProperties(val,$index)"></i>-->
+															<!--</a>-->
+
+															<a href="javascript:void(0)"
+															   ng-click="loadFile(val,$index)"><i
+																	class="fa fa-edit fa-lg align-middle m-r-10"
+																	title="{{resources.edit}}"></i></a>
+
+															<a href="#" data-toggle="tooltip" title="delete">
+																<i class="fa fa-trash fa-lg align-middle text-danger m-r-10"
+																   ng-click="deleteSource(val)"></i>
+															</a>
+
+															<!--<button class="btn btn-info btn-sm"-->
+															<!--ng-click="uploadSourceFile(val)"><i-->
+															<!--class="fa fa-upload m-r-5" title="upload"></i>{{resources.sampleFile}}-->
+															<!--</button>-->
+
+															<!--<button class="btn btn-info btn-sm m-r-10" title="Upload"-->
+															<!--ng-click="loadFile(val)"><i-->
+															<!--class="fa fa-upload m-r-5"></i>Load File-->
+															<!--</button>-->
+
+
+															<!--<a href="#" data-toggle="tooltip" title="Edit">-->
+															<!--<i class="fa fa-pencil text-inverse m-r-10"-->
+															<!--ng-click="viewProperties(val,$index)"></i>-->
+															<!--</a>-->
+															<!---->
+														</td>
+													</tr>
+													</tbody>
+												</table>
+											</div>
+										</div>
+									</div>
+									<div class="row" ng-show="listSource">
+										<div class="col-lg-12 full-height">
+											<h3>Display Columns:
+												<button class="float-right btn btn-info btn-sm m-r-5" ng-click="nextStep(present)"
+												        ng-disabled="disableFlag"
+												        ng-show="present!='defineSumColumns'&& present!='resultsOfProcess' && !properties">Next
+												</button>
+												<button class="float-right btn btn-sm btn-info m-r-5" ng-disabled="nameErrorMsg"
+												        tooltip="Save Recon"
+											        ng-click="updateReconDetails()">
+												<i class="fa fa-save"></i> Save Recon</button>
+												<button class="float-right btn btn-info btn-sm m-r-5" ng-disabled="present == 'defineSource'"
+												        ng-click="previousStep(present)" role="menuitem">Previous
+												</button>
+											</h3> <span>(Drag and drop to re-order the positions.</span>
+											<div class="row">
+												<div class="col-lg-6">
+													<ul class="list-style-none" psi-sortable="" ng-model="displayColumns.used">
+											      <li ng-repeat="item in displayColumns.used track by $index">
+												      <div class="row mb-1">
+													      <i class="fa fa-bars fa-lg mt-2  col-lg-1 cursor-grab"></i>
+													      <input type="text" class="col-lg-8 mr-2 input-sm" ng-model="item">
+													      <button class="btn btn-danger btn-sm float-right col-lg-1" type="button"
+															        ng-click="displayColumns.unused.push(displayColumns.used[$index]);displayColumns.used.splice($index, 1);"><i
+															      class="fa fa-times"></i></button>
+												      </div>
+											      </li>
+											    </ul>
+												</div>
+												<div class="col-lg-6">
+													<input type="text" placeholder="Search unused columns and add" ng-model="filterCols"
+													       ng-style="'margin-left: -15px;'"
+													       class="input-sm m-b-10 col-lg-8">
+													<ul class="list-style-none height-200">
+											      <li ng-repeat="item in displayColumns.unused | filter:filterCols track by $index">
+												      <div class=" mb-1">
+													      <input disabled type="text" class="col-lg-8 mr-2 input-sm" ng-model="item">
+													      <button class="btn btn-success btn-sm col-lg-1" type="button"
+															        ng-click="displayColumns.used.push(displayColumns.unused[$index]);displayColumns.unused.splice($index, 1);">
+														      <i class="fa fa-plus"></i></button>
+												      </div>
+											      </li>
+											    </ul>
+												</div>
+											</div>
+
+											<!--<ul dnd-list="displayColumns" class="overflow-auto">
+												&lt;!&ndash; The dnd-draggable directive makes an element draggable and will
+														 transfer the object that was assigned to it. If an element was
+														 dragged away, you have to remove it from the original list
+														 yourself using the dnd-moved attribute &ndash;&gt;
+												<li ng-repeat="item in displayColumns track by $index"
+												    dnd-draggable="item" dnd-moved="spliceDisplayColumns($index)"
+												    dnd-effect-allowed="move">
+													<i class="fa fa-bars m-r-5 cursor-grab"></i>
+													<button class="btn btn-danger btn-sm float-right" type="button"
+													        ng-click="displayColumns.splice($index, 1)"><i
+															class="fa fa-times"></i></button>
+													<input type="text" class="col-lg-10 input-sm"
+													       ng-model="item">
+												</li>
+											</ul>-->
+										</div>
+									</div>
+									<!---->
+									<div  ng-show="addSource && !listSource && recon.reconName!=''&& recon.reconName!=undefined
+											 && recon.reconProcess!='' && recon.reconProcess!=undefined">
+										<div class="form-group row m-l-15">
+											<label class="text-left m-t-5 m-r-5"
+											       for="reconProcess">{{resources.source}}:</label>
+											<input class="form-control form-control-sm text-left col-sm-4 col-md-4 col-lg-4 m-r-5"
+											       ng-disabled="editingSource"
+												       type="text" id="source"
+												       ng-model="sourceName">
+											<button class="btn btn-info btn-sm m-r-5" title="Upload"
+											        ng-disabled="sourceName == ''|| sourceName == undefined"
+											        ng-click="uploadSourceFile(sourceName);secondStructure = false"
+											        ng-show="!properties"><i
+													class="fa fa-upload"></i></button>
+
+											<button class="btn btn-info btn-sm m-l-10"
+											        ng-disabled="sourceName == ''|| sourceName == undefined"
+											        title="addSource"
+											        ng-show="!editingSource && !properties"
+											        ng-click="addSourceToRecon(sourceName)">Add
+											</button>
+											<button class="btn btn-info btn-sm m-l-10" ng-disabled="!uploadSourceFileVar"
+											        ng-show="!editingSource" title="Upload"
+											        ng-click="uploadSourceFile(sourceName);secondStructure = true">Add
+												New Structure
+											</button>
+											<button class="btn btn-info btn-sm m-l-10" ng-show="editingSource" title="Upload"
+											        ng-click="addSourceToRecon(sourceName)">Update
+											</button>
+											<button class="btn btn-outline-danger btn-sm m-l-10" title="Close view"
+											        ng-click="listSource = true; editingSource = false;" ng-show="!properties"><i
+													class="fa fa-close"></i> Close</button>
+										</div>
+										<!---->
+										<!--<div class="form-group row m-t-20 m-l-10"
+										     ng-show="!properties && (uploadSourceFileVar || editingSource)">
+											&lt;!&ndash;<label class="col-lg-1"><h4>Upload File</h4></label>&ndash;&gt;
+											&lt;!&ndash;<div class="col-sm-4 col-md-4 col-lg-4">&ndash;&gt;
+											&lt;!&ndash;<input class="form-control form-control-sm m-r-10" type="file"&ndash;&gt;
+											&lt;!&ndash;file-model="uploadFile" accept=".csv,.jpg,.png"/>&ndash;&gt;
+											&lt;!&ndash;</div>&ndash;&gt;
+											&lt;!&ndash;<button class="btn btn-info" title="Upload" ng-click="uploadSourceFile()"><i&ndash;&gt;
+											&lt;!&ndash;class="fa fa-upload"></i></button>&ndash;&gt;
+											&lt;!&ndash;&ndash;&gt;
+											&lt;!&ndash;&ndash;&gt;
+											<button class="btn btn-info btn-sm m-r-20 m-l-5" title="Apply"
+											        ng-hide="showCustomFilterBox"
+											        ng-click="addFilter()"><i
+													class="fa fa-filter m-r-5"></i>Filter
+											</button>
+
+											<button class="btn btn-info btn-sm m-r-20" title="Apply"
+											        ng-hide="showCustomFilterBox"
+											        ng-click="addDeriveColumn()">
+												<i class="fa fa-filter m-r-5"></i>Derive Column
+											</button>
+
+											<button class="btn btn-info btn-sm m-r-20" title="Apply"
+											        ng-hide="showCustomFilterBox"
+											        ng-click="showCustomFilterBox=!showCustomFilterBox">
+												<i class="fa fa-filter m-r-5"></i>Custom Filter
+											</button>
+
+											<button class="btn btn-info btn-sm m-l-10" title="Apply"
+											        ng-hide="showCustomFilterBox"
+											        ng-click="skipRowFunction()"><i
+													class="fa fa-filter m-r-5"></i>Skip
+											</button>
+											&lt;!&ndash;&ndash;&gt;
+
+											<div class="btn-group ml-auto m-r-10" ng-hide="showCustomFilterBox">
+												<button type="button" class="btn btn-info btn-sm dropdown-toggle"
+												        data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+													<i class="fa fa-cogs m-r-5"></i> Operations
+												</button>
+												<div class="dropdown-menu mh-200 overflow-auto dropdown-menu-right">
+													<a class="dropdown-item" href="javascript:" ng-click="addCustomDeriveColumn()"
+													>Set Custom Columns</a>
+													<div class="dropdown-divider"></div>
+													<a class="dropdown-item" href="javascript:" title="Set Start Row"
+													   ng-click="setStartLastRow('startdata')">Set Start Row</a>
+													<a class="dropdown-item" href="javascript:" title="Set Last Row"
+													   ng-click="setStartLastRow('enddata')">Set Last Row</a>
+													<a class="dropdown-item" href="javascript:" ng-click="setAsHeader()"
+													>Set As Headers</a>
+													<div class="dropdown-divider"></div>
+													<a class="dropdown-item" href="javascript:" title="Extract Data"
+													   ng-click="extractData()">Extract Data</a>
+													<a class="dropdown-item" href="javascript:" title="Extract Data from File"
+													   ng-click="extractFileData()">Extract Data from File</a>
+													<a class="dropdown-item" href="javascript:"
+													   title="Enhance data with master data"
+													   ng-click="enhanceData()">Enhance Data</a>
+													<a class="dropdown-item" href="javascript:"
+													   title="Enrich Columns"
+													   ng-click="enrichColumnsData()">Enrich Columns Data</a>
+													<div class="dropdown-divider"></div>
+													<a class="dropdown-item" href="javascript:" title="Apply"
+													   ng-click="viewProperties(sourceName)">Properties</a>
+												</div>
+											</div>
+
+											&lt;!&ndash;<button class="btn btn-info btn-sm btn-sm ml-auto m-r-10" title="Set As Headers"
+															ng-hide="showCustomFilterBox"
+															ng-click="setAsHeader()">
+													<i class="fa fa-save m-r-5"></i>Set As Headers
+											</button>
+											<button class="btn btn-info btn-sm btn-sm ml-auto m-r-10" title="Extract"
+															ng-hide="showCustomFilterBox"
+															ng-click="extractData()">
+													<i class="fa fa-cogs m-r-5"></i> Extract Data
+											</button>
+											<button class="btn btn-info btn-sm btn-sm ml-auto m-r-10"
+															title="Enhance data with master data"
+															ng-hide="showCustomFilterBox"
+															ng-click="enhanceData()">
+													<i class="fa fa-database m-r-5"></i>Enhance Data
+											</button>
+											<button class="btn btn-info btn-sm btn-sm ml-auto m-r-10" title="Apply"
+															ng-hide="showCustomFilterBox"
+															ng-click="viewProperties(sourceName)">
+													<i class="fa fa-eye m-r-5"></i>Properties
+											</button>&ndash;&gt;
+										</div>-->
+									</div>
+									<div ng-show='showCustomFilterBox==true' style="margin-top: 15px">
+										<div class="card">
+											<div class="form-row group">
+												<h3 class="card-title col-md-8 font-weight-bold"><span
+														class="lstick"></span>Custom Filters
+												</h3>
+												<button class="btn btn-primary btn-sm ml-auto"
+												        ng-click="filterType='';addingColumn={};showCustomFilterBox=!showCustomFilterBox">
+													<span> Cancel</span>
+												</button>
+											</div>
+											<div class="card-body">
+												<!--<div class="button-group">-->
+												<!--<button class="btn btn-info btn-sm m-r-10"-->
+												<!--ng-click="uploadFilters()">Upload Filters-->
+												<!--</button>-->
+
+												<!--<button class="btn btn-info btn-sm m-r-10"-->
+												<!--data-ng-disabled="filterCondExpArray != undefined &amp;&amp; filterCondExpArray.length > 0"-->
+												<!--ng-click="addFilterCond();">-->
+												<!--Filters-->
+												<!--</button>-->
+
+												<!--<i class="fa fa-close ml-auto"-->
+												<!--ng-click="filterCondExpArray = [];showCustomFilterBox = false"-->
+												<!--&gt;</i>-->
+												<!--</div>-->
+												<!--<hr>-->
+
+												<div class="form-group row">
+													<h4 class="m-r-10 m-t-10 font-weight-bold">Filter Type :</h4>
+													<select class="col-md-3 form-control form-control-sm custom-select"
+													        ng-options="val for val in newDeriveColumnType"
+													        ng-model="filterType"
+													        ng-change="reinitFilterParams()">
+														<option value="">Select</option>
+													</select>
+													<hr>
+													<button class="m-l-20 btn btn-sm btn-info"
+													        ng-show="filterType=='UPLOAD FILTER'"
+													        ng-click="uploadFilters()">
+														upload File
+													</button>
+												</div>
+
+												<div
+														ng-show="filterType=='LOGICAL FILTER'||filterType=='CONDITIONAL NEW COLUMN'" class="row">
+													<!--<button class="btn btn-info btn-sm m-b-10"-->
+													<!--data-ng-disabled="filterCondExpArray != undefined &amp;&amp; filterCondExpArray.length > 0"-->
+													<!--ng-click="addFilterCond();">-->
+													<!--Add-->
+													<!--</button>-->
+													<div class="form-group row"
+													     ng-repeat="val in filterCondExpArray track by $index">
+														<!-- <label class="col-lg-1 col-sm-1">Select Field</label>-->
+
+														<div class="col-lg-2 col-sm-2">
+															<select class="form-control form-control-sm"
+															        ng-model="val.selectedField"
+															        ng-change="onChangeOfMdlField(val,$index)"
+															        ng-options="v as v.fileColumn for v in feedDetails">
+																<option value="" class="">Select Field</option>
+															</select>
+														</div>
+
+														<!-- <label class="col-lg-1 col-sm-1">Select Condition</label>-->
+														<div class="col-lg-2 col-sm-2">
+															<select class="form-control form-control-sm"
+															        ng-model="val.selectedCond"
+															        ng-change="onChangeOfFilterCond(val)"
+															        ng-options="condVal for condVal in val.filterCondArray">
+																<option value="" class="">Select Condition</option>
+															</select>
+														</div>
+
+														<div class="col-lg-2 col-sm-2 "
+														     ng-if="val.selectedField.dataType=='str'">
+															<input type="text"
+															       class="form-control form-control-sm"
+															       placeholder="string value"
+															       ng-model="val.condValue">
+														</div>
+
+														<div class="col-lg-2 col-sm-2 "
+														     ng-if="val.selectedField.dataType=='np.float64' || val.selectedField.dataType=='np.int64'">
+															<input type="number"
+															       class="form-control form-control-sm"
+															       placeholder="numeric value"
+															       ng-model="val.condValue">
+														</div>
+
+														<div class="col-lg-2 col-sm-2 "
+														     ng-show="val.selectedCond != undefined && val.selectedCond != ''">
+															<select type="text"
+															        class="form-control form-control-sm"
+															        ng-model="val.logicalOperator">
+																<option value="">None</option>
+																<option value="|">OR</option>
+																<option value="&amp;">AND</option>
+															</select>
+														</div>
+
+														<div class="col-lg-4 col-sm-4">
+															<button class="btn btn-primary"
+															        data-ng-disabled="val.logicalOperator == undefined || val.selectedCond == ''"
+															        ng-click="addFilterCond()" disabled="">
+																<i class="fa fa plus">Add</i>
+															</button>
+
+															<button class="btn btn-primary"
+															        ng-click="removeFilterCond($index)">
+																<i class="fa-fa-minus">Remove</i>
+															</button>
+														</div>
+													</div>
+												</div>
+
+												<div
+														ng-show="filterType=='SET NEW COLUMN'||filterType=='CONDITIONAL NEW COLUMN'" class="row">
+													<div class="form-group row">
+														<div class="col-md-6">
+															<div class="form-group">
+																<h4 class="control-label">New Column :</h4>
+																<input type="text" id="newColumnName"
+																       class="form-control form-control-sm"
+																       ng-model="newcolumnName"
+																       placeholder="">
+															</div>
+														</div>
+														<div class="col-md-3">
+															<div class="form-group">
+																<h4 class="control-label">Value :</h4>
+																<input type="text" id="valueOfColumn"
+																       ng-model="valueOfColumn"
+																       class="form-control form-control-sm" placeholder="">
+															</div>
+														</div>
+													</div>
+												</div>
+
+												<div
+														ng-show="filterType=='LOGICAL FILTER'||filterType=='CONDITIONAL NEW COLUMN'" class="row">
+													<button class="btn btn-primary m-r-10"
+													        ng-click="saveFilterCond();filterType='';"
+													        ng-show="filterCondExpArray != undefined && filterCondExpArray.length > 0">
+														<span> Save</span>
+													</button>
+
+													<button class="btn btn-close"
+													        ng-click="filterCondExpArray = [];filterType='';showCustomFilterBox=!showCustomFilterBox"
+													        ng-show="filterCondExpArray != undefined && filterCondExpArray.length > 0">
+														<span> Cancel</span>
+													</button>
+												</div>
+
+												<div ng-show="filterType=='SET NEW COLUMN'" class="row">
+													<button class="btn btn-primary"
+													        ng-click="setNewColumn();filterType='';"
+													>
+														<span> Save</span>
+													</button>
+												</div>
+											</div>
+										</div>
+									</div>
+
+									<div class="row" ng-show="addSource && properties!=true && !showCustomFilterBox && !listSource && (uploadSourceFileVar || editingSource)">
+										<div class="col-lg-10 col-xlg-10 col-md-8">
+											<div id="myGrid1" style="width: 100%; height: 500px;" ag-grid="gridOptions"
+											     class="ag-theme-fresh m-r-10 m-l-10 m-t-20">
+											</div>
+										</div>
+										<div class="col-lg-2 col-xlg-2 col-md-4"
+										     ng-show="!properties && (uploadSourceFileVar || editingSource)">
+                        <div class="stickyside">
+	                        <div class="list-group" id="top-menu">
+		                        <a class="list-group-item" href="javascript:" title="Apply"
+		                           ng-click="viewProperties(sourceName)">Properties</a>
+		                        <a href="javascript:" class="list-group-item" ng-click="addFilter()"><i
+				                        class="fa fa-filter m-r-5"></i>Filter</a>
+		                        <a href="javascript:" class="list-group-item" ng-click="addDeriveColumn()"><i
+				                        class="fa fa-filter m-r-5"></i>Derive Column</a>
+		                        <a href="javascript:" class="list-group-item"
+		                           ng-click="showCustomFilterBox=!showCustomFilterBox"><i
+				                        class="fa fa-filter m-r-5"></i>Custom Filter</a>
+		                        <a href="javascript:" class="list-group-item" ng-click="skipRowFunction()"><i
+				                        class="fa fa-filter m-r-5"></i>Skip</a>
+		                        <a class="list-group-item" href="javascript:" ng-click="addCustomDeriveColumn()"
+		                        >Set Custom Columns</a>
+		                        <a class="list-group-item" href="javascript:" title="Set Start Row"
+		                           ng-click="setStartLastRow('startdata')">Set Start Row</a>
+		                        <a class="list-group-item" href="javascript:" title="Set Last Row"
+		                           ng-click="setStartLastRow('enddata')">Set Last Row</a>
+		                        <a class="list-group-item" href="javascript:" ng-click="setAsHeader()"
+		                        >Set As Headers</a>
+		                        <a class="list-group-item" href="javascript:" title="Extract Data"
+		                           ng-click="extractData()">Extract Data</a>
+		                        <a class="list-group-item" href="javascript:" title="Extract Data from File"
+		                           ng-click="extractFileData()">Extract Data from File</a>
+		                        <a class="list-group-item" href="javascript:"
+		                           title="Enhance data with master data"
+		                           ng-click="enhanceData()">Enhance Data</a>
+		                        <a class="list-group-item" href="javascript:"
+		                           title="Enrich Columns"
+		                           ng-click="enrichColumnsData()">Enrich Columns Data</a>
+	                        </div>
+                        </div>
+                    </div>
+									</div>
+
+									<div class="card" ng-show="properties">
+										<div class="card-body">
+											<div class="card-header bg-info">
+												<h4 class="m-b-0 text-white">Source Properties</h4>
+											</div>
+											<form id="Properties p-t-20">
+												<div class="form-body">
+													<h3 class="card-title">Source Info</h3>
+													<hr>
+													<!--<div class="row p-t-20">-->
+													<!--<div class="col-md-6">-->
+													<!--<div class="form-group">-->
+													<!--<label class="control-label">Recon Process</label>-->
+													<!--<input type="text" id="reconProcess"-->
+													<!--ng-model="feedDef.reconProcess"-->
+													<!--class="form-control form-control-sm"-->
+													<!--placeholder="">-->
+													<!--</div>-->
+													<!--</div>-->
+													<!--&lt;!&ndash;/span&ndash;&gt;-->
+													<!--<div class="col-md-6">-->
+													<!--<div class="form-group">-->
+													<!--<label class="control-label">Recon Name</label>-->
+													<!--<input type="text" id="reconName"-->
+													<!--ng-model="feedDef.reconName"-->
+													<!--class="form-control form-control-sm" placeholder="">-->
+													<!--</div>-->
+													<!--</div>-->
+													<!--&lt;!&ndash;/span&ndash;&gt;-->
+													<!--</div>-->
+													<!---->
+													<div class="row">
+														<div class="col-md-6">
+															<div class="form-group">
+																<label class="control-label">Source</label>
+																<input type="text" id="sourceName"
+																       class="form-control form-control-sm"
+																       ng-model="feedDef.source"
+																       placeholder="">
+															</div>
+														</div>
+														<div class="col-md-6">
+															<div class="form-group">
+																<label class="control-label">FilePattern</label>
+																<input type="text" id="filePattern"
+																       ng-model="feedDef.filePattern"
+																       class="form-control form-control-sm" placeholder="">
+															</div>
+														</div>
+														<!--/span-->
+													</div>
+													<!--/row-->
+													<div class="row">
+														<div class="col-md-6">
+															<div class="form-group">
+																<label class="control-label">Delimiter</label>
+																<select class="form-control form-control-sm custom-select"
+																        ng-options="val for val in delimiter"
+																        ng-model="feedDef.delimiter">
+																</select>
+															</div>
+														</div>
+														<!--/span-->
+														<div class="col-md-6">
+															<div class="form-group">
+																<label class="control-label">Load Type</label>
+																<select class="form-control form-control-sm custom-select"
+																        ng-model="feedDef.loadType"
+																        ng-options="val for val in loadTypes">
+																</select>
+															</div>
+														</div>
+														<!--/span-->
+													</div>
+													<!--/row-->
+													<div class="row">
+														<div class="col-md-6">
+															<div class="form-group">
+																<label class="control-label">Skip Rows</label>
+																<input type="text" id="skiprows"
+																       ng-model="feedDef.skiprows"
+																       class="form-control form-control-sm" placeholder="Skip Rows">
+															</div>
+														</div>
+														<!---->
+														<div class="col-md-6">
+															<div class="form-group">
+																<label class="control-label">Skip Footer</label>
+																<input type="text" id="skipFooter"
+																       ng-model="feedDef.skipfooter"
+																       class="form-control form-control-sm" placeholder="Skip Footer">
+															</div>
+														</div>
+														<!--/span-->
+														<!--/span-->
+													</div>
+													<div class="row">
+														<div class="col-md-6">
+															<div class="form-group">
+																<label class="control-label">Folder Name</label>
+																<input type="text" id="folderName"
+																       ng-model="feedDef.folderName"
+																       class="form-control form-control-sm" placeholder="Folder Name">
+															</div>
+														</div>
+													</div>
+													<!--/row-->
+													<h3 class="box-title m-t-40">Feed Details</h3>
+													<hr>
+													<form class="form-horizontal form-material">
+														<div class="table-responsive">
+															<table class="table table-bordered table-striped">
+																<thead class="thead">
+																<tr>
+																	<th style="width: 22%">
+																		{{resources.displayName}}
+																	</th>
+																	<th style="width: 22%">
+																		{{resources.fileColumn}}
+																	</th>
+																	<th style="width: 22%">
+																		{{resources.columnType}}
+																	</th>
+																	<th style="width: 22%">{{resources.datePattern}}
+																	</th>
+																	<th style="width: 8%">{{resources.from}}</th>
+																	<th style="width: 8%">{{resources.to}}</th>
+																	<th style="width: 8%">{{resources.required}}
+																	</th>
+																	<th style="width: 10%">{{resources.actions}}
+																	</th>
+																</tr>
+																</thead>
+																<tbody>
+																<tr ng-repeat="(key,val) in feedDef.feedDetails | filter:filterRows track by $index">
+																	<td>
+                                                                        <span ng-hide="editColumns">{{val.UIDisplayName
+                                                                            }}</span>
+																		<input type="text" ng-show="editColumns"
+																		       class="form-control form-control-sm"
+																		       ng-model="val.UIDisplayName">
+																	</td>
+																	<td>
+																		<span ng-hide="editColumns">{{val.fileColumn}}</span>
+																		<input type="text" ng-show="editColumns"
+																		       class="form-control form-control-sm"
+																		       ng-model="val.fileColumn">
+																	</td>
+																	<td>
+																		<span ng-hide="editColumns">{{val.dataType}}</span>
+																		<select ng-show="editColumns"
+																		        class="form-control form-control-sm"
+																		        ng-model="val.dataType"
+																		        ng-options="v for v in dataTypes">
+																		</select>
+																	</td>
+																	<!---->
+																	<td>
+																		<span ng-hide="editColumns">{{val.datePattern}}</span>
+																		<input ng-show="editColumns" type="text"
+																		       class="form-control form-control-sm"
+																		       ng-model="val.datePattern">
+																	</td>
+																	<!---->
+																	<td>
+																		<span ng-hide="editColumns">{{val.from}}</span>
+																		<input type="number" ng-show="editColumns"
+																		       class="form-control form-control-sm"
+																		       ng-model="val.from">
+																	</td>
+																	<!---->
+																	<td>
+																		<span ng-hide="editColumns">{{val.to}}</span>
+																		<input type="number" ng-show="editColumns"
+																		       class="form-control form-control-sm"
+																		       ng-model="val.to">
+																	</td>
+																	<td>
+																		<input type="checkbox" id="{{$index}}"
+																		       class="form-control form-control-sm"
+																		       ng-change="updateScope(feedDetails)"
+																		       ng-model="val.required">
+																		<label for="{{$index}}"></label>
+																	</td>
+																	<td>
+																		<a href="#" data-toggle="tooltip"
+																		   id="eColumns"
+																		   title="{{resources.edit}}">
+																			<i class="fa fa-pencil info m-r-10"
+																			   ng-hide="editColumns"
+																			   ng-click="editColumns=!editColumns"></i>
+																		</a>
+																		<!---->
+																		<a href="#" data-toggle="tooltip"
+																		   id="eColumns1"
+																		   title="resources.save">
+																			<i class="fa fa-save info m-r-10"
+																			   ng-show="editColumns"
+																			   ng-click="saveColumn($index,val);editColumns=!editColumns"></i>
+																		</a>
+																		<!---->
+																		<a href="#" data-toggle="tooltip"
+																		   title="remove">
+																			<i class="fa fa-trash info m-r-10"
+																			   ng-click="deleteColumns($index)"></i>
+																		</a>
+																	</td>
+																</tr>
+																</tbody>
+															</table>
+														</div>
+													</form>
+													<!---->
+													<!--<div class="row">-->
+													<form class="form-horizontal form-material">
+														<h3 class="box-title m-t-10">Filters: <button class="btn btn-sm btn-info m-l-10"
+															                     ng-click="addFeedDefFilters()"><i
+																				class="fa fa-plus"></i></button></h3>
+														<hr>
+														<div class="table-responsive">
+															<ul class="list-style-none" psi-sortable="" ng-model="feedDef.filters">
+													      <li ng-repeat="item in feedDef.filters track by $index">
+														      <div class="row mb-1">
+															      <i class="fa fa-bars fa-lg mt-2 col-lg-1 cursor-grab">{{$index+1}}</i>
+															      <input type="text" class="col-lg-8 mr-2 input-sm"
+															             ng-model="feedDef.filters[$index]">
+															      <button class="btn btn-danger btn-sm float-right" type="button"
+																	        ng-click="feedDef.filters.splice($index, 1); updateDerivedCols(feedDef.filters)"><i
+																	      class="fa fa-times"></i></button>
+														      </div>
+													      </li>
+													    </ul>
+															<!--<table class="table table-bordered table-striped ">
+																<thead class="thead">
+																<tr>
+																	<th>#</th>
+																	<th>{{resources.filter}}</th>
+																	<th>{{resources.action}}
+																		<button class="btn btn-sm btn-info" ng-click="feedDef.filters.push('')"><i
+																				class="fa fa-plus"></i></button>
+																	</th>
+																</tr>
+																</thead>
+																<tbody>
+																<tr ng-repeat="template in feedDef.filters track by $index">
+																	<td>{{$index+1}}</td>
+																	<td>
+																		<span ng-hide="editfilter">{{template}}</span>
+																		<input type="text" class="form-control form-control-sm"
+																		       ng-model="template"
+																		       ng-show="editfilter"/>
+																	</td>
+																	<td>
+																		<a href="#" ng-show="!editfilter"
+																		   data-toggle="tooltip"chartSvg
+																		   title="{{resources.remove}}">
+																			<i class="fa fa-pencil info m-r-10"
+																			   ng-click="editfilter=!editfilter"></i>
+																		</a>
+
+																		<a href="#" ng-show="editfilter"
+																		   data-toggle="tooltip"
+																		   title="{{resources.remove}}">
+																			<i class="fa fa-save info m-r-10"
+																			   ng-click="saveFilter($index,template);editfilter=!editfilter"></i>
+																		</a>
+
+																		<a href="#" data-toggle="tooltip"
+																		   title="{{resources.remove}}">
+																			<i class="fa fa-trash info m-r-10"
+																			   ng-click="deleteFilter($index)"></i>
+																		</a>
+																	</td>
+																</tr>
+																</tbody>
+															</table>-->
+														</div>
+													</form>
+													<!--</div>-->
+													<!--/span-->
+												</div>
+												<div class="form-actions m-t-20">
+													<button type="submit" class="btn btn-success"
+													        ng-click="saveProperties(feedDef)"><i
+															class="fa fa-check"></i>
+														Save
+													</button>
+													<button type="button" class="btn btn-inverse"
+													        ng-click="properties=false;">
+														Cancel
+													</button>
+												</div>
+											</form>
+										</div>
+									</div>
+								</div>
+							</div>
+							<!---->
+						</section>
+						<!-- Step 2 -->
+
+						<h6 id="steps-uid-2-h-1" tabindex="-1" class="title">Step 2</h6>
+						<section id="steps-uid-2-p-2" role="tabpanel" aria-labelledby="steps-uid-2-h-1" class="body"
+						         aria-hidden="true" ng-show="present == 'selectMatchColumns'">
+							<div class="card">
+								<div class="card-body">
+									<h4 class="card-title text-left f-w-6">Manage Matching Rule
+										<button class="  btn btn-info btn-sm m-r-10" ng-click="selectMatchType()"><span>
+											<i class="fa fa-plus"></i> Add Match Rule</span> </button>
+										<button class="  btn btn-info btn-sm m-r-10" ng-click="orderFlowElements()"
+										        ng-show="flowelements.length > 0"><span>
+											<i class="fa fa-sort"></i> Order Matching Rule</span> </button>
+										<button id="btn-deploy" class=" btn btn-success btn-sm m-r-10" ng-click="saveFlow()">
+											<span><i class="fa fa-save"></i> Save</span></button>
+									</h4>
+									<hr class="m-t-10">
+								</div>
+								<div id="mainCntr" style="padding: 0 20px;">
+									<uib-tabset>
+										<uib-tab ng-repeat="flow in flowelements track by flow.Id" ng-init="feIndex = $index"
+										         active="tab.active"
+										         disable="tab.disabled">
+											<uib-tab-heading ng-click="setActiveFlow($index)">
+												{{flow.title}} <i class="fa fa-remove"
+												                  ng-click="removeRule($index)"></i>
+											</uib-tab-heading>
+											<div class="row m-t-10">
+												<div class="col-lg-2">
+													<div class="form-group row m-l-5 m-t-5">
+															<input type="checkbox" id="processAllRec{{feIndex}}"
+														       class="form-control form-control-sm"
+														       ng-model="flowelements[feIndex]['processAllRecords']">
+															<label for="processAllRec{{feIndex}}">Process All Records</label>
+													</div>
+												</div>
+												<div class="col-lg-2">
+													<div class="form-group row m-l-5 m-t-5">
+															<input type="checkbox" id="isToleranceMat{{feIndex}}"
+														       class="form-control form-control-sm"
+														       ng-model="flowelements[feIndex]['isToleranceMatch']">
+															<label for="isToleranceMat{{feIndex}}">Tolerance Match</label>
+													</div>
+												</div>
+												<div class="col-lg-4" ng-show="flowelements[feIndex]['isToleranceMatch']">
+													<div class="form-group row m-l-5 m-t-5">
+														<label class="m-r-10" for="toleranceVal{{feIndex}}">Tolerance Value</label>
+															<input class="col-lg-6" type="number" id="toleranceVal{{feIndex}}"
+														       class="form-control" min="0"
+														       ng-model="flowelements[feIndex]['toleranceValue']">
+													</div>
+												</div>
+											</div>
+											<div class="row m-t-10">
+												<div class="col-lg-12">
+													<h5 class="card-title font-weight-bold m-b-10">Custom Filters </h5>
+													<div id="accordion{{flow.Id}}">
+														<div class="card mb-0"
+														     ng-repeat="val in flow['flowSources']" ng-init="fsIndex = $index">
+															<div class="card-header p-0" id="headingOne">
+																<h5 class="mb-0">
+																	<button class="btn btn-link collapsed" data-toggle="collapse"
+																	        ng-click="loadSourceCols(flow.title, val)"
+																	        data-target="#source{{flow.Id}}{{fsIndex}}" aria-expanded="false"
+																	        aria-controls="source{{flow.Id}}{{fsIndex}}"><i class="fa fa-filter m-r-5"></i>
+																		{{val | capitalize}} Filters
+																	</button>
+																</h5>
+															</div>
+															<div id="source{{flow.Id}}{{fsIndex}}" class="collapse"
+															     aria-labelledby="headingOne" data-parent="#accordion{{flow.Id}}">
+																<div class="card-body">
+																	<div class="form-group row">
+																		<input type="checkbox" id="drop{{flow.Id}}{{fsIndex}}"
+																		       class="form-control form-control-sm"
+																		       ng-model="flow['dropDuplicates'][val]">
+																		<label for="drop{{flow.Id}}{{fsIndex}}">Drop
+																			Duplicates</label>
+																	</div>
+																	<div class="form-group row">
+																		<h4 class="m-r-10 m-t-10 font-weight-bold">Filter Type :</h4>
+																		<select class="col-md-3 form-control form-control-sm custom-select"
+																		        ng-options="val for val in newDeriveColumnType"
+																		        ng-model="filterType" ng-change="reinitFilterParams()">
+																			<option value="">Select</option>
+																		</select>
+																	</div>
+																	<div class="row">
+																		<div class="col-lg-12">
+																			<!--<table class="table table-bordered">
+																				<thead class="thead">
+																				<tr>
+																					<th>Custom Filters</th>
+																					<th>Action</th>
+																				</tr>
+																				</thead>
+																				<tbody class="tbody">
+																				<tr ng-repeat="cval in flow.filters[currentSourceName] track by $index">
+																					<td>
+																						<span ng-hide="editfilter">{{cval}}</span>
+																						<input type="text" class="form-control form-control-sm"
+																						       ng-model="cval" ng-show="editfilter"/>
+																					</td>
+																					<td>
+																						<a href="#" ng-show="!editfilter" data-toggle="tooltip"
+																						   title="{{resources.remove}}">
+																							<i class="fa fa-pencil info m-r-10" ng-click="editfilter=!editfilter"></i>
+																						</a>
+																						<a href="#" ng-show="editfilter"
+																						   data-toggle="tooltip"
+																						   title="{{resources.save}}">
+																							<i class="fa fa-save info m-r-10"
+																							   ng-click="editfilter=!editfilter"></i>
+																						</a>
+																						<a href="#" data-toggle="tooltip"
+																						   title="{{resources.remove}}">
+																							<i class="fa fa-trash info m-r-10"
+																							   ng-click="deleteFlowFilter(feIndex, $index, currentSourceName)"></i>
+																						</a>
+																					</td>
+																				</tr>
+																				</tbody>
+																			</table>-->
+																			<form class="form-horizontal form-material">
+																				<h3 class="box-title m-t-10">Custom Filters:
+																					<button class="btn btn-sm btn-info m-l-10"
+																					        ng-click="flow.filters[val].push('')">
+																						<i class="fa fa-plus"></i></button>
+																				</h3>
+																				<hr>
+																				<div class="table-responsive">
+																					<ul class="list-style-none" psi-sortable="" ng-model="feedDef.filters">
+																						<li ng-repeat="item in flow.filters[val] track by $index">
+																							<div class="row mb-1">
+																								<i class="fa fa-bars fa-lg mt-2 col-lg-1 cursor-grab">{{$index+1}}</i>
+																								<input type="text" class="col-lg-8 mr-2 input-sm"
+																								       ng-model="flow.filters[val][$index]">
+																								<button class="btn btn-danger btn-sm float-right" type="button"
+																								        ng-click="flow.filters[val].splice($index, 1);">
+																									<i class="fa fa-times"></i></button>
+																							</div>
+																						</li>
+																					</ul>
+																				</div>
+																			</form>
+																		</div>
+																	</div>
+																	<div
+																			ng-show="filterType=='LOGICAL FILTER'||filterType=='CONDITIONAL NEW COLUMN'">
+																		<div class=" row"
+																		     ng-repeat="val in filterCondExpArray track by $index">
+																			<div class="col-lg-2 col-sm-2 p-r-0">
+																				<select class="form-control form-control-sm"
+																				        ng-model="val.selectedField"
+																				        ng-change="onChangeOfMdlField(val,$index)"
+																				        ng-options="v as v.fileColumn for v in feedDetails">
+																					<option value="" class="">Select Field</option>
+																				</select>
+																			</div>
+																			<!-- <label class="col-lg-1 col-sm-1">Select Condition</label>-->
+																			<div class="col-lg-2 col-sm-2 p-r-0">
+																				<select class="form-control form-control-sm"
+																				        ng-model="val.selectedCond"
+																				        ng-change="onChangeOfFilterCond(val)"
+																				        ng-options="condVal for condVal in val.filterCondArray">
+																					<option value="" class="">Select Condition</option>
+																				</select>
+																			</div>
+																			<div class="col-lg-1 col-sm-1 p-r-0 "
+																			     ng-if="val.selectedField.dataType=='str'">
+																				<input type="text"
+																				       class="form-control form-control-sm"
+																				       placeholder="string value"
+																				       ng-model="val.condValue">
+																			</div>
+																			<div class="col-lg-1 col-sm-1 p-r-0 "
+																			     ng-if="val.selectedField.dataType=='np.float64' || val.selectedField.dataType=='np.int64'">
+																				<input type="number"
+																				       class="form-control form-control-sm"
+																				       placeholder="numeric value"
+																				       ng-model="val.condValue">
+																			</div>
+
+																			<div class="col-lg-2 col-sm-2 p-r-0"
+																			     ng-show="val.selectedCond != undefined && val.selectedCond != ''">
+																				<select type="text"
+																				        class="form-control form-control-sm"
+																				        ng-model="val.logicalOperator">
+																					<option value="">None</option>
+																					<option value="|">OR</option>
+																					<option value="&amp;">AND</option>
+																				</select>
+																			</div>
+
+																			<div class="col-lg-4 col-sm-4">
+																				<button class="btn btn-primary btn-sm"
+																				        data-ng-disabled="val.logicalOperator == undefined || val.selectedCond == ''"
+																				        ng-click="addFilterCond()" disabled="">
+																					<i class="fa fa plus">Add</i>
+																				</button>
+																				<button class="btn btn-primary btn-sm"
+																				        ng-click="removeFilterCond($index)">
+																					<i class="fa-fa-minus">Remove</i>
+																				</button>
+																			</div>
+																		</div>
+																	</div>
+																	<div
+																			ng-show="filterType=='SET NEW COLUMN'||filterType=='CONDITIONAL NEW COLUMN'"
+																			class="row">
+																		<div class=" row">
+																			<div class="col-md-6">
+																				<div class="form-group">
+																					<h4 class="control-label">New Column :</h4>
+																					<input type="text" id="newColumnName"
+																					       class="form-control form-control-sm"
+																					       ng-model="newcolumnName"
+																					       placeholder="">
+																				</div>
+																			</div>
+																			<div class="col-md-3">
+																				<div class="form-group">
+																					<h4 class="control-label">Value :</h4>
+																					<input type="text" id="valueOfColumn"
+																					       ng-model="valueOfColumn"
+																					       class="form-control form-control-sm" placeholder="">
+																				</div>
+																			</div>
+																		</div>
+																	</div>
+																	<div
+																			ng-show="filterType=='LOGICAL FILTER'||filterType=='CONDITIONAL NEW COLUMN'"
+																			class="row">
+																		<button class="btn btn-primary m-r-10 btn-sm m-t-10"
+																		        ng-click="saveSourceFilterCond(flow.title, val);filterType='';"
+																		        ng-show="filterCondExpArray != undefined && filterCondExpArray.length > 0">
+																			<span> Save</span>
+																		</button>
+
+																		<button class="btn btn-close btn-sm m-t-10"
+																		        ng-click="filterCondExpArray = [];filterType='';showCustomFilterBox=!showCustomFilterBox"
+																		        ng-show="filterCondExpArray != undefined && filterCondExpArray.length > 0">
+																			<span> Cancel</span>
+																		</button>
+																	</div>
+																	<div ng-show="filterType=='SET NEW COLUMN'" class="row">
+																		<button class="btn btn-primary btn-sm"
+																		        ng-click="setNewColumn();filterType='';">
+																			<span> Save</span>
+																		</button>
+																	</div>
+																</div>
+															</div>
+														</div>
+													</div>
+												</div>
+											</div>
+											<div class="form-group row">
+												<label class="col-lg-3 text-center f-w-6"
+												       ng-repeat="val in flow['flowSources'] track by $index">{{val}}
+												</label>
+											</div>
+											<div class="row">
+												<div class="col-lg-8 overflow-auto">
+													<div class="anyClass1">
+														<div id="chartSvg">
+															<flow-chart
+																	chart="getChartVariable()">
+															</flow-chart>
+														</div>
+													</div>
+												</div>
+												<div class="col-lg-2">
+													<div class="stickyside">
+														<div class="form-group ">
+															<div class="checkbox" ng-repeat="source in targetSourceCols">
+																<input type="checkbox" id="{{source.fileColumn}}" name="selectedCols[]"
+																       ng-checked="source.selected"
+																       ng-click="source.selected = !source.selected">
+																<label for="{{source.fileColumn}}">{{source.fileColumn}}</label>
+															</div>
+														</div>
+													</div>
+												</div>
+											</div>
+											<!--<div compile-html="tab.content"></div>-->
+											<!--<div ng-repeat="tab in tables">-->
+											<!---->
+											<!--</div>-->
+										</uib-tab>
+									</uib-tabset>
+								</div>
+							</div>
+						</section>
+
+						<!--step 3-->
+						<h6 id="steps-uid-2-h-2" tabindex="-1" class="title">Step 3</h6>
+						<section id="steps-uid-2-p-3" role="tabpanel" aria-labelledby="steps-uid-2-h-2"
+						         class="body"
+						         aria-hidden="true" ng-show="present == 'defineSumColumns'">
+							<div class="card">
+								<div class="form-row group col-md-6">
+									<h4 class="card-title col-md-12"><span class="lstick"></span>Define Sum Columns
+									</h4>
+								</div>
+								<div class="card-body">
+									<table class="table table-condensed table-bordered table-striped m-r-10">
+										<thead class="thead">
+										<th style="width:25%">Rule</th>
+										<th style="width:25%">Source</th>
+										<th style="width:25%">GroupBy Functions</th>
+										<th style="width:25%">Sum Columns</th>
+										<th style="width:25%">Debit Credit Column</th>
+										</thead>
+										<tbody ng-repeat="(key,val) in sourceData track by $index">
+										<tr>
+											<td rowspan="val['souces'].length">
+												<b id="rule1">{{key}}</b>
+											</td>
+											<td>
+												<!--<b id="source1">{{val[val['souces'][0]]['source']}}</b>-->
+											</td>
+											<td>
+												<!--<ui-select multiple ng-model="val.sumColumns"-->
+												<!--theme="select2"-->
+												<!--close-on-select="false" style="width: 250px;"-->
+												<!--title="Choose columns">-->
+												<!--<ui-select-match placeholder="Select columns...">-->
+												<!--{{$item}}-->
+												<!--</ui-select-match>-->
+												<!--<ui-select-choices-->
+												<!--repeat="column in val[val['souces'][0]].columns | filter:$select.search">-->
+												<!--{{column}}-->
+												<!--</ui-select-choices>-->
+												<!--</ui-select>-->
+											</td>
+											<td>
+												<!--<ui-select multiple ng-model="val.debitColumns"-->
+												<!--theme="select2"-->
+												<!--close-on-select="false" style="width: 250px;"-->
+												<!--title="Choose columns">-->
+												<!--<ui-select-match placeholder="Select columns...">-->
+												<!--{{$item}}-->
+												<!--</ui-select-match>-->
+												<!--<ui-select-choices-->
+												<!--repeat="column in val[val['souces'][0]].columns | filter:$select.search">-->
+												<!--{{column}}-->
+												<!--</ui-select-choices>-->
+												<!--</ui-select>-->
+											</td>
+										</tr>
+										<tr ng-repeat="(k,v) in val" ng-if="k!='souces'">
+											<td></td>
+											<td><b id="source2">{{k}}</b></td>
+											<td>
+												<select class="form-control form-control-sm  col-lg-6 col-md-6"
+												        ng-options="key for key in groupbyFuncs"
+												        ng-model="val[k].groupByFunc">
+													<option value="">Select</option>
+												</select>
+											</td>
+											<td>
+												<ui-select multiple ng-model="val[k].sumColumns" theme="select2"
+												           close-on-select="false" style="width: 250px;" title="Choose columns">
+													<ui-select-match placeholder="Select columns..."> {{$item}} </ui-select-match>
+													<ui-select-choices repeat="column in sourceHash[k] | filter:$select.search">
+														{{column}}
+													</ui-select-choices>
+												</ui-select>
+											</td>
+											<td>
+												<ui-select multiple ng-model="val[k].debitColumns"
+												           theme="select2"
+												           close-on-select="false" style="width: 250px;"
+												           title="Choose columns">
+													<ui-select-match placeholder="Select columns...">
+														{{$item}}
+													</ui-select-match>
+													<ui-select-choices
+															repeat="column in v.columns | filter:$select.search">
+														{{column}}
+													</ui-select-choices>
+												</ui-select>
+											</td>
+										</tr>
+										</tbody>
+									</table>
+								</div>
+							</div>
+						</section>
+
+						<!--step 4-->
+						<h6 id="steps-uid-2-h-3" tabindex="-1" class="title">Step 4</h6>
+						<section id="steps-uid-2-p-4" role="tabpanel" aria-labelledby="steps-uid-2-h-3"
+						         class="body"
+						         aria-hidden="true" ng-show="present=='resultsOfProcess'">
+
+							<div class="card-body">
+
+								<table class="table table-striped table-condensed ">
+									<thead class="thead">
+									<tr>
+										<th>{{resources.source}}</th>
+										<th>{{resources.matchCount}}</th>
+										<th>{{resources.unMatchCount}}</th>
+										<th>{{resources.reversalCount}}</th>
+									</tr>
+									</thead>
+									<tbody>
+									<tr ng-repeat="v in matchSummary track by $index">
+										<td>{{v['Source']}}</td>
+										<td>{{v['Matched Count']}}</td>
+										<td>{{v['UnMatched Count']}}</td>
+										<td>{{v['Reversal Count']}}</td>
+									</tr>
+									</tbody>
+								</table>
+							</div>
+							<button class="btn btn-info btn-sm float-right m-r-5 m-b-10"
+							        ng-disabled="present == 'reconDefinition'"
+							        ng-click="downloadFile()" role="menuitem">Download
+							</button>
+						</section>
+					</div>
+					<div class="row float-right m-r-20" ng-show="!editingSource && !properties">
+						<button class="btn btn-info btn-sm m-r-5" ng-disabled="present == 'defineSource'"
+						        ng-click="previousStep(present)" role="menuitem">Previous
+						</button>
+						<button class="btn btn-info btn-sm m-r-5" ng-click="nextStep(present)"
+						        ng-disabled="disableFlag"
+						        ng-show="present!='defineSumColumns'&& present!='resultsOfProcess' && !properties">Next
+						</button>
+						<button class="btn btn-info btn-sm m-r-5" ng-click="nextStep(present)"
+						        ng-disabled="disableFlag"
+						        ng-show="present =='defineSumColumns'">Run
+						</button>
+						<button class="btn btn-info btn-sm m-r-5" ng-click="createFlow()"
+						        ng-disabled="disableFlag"
+						        ng-show="present=='resultsOfProcess'">Save
+						</button>
+					</div>
+				</form>
+			</div>
+		</div>
+	</div>
+</div>
+<!---->
+<script type="text/ng-template" id="setStartLastRow.html">
+	<div class="modal-header">
+		<h4 class="modal-title f-w-6"> Set {{setrow}} </h4>
+		<button type="button" class="close" data-dismiss="modal" aria-hidden="true" ng-click="cancel()">×</button>
+	</div>
+	<div class="modal-body modal-dialog.modal-lg">
+		<div class="row">
+			<div class="col-lg-12">
+				<pre><span ng-repeat="(key, val) in selectedFilterRow.data">{{val}}</span></pre>
+				<div class="form-group row m-b-10">
+					<input type="text" class="form-control form-control-sm" ng-model="startdata"
+					       placeholder="Enter the filter text">
+				</div>
+			</div>
+		</div>
+	</div>
+	<div class="modal-footer">
+		<button class="btn btn-info btn-sm" ng-disabled="!startdata || startdata === ''"
+		        ng-click="saveFilterData(startdata)">
+			Save
+		</button>
+		<button class="btn btn-default btn-sm" ng-click="cancel()">Cancel</button>
+	</div>
+</script>
+<script type="text/ng-template" id="extractFileData.html">
+	<div class="modal-header">
+		<h4 class="modal-title f-w-6"> Extract data from file using filters/RegEx</h4>
+		<button type="button" class="close" data-dismiss="modal" aria-hidden="true" ng-click="cancel()">×</button>
+	</div>
+	<div class="modal-body modal-dialog.modal-lg">
+		<div class="row">
+			<div class="col-lg-12">
+				<p class="m-t-10">Please enter the filters.</p>
+				<pre><span>{{fileName}}</span></pre>
+				<table class="table table-bordered table-hover m-t-10">
+					<thead class="thead">
+					<tr>
+						<th>Source Column Name</th>
+						<th>Filter</th>
+						<th>Action</th>
+					</tr>
+					</thead>
+					<tbody class="tbody">
+					<tr ng-repeat="val in filterHeaderCols track by $index">
+						<td width="20%">
+							<input type="text" ng-model="val.columnName" class=" col-lg-12">
+						</td>
+						<td>
+							<input type="text" ng-model="val.filter" class=" col-lg-12">
+						</td>
+						<td>
+							<button class="btn btn-info btn-sm" ng-click="filterHeaderCols.push({key: '', val:''})" ng-show="$last">
+								<i class='fa fa-plus'></i>
+							</button>
+							<button class="btn btn-info btn-sm" ng-click="filterHeaderCols.splice($index, 1)"
+							        ng-show="!$first && $last">
+								<i class='fa fa-minus'></i>
+							</button>
+						</td>
+					</tr>
+					</tbody>
+				</table>
+			</div>
+		</div>
+	</div>
+	<div class="modal-footer">
+		<button class="btn btn-info btn-sm" ng-click="saveFilterData()">Save</button>
+		<button class="btn btn-default btn-sm" ng-click="cancel()">Cancel</button>
+	</div>
+</script>
+<script type="text/ng-template" id="extractData.html">
+	<div class="modal-header">
+		<h4 class="modal-title f-w-6"> Extract data using filters/RegEx</h4>
+		<button type="button" class="close" data-dismiss="modal" aria-hidden="true" ng-click="cancel()">×</button>
+	</div>
+	<div class="modal-body modal-dialog.modal-lg">
+		<div class="row">
+			<div class="col-lg-12">
+				<p class="m-t-10">Please enter the filters.</p>
+				<pre><span ng-repeat="(key, val) in selectedFilterRow.data">{{val}}</span></pre>
+				<table class="table table-bordered table-hover m-t-10">
+					<thead class="thead">
+					<tr>
+						<th>Source Column Name</th>
+						<th>Condition</th>
+						<th>Filter</th>
+						<th>Action</th>
+					</tr>
+					</thead>
+					<tbody class="tbody">
+					<tr ng-repeat="val in filterHeaderCols track by $index">
+						<td width="20%">
+							<input type="text" ng-model="val.columnName" class=" col-lg-12">
+						</td>
+						<td>
+							<select class=""
+							        ng-options="filter.key as filter.value for filter in filterConditions" ng-model="val.condition">
+								<option value="">Select Condition</option>
+							</select>
+							<input type="text" ng-model="val.conditionData" class="">
+						</td>
+						<td>
+							<input type="text" ng-model="val.filter" class=" col-lg-12">
+						</td>
+						<td>
+							<button class="btn btn-info btn-sm" ng-click="filterHeaderCols.push({key: '', val:''})" ng-show="$last">
+								<i class='fa fa-plus'></i>
+							</button>
+							<button class="btn btn-info btn-sm" ng-click="filterHeaderCols.splice($index, 1)"
+							        ng-show="!$first && $last">
+								<i class='fa fa-minus'></i>
+							</button>
+						</td>
+					</tr>
+					</tbody>
+				</table>
+			</div>
+		</div>
+	</div>
+	<div class="modal-footer">
+		<button class="btn btn-info btn-sm" ng-click="saveFilterData()">Save</button>
+		<button class="btn btn-default btn-sm" ng-click="cancel()">Cancel</button>
+	</div>
+</script>
+<script type="text/ng-template" id="enrichColumnsData.html">
+	<div class="modal-header">
+		<h4 class="modal-title f-w-6"> Enrich Columns </h4>
+		<button type="button" class="close" data-dismiss="modal" aria-hidden="true" ng-click="cancel()">×</button>
+	</div>
+	<div class="modal-body modal-dialog.modal-lg">
+		<div class="form-group row m-b-10">
+			<label class="col-lg-3 f-w-6">Choose Source:</label>
+			<select class="col-lg-5 m-r-10" ng-options="source as source for source in sourceList" ng-model="currentEnrichData.source">
+				<option value="">Select Source Data</option>
+			</select>
+			<button class="btn btn-info btn-sm col-lg-2" ng-disabled="!currentEnrichData.source || currentEnrichData.source === ''"
+			        ng-click="getSourceColumns(currentEnrichData.source)">Get Columns Data</button>
+		</div>
+		<div class="row" ng-show="sourceCols && sourceCols.length > 0 && targetSourceCols && targetSourceCols.length > 0">
+			<div class="col-lg-12">
+				<ul class="nav nav-tabs" id="myEnrichTab" role="tablist">
+					<li class="nav-item">
+						<a class="nav-link active" id="key-data-tab" data-toggle="tab" href="javascript:"
+						   data-target="#key-data" role="tab"
+						   aria-controls="key-data" aria-selected="true">Key Columns Data</a>
+					</li>
+					<li class="nav-item">
+						<a class="nav-link" id="enrich-data-tab" data-toggle="tab" href="javascript:"
+						   data-target="#enrich-data" role="tab"
+						   aria-controls="enrich-data" aria-selected="false">Enrich Columns Data</a>
+					</li>
+				</ul>
+				<div class="tab-content" id="myEnrichTabContent">
+					<div class="tab-pane fade show active" id="key-data" role="tabpanel" aria-labelledby="key-data-tab">
+						<div class="row">
+							<div class="col-lg-12">
+								<p class="m-t-10">Please match the key columns with target source.</p>
+								<table class="table table-bordered table-hover">
+									<thead class="thead">
+									<tr>
+										<th>Key Column Name</th>
+										<th>Source Column Name</th>
+										<th></th>
+									</tr>
+									</thead>
+									<tbody class="tbody">
+									<tr ng-repeat="val in currentEnrichData.keyColumns track by $index">
+										<td>
+											<select class="form-control form-control-sm col-lg-12" ng-model="val.dataFields"
+											        ng-options="v.fileColumn as v.fileColumn for v in sourceCols">
+												<option value="">Select</option>
+											</select>
+										</td>
+										<td>
+											<select class="form-control form-control-sm col-lg-12" ng-model="val.lookupFields"
+											        ng-options="v.fileColumn as v.fileColumn for v in targetSourceCols">
+												<option value="">Select</option>
+											</select>
+										</td>
+										<td>
+											<button class="btn btn-info btn-sm float-left"
+											        ng-click="currentEnrichData.keyColumns.push({dataFields: '', lookupFields: ''})"
+											        ng-show="$last">
+												<i class='fa fa-plus'></i>
+											</button>
+											<button class="btn btn-info btn-sm" ng-click="currentEnrichData.keyColumns.splice($index, 1)"
+											        ng-show="!$first && $last">
+												<i class='fa fa-minus'></i>
+											</button>
+										</td>
+									</tr>
+									</tbody>
+								</table>
+							</div>
+						</div>
+					</div>
+					<div class="tab-pane fade" id="enrich-data" role="tabpanel" aria-labelledby="enrich-data-tab">
+						<div class="row">
+							<div class="col-lg-12">
+								<p class="m-t-10"> Please select the columns which you want to enrich</p>
+								<div class="height-200">
+									<div class="form-group ">
+										<div class="checkbox" ng-repeat="source in targetSourceCols">
+											<input type="checkbox" id="{{source.fileColumn}}" name="selectedCols[]"
+											       ng-checked="source.selected"
+											       ng-click="source.selected = !source.selected">
+											<label for="{{source.fileColumn}}">{{source.fileColumn}}</label>
+										</div>
+									</div>
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+	<div class="modal-footer">
+		<button class="btn btn-info btn-sm" ng-click="saveSourceColumnsData()">Save</button>
+		<button class="btn btn-default btn-sm" ng-click="cancel()">Cancel</button>
+	</div>
+</script>
+<script type="text/ng-template" id="enhanceData.html">
+	<div class="modal-header">
+		<h4 class="modal-title f-w-6"> Enhance current source with Master data</h4>
+		<button type="button" class="close" data-dismiss="modal" aria-hidden="true" ng-click="cancel()">×</button>
+	</div>
+	<div class="modal-body modal-dialog.modal-lg">
+		<div class="form-group row m-b-10">
+			<label class="col-lg-3 f-w-6">Choose Master Data:</label>
+			<select class="col-lg-5 m-r-10"
+			        ng-options="master.source as master.source for master in masterData" ng-model="source">
+				<option value="">Select Source Data</option>
+			</select>
+			<button class="btn btn-info btn-sm col-lg-2" ng-disabled="!source || source === ''"
+			        ng-click="getColumns(source)">Get Data
+			</button>
+		</div>
+		<div class="row" ng-show="masterCols && masterCols.length > 0">
+			<div class="col-lg-12">
+				<ul class="nav nav-tabs" id="myTab" role="tablist">
+					<li class="nav-item">
+						<a class="nav-link active" id="merge-data-tab" data-toggle="tab" href="javascript:"
+						   data-target="#merge-data" role="tab"
+						   aria-controls="merge-data" aria-selected="true">Merge Data</a>
+					</li>
+					<li class="nav-item">
+						<a class="nav-link" id="add-data-tab" data-toggle="tab" href="javascript:"
+						   data-target="#add-data" role="tab"
+						   aria-controls="add-data" aria-selected="false">Add Extra Columns</a>
+					</li>
+				</ul>
+				<div class="tab-content" id="myTabContent">
+					<div class="tab-pane fade show active" id="merge-data" role="tabpanel" aria-labelledby="merge-data-tab">
+						<div class="row">
+							<div class="col-lg-12">
+								<p class="m-t-10">Please match the columns with master data to merge.</p>
+								<table class="table table-bordered table-hover">
+									<thead class="thead">
+									<tr>
+										<th>Source Column Name</th>
+										<th>Master Source Column Name</th>
+									</tr>
+									</thead>
+									<tbody class="tbody">
+									<tr ng-repeat="val in sourceCols track by $index">
+										<td>
+											<select class="form-control form-control-sm col-lg-12" ng-model="val.fileColumn"
+											        ng-options="v.fileColumn as v.fileColumn for v in sourceCols">
+											</select>
+										</td>
+										<td>
+											<select class="form-control form-control-sm col-lg-12" ng-model="val.masterColumn"
+											        ng-options="v.fileColumn as v.fileColumn for v in masterCols">
+												<option value="">Select</option>
+											</select>
+										</td>
+									</tr>
+									</tbody>
+								</table>
+							</div>
+						</div>
+					</div>
+					<div class="tab-pane fade" id="add-data" role="tabpanel" aria-labelledby="add-data-tab">
+						<div class="row">
+							<div class="col-lg-12">
+								<p class="m-t-10"> Please select the columns which you want to add</p>
+								<div>
+									<div class="form-group">
+										<div class="checkbox" ng-repeat="master in masterCols">
+											<input type="checkbox" id="{{master.fileColumn}}" name="selectedCols[]"
+											       ng-checked="master.selected"
+											       ng-click="master.selected = !master.selected">
+											<label for="{{master.fileColumn}}">{{master.fileColumn}}</label>
+										</div>
+									</div>
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+	<div class="modal-footer">
+		<button class="btn btn-info btn-sm" ng-click="saveMergeData()">Save</button>
+		<button class="btn btn-default btn-sm" ng-click="cancel()">Cancel</button>
+	</div>
+</script>
+<script type="text/ng-template" id="ruleDefine.html">
+	<div class="modal-header">
+		<h4 class="modal-title f-w-6"> Define Rule</h4>
+		<button type="button" class="close" data-dismiss="modal" aria-hidden="true" ng-click="cancel()">×</button>
+	</div>
+	<div class="modal-body modal-dialog.modal-md">
+		<div class="form-group row">
+			<label class="col-lg-2 f-w-6">Rule Name:</label>
+			<input class="form-control form-control-sm col-lg-5 m-l-15" ng-model="ruleName">
+		</div>
+		<div class="form-group row" ng-show="selfMatch">
+			<label class="col-lg-2 f-w-6">Source:</label>
+			<select class="form-control form-control-sm col-lg-5" ng-options="key for key in sources"
+			        ng-change="createRule(selfMatchSource)" ng-model="selfMatchSource">
+				<option value="">Select</option>
+			</select>
+		</div>
+		<div class="form-group row">
+			<label class="col-lg-2"></label>
+			<label class="col-lg-5 f-w-6">Match Columns</label>
+			<label class="col-lg-5 f-w-6">Sum Columns</label>
+		</div>
+		<!---->
+		<div class="form-group row" ng-show="selfMatch">
+			<label class="col-lg-2 f-w-6">{{selfMatchSource}}:</label>
+			<ui-select multiple ng-model="matchRules[selfMatchSource].sumColumns" theme="select2"
+			           close-on-select="false" style="width:200px"
+			           title="Choose Match column">
+				<ui-select-match placeholder="Select Match columns...">{{$item}}</ui-select-match>
+				<ui-select-choices
+						repeat="v in sourceCols[selfMatchSource]| filter:$select.search">
+					{{v}}
+				</ui-select-choices>
+			</ui-select>
+			<!--</div>-->
+			<!--<div class="col-lg-5">-->
+			<ui-select multiple ng-model="matchRules[selfMatchSource].sumColumns" theme="select2"
+			           close-on-select="false" style="width:200px"
+			           title="Choose Match column">
+				<ui-select-match placeholder="Select Sum columns...">{{$item}}</ui-select-match>
+				<ui-select-choices
+						repeat="v in sourceCols[selfMatchSource]| filter:$select.search">
+					{{v}}
+				</ui-select-choices>
+			</ui-select>
+		</div>
+		<!---->
+		<div class="form-group row" ng-show="selfMatch">
+			<label class="col-lg-2"></label>
+			<label class="col-lg-5 f-w-6">Debit Credit Columns</label>
+		</div>
+		<!---->
+		<!---->
+		<div class="form-group row" ng-show="selfMatch">
+			<label class="col-lg-2 f-w-6">{{selfMatchSource}}:</label>
+			<div class="col-lg-5">
+				<ui-select multiple ng-model="matchRules[selfMatchSource].debitCreditColum" theme="select2"
+				           close-on-select="false" style="width:200px"
+				           title="Choose Match column">
+					<ui-select-match placeholder="Select Debit columns...">{{$item}}</ui-select-match>
+					<ui-select-choices
+							repeat="v as v for v in sourceCols[selfMatchSource] | filter:$select.search">
+						{{v}}
+					</ui-select-choices>
+				</ui-select>
+			</div>
+		</div>
+		<!---->
+		<!---->
+		<div class="form-group row" ng-repeat="(key,val) in matchRules" ng-show="!selfMatch">
+			<label class="col-lg-2 f-w-6">{{key}}:</label>
+			<div class="col-lg-5">
+				<!--<select chosen multiple list='sourceCols[key]' ng-options="v as v for "-->
+				<!--ng-model="val.matchColumns"></select>-->
+				<ui-select multiple ng-model="val.matchColumns" theme="select2"
+				           close-on-select="false" style="width:200px"
+				           title="Choose Match column">
+					<ui-select-match placeholder="Select Match columns...">{{$item}}</ui-select-match>
+					<ui-select-choices
+							repeat="v in sourceCols[key]| filter:$select.search">
+						{{v}}
+					</ui-select-choices>
+				</ui-select>
+			</div>
+			<div class="col-lg-5">
+				<ui-select multiple ng-model="val.sumColumns" theme="select2"
+				           close-on-select="false" style="width:200px"
+				           title="Choose Match column">
+					<ui-select-match placeholder="Select Sum columns...">{{$item}}</ui-select-match>
+					<ui-select-choices
+							repeat="v in sourceCols[key]| filter:$select.search">
+						{{v}}
+					</ui-select-choices>
+				</ui-select>
+			</div>
+		</div>
+	</div>
+	<div class="modal-footer">
+		<button class="btn btn-info btn-sm" ng-click="saveRule(ruleName)">Save</button>
+		<button class="btn btn-info btn-sm" ng-click="cancel()">Cancel</button>
+	</div>
+</script>
+
+<script type="text/ng-template" id="orderFlowElements.html">
+	<div class="modal-header">
+		<h5 class="card-title"><b>{{resources.orderRules}}</b></h5>
+		<button type="button" class="close" data-dismiss="modal" aria-hidden="true" ng-click="cancel()">×</button>
+	</div>
+	<div class="modal-body">
+		</h3> <span>(Drag and drop to re-order the positions.</span>
+		<div class="row">
+			<div class="col-lg-12">
+				<ul class="list-style-none" psi-sortable="" ng-model="flowelements">
+		      <li ng-repeat="item in flowelements track by $index">
+			      <div class="row mb-1">
+				      <i class="fa fa-bars fa-lg mt-2  col-lg-1 cursor-grab"></i>
+				      <input type="text" class="col-lg-8 mr-2 input-sm" ng-model="item.title">
+			      </div>
+		      </li>
+		    </ul>
+			</div>
+		</div>
+		<div class="modal-footer" style="padding-bottom: 0px;padding-top: 10px;">
+			<button type="button" class="btn btn-info" ng-click="cancel()" data-dismiss="modal"> Save </button>
+		</div>
+	</div>
+</script>
+<script type="text/ng-template" id="addflow.html">
+	<div class="modal-header">
+		<h5 class="card-title"><b>{{resources.defRuleName}}</b></h5>
+		<button type="button" class="close" data-dismiss="modal" aria-hidden="true" ng-click="cancel()">×</button>
+	</div>
+	<div class="modal-body">
+		<form class="form-horizontal" role="form" name="addEditForm">
+			<div class="modal-body">
+				<fieldset>
+					<div class="form-group row">
+						<label>{{resources.ruleName}}:</label>
+						<input type="text" ng-model="ruleName" class="form-control input-sm form-control-sm col-lg-6">
+						<input type="checkbox" id="check" class="form-control form-control-sm" ng-model="isSelfMatch">
+						<label class="m-l-10" for="check">SelfMatch</label>
+					</div>
+					<div ng-show="isSelfMatch" class="form-group row">
+						<label class="col-md-2 col-lg-2" for="check">Source</label>
+						<select class="form-control form-control-sm  col-lg-6 col-md-6" ng-options="key for key in sources"
+						        ng-model="selfMatchSource">
+							<option value="">Select</option>
+						</select>
+					</div>
+				</fieldset>
+			</div>
+		</form>
+		<div class="modal-footer" style="padding-bottom: 0px;padding-top: 10px;">
+			<button type="button" class="btn btn-info" ng-click="addRule()" data-dismiss="modal">
+				Submit
+			</button>
+		</div>
+	</div>
+</script>
+
+<script type="text/ng-template" id="addCustomDeriveColumn.html">
+	<div class="modal-header">
+		<h4 class="card-title"><b>{{resources.customDeriveColumn}}</b>
+		<button class="btn btn-info btn-sm m-l-20" ng-click="addInitDerivedColumnList()">
+				<i class='fa fa-plus'></i> Add Row
+			</button>
+		</h4>
+		<button type="button" class="close" data-dismiss="modal" aria-hidden="true" ng-click="cancel()">×</button>
+	</div>
+	<div class="modal-body">
+		<table class="table table-light table-bordered">
+			<thead><tr><th>New Custom Column</th><th>Filters</th><th>&nbsp;</th></tr></thead>
+			<tbody><tr ng-repeat="val in derivedColumnsList" ng-init="listIndex = $index">
+				<td>
+					<input type="text" ng-model="val.newCustomColumn" class="form-control form-control-sm"
+					       uib-popover="I appeared on mouse enter!" popover-trigger="'mouseenter'" placeholder="Enter value here">
+				</td>
+				<td>
+					<table class="table table-bordered">
+						<thead class="thead">
+							<tr>
+								<th>Custom Filters</th>
+								<th>Action</th>
+							</tr>
+						</thead>
+						<tbody class="tbody">
+							<tr ng-repeat="cval in val.customFilterList track by $index">
+								<td>
+									<div class="row">
+										<div class="m-l-20 m-r-10" ng-if="$first">
+											<input type="checkbox" class="form-control form-control-sm" tooltip="Enter custom value"
+											       id="{{listIndex}}{{$index}}al"
+											       ng-model="cval.textSFBox">
+											<label for="{{listIndex}}{{$index}}al"></label>
+										</div>
+										<div ng-if="$first" class="m-r-10">
+											<select class="c-select form-control form-control-sm" ng-if="!cval.textSFBox"
+											        ng-model="cval.selectedField"
+											        ng-options="v.fileColumn as v.fileColumn for v in feedDetails">
+												<option value="" class="">Select Field</option>
+											</select>
+											<input type="text" ng-if="cval.textSFBox && $first" ng-model="cval.selectedField"
+											       class="c-select form-control form-control-sm"
+											       placeholder="Enter value here">
+										</div>
+										<div class="col-lg-1" ng-if="!$first">
+											<span>&nbsp;</span>
+										</div>
+										<div class="m-r-10">
+											<select ng-model="cval.operation" class="op-select form-control form-control-sm">
+												<option value="+">+ (Add)</option>
+												<option value="-">- (Subtract)</option>
+												<option value="*">* (Multiply)</option>
+												<option value="/">/ (Devide)</option>
+											</select>
+										</div>
+										<div class="m-r-10">
+											<input type="checkbox" class=" form-control form-control-sm" id="{{listIndex}}{{$index}}afl"
+											       tooltip="Enter custom value"
+											       ng-model="cval.textSLFBox">
+											<label for="{{listIndex}}{{$index}}afl"></label>
+										</div>
+										<div class="m-r-10">
+											<select class="c-select form-control form-control-sm" ng-if="!cval.textSLFBox"
+											        ng-model="cval.selectedLastField"
+											        ng-options="v.fileColumn as v.fileColumn for v in feedDetails">
+												<option value="" class="">Select Field</option>
+											</select>
+											<input type="text" ng-if="cval.textSLFBox" ng-model="cval.selectedLastField"
+											       class="c-select form-control form-control-sm"
+											       placeholder="Enter value here">
+										</div>
+									</div>
+								</td>
+								<td>
+									<button class="btn btn-info btn-sm float-left"
+									        ng-click="val.customFilterList.push({operation: '+', selectedLastField: '', textSLFBox: false})"
+									        ng-show="$last"> <i class='fa fa-plus'></i>
+									</button>
+									<button class="btn btn-info btn-sm m-l-10" ng-click="val.customFilterList.splice($index, 1)"
+									        ng-show="!$first"> <i class='fa fa-minus'></i>
+									</button>
+								</td>
+							</tr>
+						</tbody>
+					</table>
+				</td>
+				<td>
+					<button class="btn btn-info btn-sm m-l-20 m-t-5" ng-if="$last" tooltip="Add new column"
+					        ng-click="addInitDerivedColumnList()"> <i class='fa fa-plus'></i> </button>
+					<button class="btn btn-info btn-sm m-l-5 m-t-5" tooltip="Delete" ng-show="!$first"
+					        ng-click="derivedColumnsList.splice(listIndex, 1)"> <i class="fa fa-trash-o"></i> </button>
+				</td>
+			</tr></tbody>
+		</table>
+
+
+		<!--<table class="table table-light table-bordered">
+			<thead>
+			<tr>
+				<th>New Custom Column</th>
+				<th>Filters</th>
+			</tr>
+			</thead>
+			<thead>
+			<tr ng-repeat="val in derivedColumnsList" ng-init="listIndex = $index">
+				<td width="200px"><input type="text" ng-model="val.newCustomColumn"
+				                         class="form-control form-control-sm"
+				                         placeholder="Enter value here">
+					<button class="btn btn-info btn-sm m-l-5 m-t-5" ng-click="derivedColumnsList.splice($index, 1)">
+						Delete Row
+					</button>
+				</td>
+				<td>
+					<table class="table table-bordered">
+						<thead class="thead">
+						<tr>
+							<th>Custom Filters</th>
+							<th>Action</th>
+						</tr>
+						</thead>
+						<tbody class="tbody">
+						<tr ng-repeat="cval in val.customFilterList">
+							<td>
+								<div class="row">
+									<div class="col-lg-1" ng-if="$first">
+										<input type="checkbox" class="" id="{{listIndex}}{{$index}}al"
+										       ng-model="cval.textSFBox">
+										<label for="{{listIndex}}{{$index}}al"></label>
+									</div>
+									<div ng-if="$first">
+										<select class="c-select" ng-if="!cval.textSFBox"
+										        ng-model="cval.selectedField"
+										        ng-options="v.fileColumn as v.fileColumn for v in feedDetails">
+											<option value="" class="">Select Field</option>
+										</select>
+										<input type="text" ng-if="cval.textSFBox && $first" ng-model="cval.selectedField"
+										       class="c-select"
+										       placeholder="Enter value here">
+									</div>
+									<div class="col-lg-1" ng-if="!$first">
+										<span>&nbsp;</span>
+									</div>
+									<div class="">
+										<select ng-model="cval.operation" class="op-select">
+											<option value="+">+ (Add)</option>
+											<option value="-">- (Subtract)</option>
+											<option value="*">* (Multiply)</option>
+											<option value="/">/ (Devide)</option>
+										</select>
+									</div>
+									<div class="">
+										<input type="checkbox" class="" id="{{listIndex}}{{$index}}afl"
+										       ng-model="cval.textSLFBox">
+										<label for="{{listIndex}}{{$index}}afl"></label>
+									</div>
+									<div class="">
+										<select class="c-select" ng-if="!cval.textSLFBox"
+										        ng-model="cval.selectedLastField"
+										        ng-options="v.fileColumn as v.fileColumn for v in feedDetails">
+											<option value="" class="">Select Field</option>
+										</select>
+										<input type="text" ng-if="cval.textSLFBox" ng-model="cval.selectedLastField"
+										       class="c-select"
+										       placeholder="Enter value here">
+									</div>
+								</div>
+							</td>
+							<td>
+								<button class="btn btn-info btn-sm float-left"
+								        ng-click="val.customFilterList.push({operation: '+', selectedLastField: '', textSLFBox: false})"
+								        ng-show="$last">
+									<i class='fa fa-plus'></i>
+								</button>
+								<button class="btn btn-info btn-sm" ng-click="val.customFilterList.splice($index, 1)"
+								        ng-show="!$first && $last">
+									<i class='fa fa-minus'></i>
+								</button>
+							</td>
+						</tr>
+						</tbody>
+					</table>
+				</td>
+			</tr>
+			</thead>
+		</table>-->
+		<div class="modal-footer" style="padding-bottom: 0px;padding-top: 10px;">
+			<button type="button" class="btn btn-info" ng-click="saveDerivedColumns(derivedColumnsList)" data-dismiss="modal">
+				{{resources.derive}}
+			</button>
+		</div>
+	</div>
+</script>
+
+<script type="text/ng-template" id="addDeriveColumn.html">
+	<div class="modal-header">
+		<h4 class="card-title"><i><b>{{resources.deriveColumn}}</b></i></h4>
+		<button type="button" class="close" data-dismiss="modal" aria-hidden="true" ng-click="cancel()">×</button>
+	</div>
+	<div class="modal-body">
+		<form class="form-horizontal" role="form" name="addEditForm">
+			<div class="modal-body">
+				<div class="form-group row">
+					<label class="col-lg-2 col-md-2">Column Name:</label>
+					<input type="text" ng-model="columnName" class="col-lg-6">
+				</div>
+			</div>
+		</form>
+		<div class="modal-footer" style="padding-bottom: 0px;padding-top: 10px;">
+			<button type="button" class="btn btn-info" ng-click="getSourceDetails(columnName)" data-dismiss="modal">
+				{{resources.derive}}
+			</button>
+		</div>
+	</div>
+</script>
+
+<script type="text/ng-template" id="sheetName.html">
+	<div class="modal-header">
+		<h4 class="card-title"><b>{{resources.referenceSource}}</b></h4>
+		<button type="button" class="close" data-dismiss="modal" aria-hidden="true" ng-click="cancel()">×</button>
+	</div>
+	<div class="modal-body">
+		<div class="form-group">
+			<div class="form-group row">
+				<label for="structName"
+				       class="col-sm-4 col-md-4 col-lg-4 text-right">{{resources.structureName}}:</label>
+				<select id="sheetName1" class="form-control form-control-sm col-md-4"
+				        ng-model="sheetName" ng-options="val for val in sheetNames">
+					<option value="">Choose...</option>
+				</select>
+				<label class="col-md-2" for="allSheets"> </label>
+				<input type="checkbox" id="allSheets" ng-model="sheetName">
+				<label for="allSheets">{{resources.allSheets}}</label>
+			</div>
+
+			<div class="form-group row">
+
+			</div>
+
+		</div>
+		<div class="modal-footer">
+			<button type="button" class="btn btn-default" ng-click="cancel()" data-dismiss="modal">
+				{{resources.cancel}}
+			</button>
+			<button type="button" class="btn btn-primary" ng-click="submit(sheetName)">Load</button>
+		</div>
+	</div>
+</script>
+
+
+<!---->
+<!---->
+<!---->

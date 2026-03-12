@@ -1,0 +1,295 @@
+<div class="col-lg-12">
+    <div class="card">
+        <div class="card-body">
+            <div class="row">
+                <ul class="nav nav-tabs customtab col-md-12 col-lg-12 col-sm-12" role="tablist">
+                    <li class="nav-item" ng-repeat="template in wizardReports">
+                        <a class=""
+                           ng-class="template.wizardIdx == currentTemp['wizardIdx'] ? 'nav-link active' : 'nav-link'"
+                           href="#" data-toggle="tab" role="tab" aria-selected=""
+                           ng-click="nextWizard(template.template)">
+                            <span class="hidden-sm-up"><i class="ti-home"></i></span>
+                            <span class="hidden-xs-down">{{template.title}}</span></a>
+                    </li>
+                </ul>
+            </div>
+
+            <div class="tab-content min-card-pane-01">
+                <div class="" ng-class="(wizards=='dailySettlementReport')?'tab-pane active show':'tab-pane'"
+                     id='structure'
+                     role="tabpanel">
+                    <div class="card ">
+                        <div class="card-body">
+                            <div class="frame">
+                                <div  ng-show="!showGrid">
+                                    <div class="row form-group">
+                                        <!--                                    <label for="urole" class="col-sm-1 col-lg-1 control-label"-->
+                                        <!--                                           style="margin-top: 10px;">Statement Date :</label>-->
+                                        <!--                                    <div class="col-sm-2 col-lg-2">-->
+                                        <!--                                        <input type="date" class="form-control form-control-sm" id="date"-->
+                                        <!--                                               datetime="dd/MM/YYYY" ng-model="statementDate"/>-->
+                                        <!--                                    </div>-->
+                                        <!--                                        <button class="btn btn-info"-->
+                                        <!--                                                ng-click="generateDailySettlement()"-->
+                                        <!--                                                ng-disabled="statementDate == undefined || statementDate == null || statementDate == ''">-->
+                                        <!--                                            Generate Report-->
+                                        <!--                                        </button>-->
+
+
+                                        <label class="col-sm-1 col-md-2 col-lg-1 control-label">Recon Process</label>
+
+
+                                        <div class=" col-sm-1 col-md-2 col-lg-2 ">
+                                            <select class="button  form-control form-control-md "
+                                                    ng-options="val as val for val in reconProcess"
+                                                    data-ng-model="recon.reconProcess">
+                                                <option value="">Process</option>
+
+                                            </select>
+
+                                        </div>
+
+                                        <label class="col-sm-1 col-md-2 col-lg-1 control-label">Recon Name</label>
+
+
+                                        <div class=" col-sm-1 col-md-2 col-lg-3">
+                                            <select class=" col-md-5 button  form-control form-control-md "
+                                                    ng-options="val as val for val in reconNames"
+                                                    data-ng-model="recon.reconName">
+                                                <option value="">Recon Name</option>
+
+                                            </select>
+
+                                        </div>
+                                        <div class="col-sm-1.5">
+                                            <button class="btn btn-info" tooltip="Total DB Txn" style="margin:5px"
+                                                    ng-click="getSummaryReport(recon.reconName)">
+                                                Show Summary
+                                            </button>
+                                        </div>
+                                    </div>
+
+
+
+                                    <div ng-show="Reporttable && !showGrid">
+                                        <div class="col-sm-6 float-left">
+                                            <table class="table table-bordered" style="width: 100%">
+                                                <thead>
+                                                <h5 class="card-title f-w-6">Database Transaction Summary</h5>
+                                                <tr>
+                                                    <th style="text-align: center">METRIC</th>
+                                                    <th style="text-align: center">VALUE</th>
+                                                </tr>
+                                                </thead>
+                                                <tbody>
+                                                <tr ng-repeat=" (k,v) in dbSummaryCol">
+                                                    <td style="text-align: left">{{k}}</td>
+                                                    <td  style="text-align: right">
+                                                        <a class="badge-sm badge badge-info p-2 text-white" ng-click="outputwiseDataTransaction(recon,k)">{{v}}
+                                                    </td>
+                                                    <td>
+                                                        <button class="btn-sm waves-effect waves-light btn-info"
+                                                                tooltip="Download"
+
+                                                                ng-click="directDownload(recon,k)">
+                                                            <span class="fa fa-download"></span>
+                                                        </button>
+                                                    </td>
+                                                </tr>
+
+                                                </tbody>
+
+
+                                            </table>
+                                        </div>
+
+                                        <div>
+                                            <table class="table table-bordered " style="width: 50%">
+                                                <thead>
+                                                <h5 class="card-title f-w-6">MIS Transaction Summary</h5>
+                                                <tr>
+                                                    <th style="text-align: center">METRIC</th>
+                                                    <th style="text-align: center">VALUE</th>
+                                                </tr>
+                                                </thead>
+                                                <tbody>
+                                                <tr ng-repeat="(i,j) in misSummaryCol">
+
+                                                    <td style="text-align: left">{{i}}</td>
+                                                    <td  style="text-align: right">
+                                                        <a class="badge-sm badge badge-info p-2 text-white" ng-click="outputwiseDataTransaction(recon,i)">{{j}}
+                                                    </td>
+                                                    <td>
+                                                        <button class="btn-sm waves-effect waves-light btn-info"
+                                                                tooltip="Download"
+
+                                                                ng-click="directDownload(recon,i)">
+                                                            <span class="fa fa-download"></span>
+                                                        </button>
+                                                    </td>
+
+                                                </tr>
+
+                                                </tbody>
+                                            </table>
+
+                                        </div>
+
+
+                                    </div>
+                                </div>
+                                <div class="col-sm-1.5" ng-show="showGrid">
+                                    <button class="btn btn-info" tooltip="Download"
+                                            style="margin: 10px"
+                                            ng-click="downloadGrid(recon.reconName)">
+                                        <span class="fa fa-download">Download</span>
+                                    </button>
+                                </div>
+
+                                <div id="myGrid" ng-show="showGrid" ag-grid="gridOptions"
+                                     style="width: 100%; height: 500px;"
+                                     class="ag-theme-fresh m-r-10 m-l-10 m-t-20">
+
+                                </div>
+
+                                <div class="col-sm-1.5" ng-show="showGrid">
+                                    <button class="btn btn-info" tooltip="Back"
+                                            style="margin:5px "
+                                            ng-click="Reporttable=true;showGrid=false">
+                                        BACK
+                                    </button>
+
+                                </div>
+
+                                <!--                                <div class="row">-->
+<!--                                    <div class="col-lg-12" style="overflow-x: auto">-->
+<!--                                        <table id="dailySettlementSummary" class="table table-bordered table-responsive"-->
+<!--                                               style="width:auto;overflow-x: auto;">-->
+<!--                                            <thead>-->
+<!--                                            <tr>-->
+<!--                                                <th></th>-->
+<!--                                                <th colspan="5" style="text-align: center">Remitter P2A</th>-->
+<!--                                                <th colspan="5" style="text-align: center">Remitter P2A-08</th>-->
+<!--                                                <th colspan="3" style="text-align: center">Beneficiary P2A</th>-->
+<!--                                                <th colspan="3" style="text-align: center">Beneficiary P2A-08</th>-->
+<!--                                                <th></th>-->
+<!--                                                <th></th>-->
+<!--                                                <th></th>-->
+<!--                                                <th></th>-->
+<!--                                            </tr>-->
+<!--                                            <tr>-->
+<!--                                                <th style="text-align: center">Cycle</th>-->
+<!--                                                <th style="text-align: center">Fee</th>-->
+<!--                                                <th style="text-align: center">Fee Service Tax</th>-->
+<!--                                                <th style="text-align: center">NPCI Switching Fee</th>-->
+<!--                                                <th style="text-align: center">NPCI Switching Fee Service Tax</th>-->
+<!--                                                <th style="text-align: center">Approved Transaction Amount</th>-->
+
+<!--                                                <th style="text-align: center">Fee</th>-->
+<!--                                                <th style="text-align: center">Fee Service Tax</th>-->
+<!--                                                <th style="text-align: center">NPCI Switching Fee</th>-->
+<!--                                                <th style="text-align: center">NPCI Switching Fee Service Tax</th>-->
+<!--                                                <th style="text-align: center">Approved Transaction Amount</th>-->
+
+<!--                                                <th style="text-align: center">Fee</th>-->
+<!--                                                <th style="text-align: center">Fee Service Tax</th>-->
+<!--                                                <th style="text-align: center">Approved Transaction Amount</th>-->
+
+<!--                                                <th style="text-align: center">Fee</th>-->
+<!--                                                <th style="text-align: center">Fee Service Tax</th>-->
+<!--                                                <th style="text-align: center">Approved Transaction Amount</th>-->
+
+<!--                                                <th style="text-align: center">Remitter Sub Totals</th>-->
+<!--                                                <th style="text-align: center">Beneficiary Sub Totals</th>-->
+<!--                                                <th style="text-align: center">Settlement Amount</th>-->
+<!--                                                <th style="text-align: center">Status</th>-->
+<!--                                            </tr>-->
+<!--                                            </thead>-->
+<!--                                            <tbody ng-repeat="row in settelmentData">-->
+<!--                                            <tr>-->
+<!--                                                <td style="text-align: center">{{row['Cycle']}}</td>-->
+<!--                                                &lt;!&ndash; Remitter P2A Approved&ndash;&gt;-->
+<!--                                                <td style="text-align: right">{{row['approved_fee']}}</td>-->
+<!--                                                <td style="text-align: right">{{row['approved_fee_gst']}}-->
+<!--                                                </td>-->
+<!--                                                <td style="text-align: right">-->
+<!--                                                    {{row['npci_switching_fee']}}-->
+<!--                                                </td>-->
+<!--                                                <td style="text-align: right">-->
+<!--                                                    {{row['npci_switching_fee_gst']}}-->
+<!--                                                </td>-->
+<!--                                                <td style="text-align: right">{{row['approved_txn_amount'] |-->
+<!--                                                    inrCurrencyFormat}}-->
+<!--                                                </td>-->
+
+<!--                                                &lt;!&ndash; Remitter P2A-08 Approved&ndash;&gt;-->
+<!--                                                <td style="text-align: right">-->
+<!--                                                    {{row['additional_approved_fee']}}-->
+<!--                                                </td>-->
+<!--                                                <td style="text-align: right">-->
+<!--                                                    {{row['additional_approved_fee_gst']}}-->
+<!--                                                </td>-->
+<!--                                                <td style="text-align: right">-->
+<!--                                                    {{row['additional_npci_switching_fee']}}-->
+<!--                                                </td>-->
+<!--                                                <td style="text-align: right">-->
+<!--                                                    {{row['additional_npci_switching_fee_gst']}}-->
+<!--                                                </td>-->
+<!--                                                <td style="text-align: right">-->
+<!--                                                    {{row['additional_approved_txn_amount'] |-->
+<!--                                                    inrCurrencyFormat}}-->
+<!--                                                </td>-->
+
+<!--                                                &lt;!&ndash; Beneficiary Approved &ndash;&gt;-->
+<!--                                                <td style="text-align: right">{{row['approved_fee']}}-->
+<!--                                                </td>-->
+<!--                                                <td style="text-align: right">{{row['approved_fee_gst']}}-->
+<!--                                                </td>-->
+<!--                                                <td style="text-align: right">-->
+<!--                                                    {{row['approved_txn_amount']}}-->
+<!--                                                </td>-->
+
+<!--                                                &lt;!&ndash; Beneficiary P2A-08 Approved &ndash;&gt;-->
+<!--                                                <td style="text-align: right">-->
+<!--                                                    {{row['additional_approved_fee']}}-->
+<!--                                                </td>-->
+<!--                                                <td style="text-align: right">-->
+<!--                                                    {{row['additional_approved_fee_gst']}}-->
+<!--                                                </td>-->
+<!--                                                <td style="text-align: right">-->
+<!--                                                    {{row['additional_approved_txn_amount']}}-->
+<!--                                                </td>-->
+
+<!--                                                <td style="text-align: right">{{row['remitter_sub_total'] |-->
+<!--                                                    inrCurrencyFormat}}-->
+<!--                                                </td>-->
+<!--                                                <td style="text-align: right">-->
+<!--                                                    {{row['beneficiary_sub_total'] | inrCurrencyFormat}}-->
+<!--                                                </td>-->
+
+<!--                                                <td style="text-align: right">{{(row['remitter_sub_total'] - -->
+<!--                                                    row['beneficiary_sub_total'])|-->
+<!--                                                    inrCurrencyFormat }}-->
+<!--                                                </td>-->
+
+<!--                                                <td align="center" style="text-align:center; font-size:120%;">-->
+<!--                                                    <span ng-if="(row['REMITTER'] && row['BENEFICIARY'])">Success</span>-->
+<!--                                                    <span ng-if="!(row['REMITTER'] && row['BENEFICIARY'])">Failed</span>-->
+<!--                                                </td>-->
+<!--                                            </tr>-->
+<!--                                            </tbody>-->
+<!--                                        </table>-->
+<!--                                    </div>-->
+<!--                                </div>-->
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+
+
+        </div>
+    </div>
+</div>
+</div>

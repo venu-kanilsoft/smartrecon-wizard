@@ -1,0 +1,25 @@
+{"Initializer":{"outputConnectors": [{"name": "1"}],
+                               "name": "Initializer", "color": "#cfbcff",
+                               "inputConnectors": [{"name": "X"}],
+                               "properties": {"reconProcess": "", "reconName": ""},
+                               "className": "Initializer", "width": 110, "y": 57, "x": 59,
+                               "type": "Initializer", "id": ""},
+
+"PreLoader":{"outputConnectors": [{"name": "1"}],
+                               "name": "PreLoader", "color": "#feeedf", "inputConnectors": [{"name": "X"}],
+                               "properties": {}, "className": "LoadSources", "width": 110, "y": 137, "x": 243,
+                               "type": "PreLoader", "id": ""},
+
+"NWayMatch":{"outputConnectors": [{"name": "1"}], "name": "NWayMatch\n", "color": "#cdcbcb",
+                               "inputConnectors": [{"name": "X"}], "properties": {"resultkey": "results",
+                                                                                  "sources": [
+                                                                                              ]},
+                               "className": "NWayMatch", "width": 110, "y": 237, "x": 410, "type": "NWayMatch",
+                               "id": ""}  ,
+
+"DumpData":{"outputConnectors": [{"name": "1"}], "name": "DumpData\n", "color": "#dfdfbd",
+                               "inputConnectors": [{"name": "X"}], "className": "DumpData", "width": 110, "y": 320,
+                               "x": 574, "type": "DumpData", "id": ""}
+
+
+}

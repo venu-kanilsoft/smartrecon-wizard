@@ -1,0 +1,62 @@
+{"Initializer": {"outputConnectors": [{"name": "1"}],
+                               "name": "Initializer", "color": "#cfbcff",
+                               "inputConnectors": [{"name": "X"}],
+                               "properties": {"reconProcess": "", "reconName": ""},
+                               "className": "Initializer", "width": 110, "y": 57, "x": 59,
+                               "type": "Initializer", "id": ""},
+
+"PreLoader": {"outputConnectors": [{"name": "1"}],
+                               "name": "PreLoader", "color": "#feeedf", "inputConnectors": [{"name": "X"}],
+                               "properties": {}, "className": "LoadSources", "width": 110, "y": 137, "x": 243,
+                               "type": "PreLoader", "id": ""},
+
+"FilterExecutor": {"outputConnectors": [{"name": "1"}],
+                               "name": "FilterExecutor", "color": "#feeedf", "inputConnectors": [{"name": "X"}],
+                               "properties": {}, "className": "FilterSources", "width": 110, "y": 137, "x": 243,
+                               "type": "FilterExecutor", "filter":"","id": ""},
+
+"VLookup": {"outputConnectors": [{"name": "1"}], "name": "VLookup\n", "color": "#cdcbcb",
+                                "inputConnectors": [{"name":  "X"}], "properties": {"resultkey": "results"},
+                                "className": "VLookup", "width": 110, "y": 237, "x": 510, "type": "VLookup", "id": ""},
+
+"NWayMatch": {"outputConnectors": [{"name": "1"}], "name": "NWayMatch\n", "color": "#cdcbcb",
+                               "inputConnectors": [{"name": "X"}], "properties": {"resultkey": "results",
+                                                                                  "sources": []},
+                               "className": "NWayMatch", "width": 110, "y": 237, "x": 410, "type": "NWayMatch",
+                               "id": ""},
+
+"SingleSideMatch": {"outputConnectors": [{"name": "1"}], "name": "SingleSideMatch\n", "color": "#cdcbcb",
+                                          "inputConnectors": [{"name": "X"}], "properties": {"resultkey": "results",
+                                                                                             "sources": []},
+                                          "className": "SingleSideMatch", "width": 110, "y": 237, "x": 410,
+                                          "type": "SingleSideMatch", "id": ""},
+
+"ProcessData": {"outputConnectors": [{"name": "1"}], "name": "ProcessData\n", "color": "#cdcbcb",
+                                      "inputConnectors": [{"name": "X"}], "properties": {"resultkey": "", "sources": []},
+                                      "className": "ProcessData", "width": 110, "y": 237, "x": 410,
+                                      "type": "ProcessData", "id": ""},
+
+"GenerateReconSummary": {"outputConnectors": [{"name": "1"}], "name": "GenerateReconSummary\n", "color": "#cdcbcb",
+                                          "inputConnectors": [{"name": "X"}], "properties": {"resultkey": "", "sources": []},
+                                          "className": "GenerateReconSummary", "width": 110, "y": 237, "x": 410,
+                                          "type": "GenerateReconSummary", "id": ""},
+
+"ReconMetaInfo": {"outputConnectors": [{"name": "1"}], "name": "ReconMetaInfo\n", "color": "#cdcbcb",
+                                        "inputConnectors": [{"name": "X"}], "properties": {"resultkey": "", "sources": []},
+                                        "className": "ReconMetaInfo", "width": 110, "y": 237, "x": 410,
+                                        "type": "ReconMetaInfo", "id": ""},
+
+"ElasticDumpData": {"outputConnectors": [{"name": "1"}], "name": "ElasticDumpData\n", "color": "#cdcbcb",
+                                        "inputConnectors": [{"name": "X"}], "properties": {"resultkey": "", "sources": []},
+                                        "className": "ElasticDumpData", "width": 110, "y": 237, "x": 410,
+                                        "type": "ElasticDumpData", "id": ""},
+
+"DumpData": {"outputConnectors": [{"name": "1"}], "name": "DumpData\n", "color": "#dfdfbd",
+                               "inputConnectors": [{"name": "X"}], "className": "DumpData", "width": 110, "y": 320,
+                               "x": 574, "type": "DumpData", "id": ""},
+
+"DataFiller": {"outputConnectors": [{"name": "1"}], "name": "DataFiller\n", "color": "#dfdfbd",
+                                    "inputConnectors": [{"name": "X"}], "className": "DataFiller", "width": 110,
+                                    "y": 420, "x": 670, "type": "DataFiller", "id": ""}
+}
+

@@ -1,0 +1,356 @@
+agGrid.LicenseManager.setLicenseKey("Evaluation_License_Valid_Until__25_August_2018__MTUzNTE1MTYwMDAwMA==53aedc27a9df43c4e4bd6c97d9e6f413");
+agGrid.initialiseAgGridWithAngular1(angular);
+var app = angular.module('nextGen', ['ui','ui.bootstrap','ngRoute', 'ngAnimate', 'ngSanitize', 'trNgGrid', 'agGrid', 'highcharts-ng', 'xeditable','btorfs.multiselect']);
+
+app.config(['$routeProvider', '$locationProvider',
+    function ($routeProvider, $locationProvider) {
+        $locationProvider.html5Mode({
+            enabled: true,
+            requireBase: false
+        });
+        $routeProvider.when('/login', {
+            templateUrl: '/app/partials/login.html'
+        }).when('/dashboard', {
+            templateUrl: '/app/partials/dashboard.html',
+            controller: 'dashBoardController'
+        }).when('/recons', {
+            templateUrl: '/app/partials/recons.html',
+            controller: 'reconController'
+        }).when('/profile', {
+            templateUrl: '/app/partials/profile.html',
+        }).when('/reconJob', {
+            templateUrl: '/app/partials/reconJob.html',
+            controller:'reconJobController'
+        }).when('/marketplace', {
+            templateUrl: '/app/partials/marketplace.html',
+            controller: 'marketplaceController'
+        }).when('/sourceTemplate', {
+            templateUrl: '/app/partials/sourceTemplate.html',
+            controller: 'sourceTemplateController'
+        }).when('/settings', {
+            templateUrl: '/app/partials/settings.html',
+            controller: 'settingsController'
+        }).when('/usermanagement', {
+            templateUrl: '/app/partials/usermanagement.html',
+            controller: 'userManagementController'
+        }).when('/reconassignment', {
+            templateUrl: '/app/partials/reconassignment.html',
+            controller: 'reconAssignmentController'
+        })
+    }]);
+
+
+app.run(["$rootScope", "$http", "$uibModal", "$location", "$timeout", "$routeParams", "$route", '$window', 'ReconDetailsService', 'angularCryptoSerivces', 'NoAuthService',
+    function ($rootScope, $http, $uibModal, $location, $timeout, $$routeParams, $route, $window, ReconDetailsService, angularCryptoSerivces, NoAuthService) {
+        $rootScope.apiURLForS3 = '/api';
+        $rootScope.selected = true
+        $rootScope.loadingModal = null;
+        $rootScope.path = $location.path()
+
+        $rootScope.openModalPopupOpen = function () {
+            if ($rootScope.loadingModal == null) {
+                $rootScope.loadingMsg = "Loading...";
+                $rootScope.loadingModal = $uibModal.open({
+                    scope: false,
+                    templateUrl: '/app/components/notifications/loading.html',
+                    windowClass: 'modal show loaderModalPopup',
+                    backdropClass: 'show',
+                    backdrop: 'static'
+                });
+            }
+        };
+
+        $rootScope.openModalPopupClose = function () {
+            if ($rootScope.loadingModal != null) {
+                $rootScope.loadingModal.close();
+                $rootScope.loadingModal = null;
+                $rootScope.loadingMsg = "";
+            }
+        };
+
+
+        function init() {
+            $rootScope.isauthenticated = false;
+            $rootScope.credentials = {};
+            $rootScope.notificationMsg = [];
+            $rootScope.appData = {};
+            $rootScope.user = {};
+            $rootScope.user.role = "admin";
+            $rootScope.customeLoadingMsg = "";
+            $rootScope.config = {};
+            $rootScope.config.title = "";
+        }
+
+        $rootScope.signUp = {}
+        $rootScope.credentials = {}
+
+        $rootScope.showMessage = function (title, msg, type, hideAfter) {
+            $.toast({
+                heading: title,
+                text: msg,
+                position: 'top-right',
+                loaderBg: '#ccff99',
+                icon: type,
+                hideAfter: (angular.isDefined(hideAfter) && hideAfter) ? false : 5000,
+                stack: 6
+            });
+        }
+
+        $http.get('/app/components/json/cipher.json').success(function (text) {
+            $rootScope.cipherText = text
+        })
+
+        $http.get('/app/components/Json/role_mapping.json').success(function (text) {
+            $rootScope.rolesJson = text
+            $rootScope.roles = Object.keys(text)
+            $rootScope.previleges = []
+            angular.forEach(text, function (val, key) {
+                angular.forEach(val['previleges'], function (v, k) {
+                    if ($rootScope.previleges.indexOf(v) == -1) {
+                        $rootScope.previleges.push(v);
+                    }
+
+                })
+            })
+            console.log($rootScope.previleges)
+        })
+        $rootScope.setSignUp = function () {
+            $rootScope.signUpCheck = true
+        }
+        $rootScope.doSignup = function (details) {
+            details.password = angularCryptoSerivces.encrypt($rootScope.cipherText['AES_KEY'], $rootScope.cipherText['IV'], details.confirmPassword) + (new Date).getTime()
+            details.confirmPassword = angularCryptoSerivces.encrypt($rootScope.cipherText['AES_KEY'], $rootScope.cipherText['IV'], details.confirmPassword) + (new Date).getTime()
+
+            details['key'] = $rootScope.cipherText['AES_KEY']
+            details['iv'] = $rootScope.cipherText['IV']
+            NoAuthService.createUser('dummy', details, function (data) {
+                if (data == 'Success') {
+                    $rootScope.showMessage('Signup', 'Sign Up Successful', 'success')
+                    $rootScope.signUpCheck = false
+                    $rootScope.signUp = {}
+
+
+                }
+            }, function (err) {
+                $rootScope.showMessage('Signup', err.msg, 'failure')
+                $rootScope.signUp['password'] = ''
+                $rootScope.signUp['confirmPassword'] = ''
+
+            })
+
+        }
+
+        var strongRegex = new RegExp("^(?=.*[a-z])(?=.*[A-Z])(?=.*[0-9])(?=.*[!@#\$%\^&\*])(?=.{8,})");
+        var mediumRegex = new RegExp("^(((?=.*[a-z])(?=.*[A-Z]))|((?=.*[a-z])(?=.*[0-9]))|((?=.*[A-Z])(?=.*[0-9])))(?=.{6,})");
+        var emailFormat = new RegExp("^[a-z]+[a-z0-9._]+@[a-z]+\.[a-z.]{2,5}$")
+
+
+        $rootScope.analyzeEmail = function (value) {
+            if (emailFormat.test(value)) {
+                $rootScope.eMsg = false
+            }
+            else {
+                $rootScope.eMsg = true
+            }
+
+            // console.log($rootScope.showMsg)
+        };
+
+        $rootScope.showMsg = false
+        $rootScope.analyze = function (value) {
+            if (strongRegex.test(value)) {
+                $rootScope.showMsg = false
+            } else if (mediumRegex.test(value)) {
+                $rootScope.showMsg = true
+            } else {
+                $rootScope.showMsg = true
+            }
+
+            // console.log($rootScope.showMsg)
+        };
+
+        // $rootScope.doLogin = function (credentials) {
+        //     $rootScope.loginErrorMsg = undefined;
+        //     $rootScope.apiLoginErrMessage = undefined;
+        //     $http.defaults.withCredentials = true;
+        //     credentials['key'] = $rootScope.cipherText['AES_KEY']
+        //     credentials['iv'] = $rootScope.cipherText['IV']
+        //     credentials['password'] = angularCryptoSerivces.encrypt($rootScope.cipherText['AES_KEY'], $rootScope.cipherText['IV'], credentials['password']) + (new Date).getTime()
+        //     $http.post($rootScope.apiURLForS3 + '/login', credentials, {
+        //         headers: {
+        //             "Content-Type": "application/json"
+        //         },
+        //         withCredentials: true
+        //     }).success(function (data, status) {
+        //         if (data.status == "ok") {
+        //             successLogin(data);
+        //         } else {
+        //             $rootScope.loginErrorMsg = "Invalid username or password.";
+        //             $rootScope.loginSuccessMessage = undefined;
+        //
+        //         }
+        //     }).error(function (error, msg) {
+        //         $rootScope.loginErrorMsg = "Invalid username or password.";
+        //         $rootScope.loginSuccessMessage = undefined;
+        //
+        //     });
+        // };
+        //
+
+
+        $rootScope.doLogin = function (credentials) {
+            $rootScope.loginErrorMsg = undefined;
+            $rootScope.apiLoginErrMessage = undefined;
+            $http.defaults.withCredentials = true;
+            credentials['key'] = $rootScope.cipherText['AES_KEY']
+            credentials['iv'] = $rootScope.cipherText['IV']
+            credentials['password'] = angularCryptoSerivces.encrypt($rootScope.cipherText['AES_KEY'], $rootScope.cipherText['IV'], credentials['password']) + (new Date).getTime()
+            $http.post($rootScope.apiURLForS3 + '/login', credentials, {
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                withCredentials: true
+            }).success(function (data, status) {
+                if (data.status == "ok") {
+                    $rootScope.userData = data['msg']
+
+                    successLogin(data);
+                } else {
+                    $rootScope.showMessage('Login', data.msg, 'failure')
+                    $rootScope.credentials['password'] = ''
+                    $rootScope.loginErrorMsg = data.msg;
+                    $rootScope.loginSuccessMessage = undefined;
+
+                }
+            }).error(function (error, msg) {
+                $rootScope.loginErrorMsg = "Invalid username or password.";
+                $rootScope.loginSuccessMessage = undefined;
+            });
+        };
+
+        function successLogin(data) {
+            if (data.status === "error") {
+                $rootScope.$broadcast('loginFail');
+                $rootScope.loginErrorMsg = data.msg;
+                $rootScope.loginSuccessMessage = undefined;
+                $rootScope.showLoginErrorMsg = true;
+                $rootScope.isauthenticated = false;
+            } else {
+                $rootScope.loginErrorMsg = undefined;
+                $rootScope.loginSuccessMessage = "Login successful"
+                $rootScope.user = data.msg;
+                $rootScope.$broadcast('loginSuccess', 1);
+                $rootScope.loginSuccessMessage = undefined;
+                angular.forEach($rootScope.rolesJson[$rootScope.userData['role']]['views'], function (v, k) {
+                    $rootScope[$rootScope.rolesJson[$rootScope.userData['role']]["views"][k]] = true
+                })
+                console.log('data')
+            }
+        }
+
+        $rootScope.$on("loginSuccess", function (event, message) {
+            $rootScope.isauthenticated = true;
+            $rootScope.requestedPath = $location.path();
+            $rootScope.redirectAfterLogin();
+        });
+
+
+        $rootScope.redirectAfterLogin = function () {
+            $rootScope.requestedPath = "/dashboard";
+            $location.url($rootScope.requestedPath);
+            $rootScope.path = $location.path()
+        }
+
+        // init()
+        $rootScope.checkSession = function () {
+            $rootScope.requestPath = $location.path()
+            $http.get("/api/login").error(function () {
+                $location.path("/login");
+                $rootScope.loading = false;
+                $rootScope.classFlag = true
+            }).success(function (data) {
+                if (data.status === "error") {
+                    $rootScope.errorMsg = data.msg;
+                    $rootScope.isauthenticated = false
+                    $rootScope.classFlag = true
+                    $location.path("/login");
+                }
+                else {
+                    $rootScope.isauthenticated = true
+                    $rootScope.classFlag = false
+                    $rootScope.userData = data.msg;
+                    $rootScope.$broadcast('doLogoutloginSuccess', 1);
+                    $rootScope.initReconView()
+                    angular.forEach($rootScope.rolesJson[$rootScope.userData['role']]['views'], function (v, k) {
+                        $rootScope[$rootScope.rolesJson[$rootScope.userData['role']]["views"][k]] = true
+                    })
+                }
+            });
+        }
+
+        $rootScope.doLogout = function (param) {
+            localStorage.removeItem("isOffice");
+            localStorage.removeItem("isAzure");
+            $rootScope.recentPurchase = null
+            $rootScope.tempDetail = {};
+            $rootScope.loginErrorMsg = undefined;
+            $rootScope.loginSuccessMessage = undefined;
+            $http.defaults.withCredentials = true;
+            $http.post($rootScope.apiURLForS3 + "/logout", {}, {
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                withCredentials: true
+            }).error(function () {
+                init();
+                $rootScope.requestedPath = "/login";
+                $location.path("/login");
+            });
+        };
+
+        $rootScope.checkSession()
+
+        $rootScope.initReconView = function () {
+            var perColCondition = {}
+            $rootScope.recons = {}
+            ReconDetailsService.get(undefined, perColCondition, function (data) {
+                if (data['total'] > 0) {
+                    angular.forEach(data['data'], function (v, k) {
+                        if (!angular.isDefined($rootScope.recons[v['reconProcess']])) {
+                            $rootScope.recons[v['reconProcess']] = []
+                        }
+
+                        if ($rootScope.recons[v['reconProcess']].indexOf(v['reconName']) === -1) {
+                            $rootScope.recons[v['reconProcess']].push(v['reconName'])
+                        }
+                    })
+                } else {
+
+                }
+            }, function (err) {
+                // TODO, use pop up notification
+                console.log(err)
+            })
+        }
+        $rootScope.loadingModal = null;
+
+        $rootScope.refreshReconView = function (recon) {
+            $rootScope.selected = false
+            $rootScope.myVar =
+                $rootScope.sourcePanel = true
+            $rootScope.rightPanel = true
+            $rootScope.reconSelected = recon
+            $rootScope.$broadcast('reportNames', recon)
+        }
+
+        $rootScope.accountSetting = function () {
+            $rootScope.previousLocation = $location.path()
+           $location.path('/profile')
+        }
+
+        $rootScope.savePassword = function (users) {
+            UsersService.updatePassword(users,function (data) {
+                console.log(data)
+            })
+        }
+    }]);
